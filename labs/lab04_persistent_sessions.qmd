@@ -6,7 +6,7 @@ title: "Lab 04 — Persistent sessions: tmux + livenode"
 
 Stop losing your work to network blips, laptop sleeps, and coffee-shop WiFi. Learn `tmux` well enough to detach from and re-attach to a long-running session on the cluster **from any machine, anywhere**, and install the `livenode()` function that combines `tmux` with `sinteractive` for persistent compute-node sessions you can reconnect to days later.
 
-This is the workflow that makes long-running Claude Code sessions, multi-hour exploratory analyses, and overnight notebook runs robust.
+This is the workflow that makes long-running Claude Code sessions (or any CLI-based AI assistant), multi-hour exploratory analyses, and overnight notebook runs robust. (Copilot and Gemini live in the VS Code extension and persist differently — through VS Code's auto-reconnect — so tmux/livenode mostly applies to your *other* long-running cluster work in their case.)
 
 ---
 

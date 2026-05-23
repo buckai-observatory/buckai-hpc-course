@@ -351,8 +351,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../labs/lab02_vscode_claude.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Lab 02 — VS Code Remote-SSH + Claude Code</span></a>
+  <a href="../labs/lab02_vscode_ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 02 — VS Code Remote-SSH + an AI coding assistant</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -476,7 +476,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#generate-a-lock-file-with-conda-lock" id="toc-generate-a-lock-file-with-conda-lock" class="nav-link" data-scroll-target="#generate-a-lock-file-with-conda-lock">Generate a lock file with conda-lock</a></li>
   <li><a href="#create-a-shared-lab-environment" id="toc-create-a-shared-lab-environment" class="nav-link" data-scroll-target="#create-a-shared-lab-environment">Create a shared lab environment</a></li>
-  <li><a href="#install-claude-code-friendly-python-tooling" id="toc-install-claude-code-friendly-python-tooling" class="nav-link" data-scroll-target="#install-claude-code-friendly-python-tooling">Install Claude Code-friendly Python tooling</a></li>
+  <li><a href="#install-ai-assistant-friendly-python-tooling" id="toc-install-ai-assistant-friendly-python-tooling" class="nav-link" data-scroll-target="#install-ai-assistant-friendly-python-tooling">Install AI-assistant-friendly Python tooling</a></li>
   </ul></li>
   <li><a href="#whats-next" id="toc-whats-next" class="nav-link" data-scroll-target="#whats-next">What’s next?</a></li>
   </ul></li>
@@ -713,11 +713,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="ex">mamba</span> activate sharedlab               <span class="co"># works without a full path</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Then in your <code>~/.bashrc</code> you can ensure <code>umask 002</code> is set so any packages <strong>you</strong> install into the shared env stay group-readable. (Lab 3.)</p>
 </section>
-<section id="install-claude-code-friendly-python-tooling" class="level3">
-<h3 class="anchored" data-anchor-id="install-claude-code-friendly-python-tooling">Install Claude Code-friendly Python tooling</h3>
+<section id="install-ai-assistant-friendly-python-tooling" class="level3">
+<h3 class="anchored" data-anchor-id="install-ai-assistant-friendly-python-tooling">Install AI-assistant-friendly Python tooling</h3>
 <p>For better Python development:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mamba</span> install <span class="at">-n</span> eslab ruff black ipython</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>ruff</code> is a fast linter; Claude Code uses VS Code’s Problems panel to see what ruff flags.</p>
+<p><code>ruff</code> is a fast linter; whichever AI assistant you installed in Lab 2 will use VS Code’s Problems panel to see what ruff flags and can offer to fix the issues directly.</p>
 <hr>
 </section>
 </section>

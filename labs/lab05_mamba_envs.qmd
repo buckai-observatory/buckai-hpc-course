@@ -285,7 +285,7 @@ mamba activate sharedlab               # works without a full path
 
 Then in your `~/.bashrc` you can ensure `umask 002` is set so any packages **you** install into the shared env stay group-readable. (Lab 3.)
 
-### Install Claude Code-friendly Python tooling
+### Install AI-assistant-friendly Python tooling
 
 For better Python development:
 
@@ -293,7 +293,7 @@ For better Python development:
 mamba install -n eslab ruff black ipython
 ```
 
-`ruff` is a fast linter; Claude Code uses VS Code's Problems panel to see what ruff flags.
+`ruff` is a fast linter; whichever AI assistant you installed in Lab 2 will use VS Code's Problems panel to see what ruff flags and can offer to fix the issues directly.
 
 ---
 

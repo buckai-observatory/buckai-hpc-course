@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Lab 02 — VS Code Remote-SSH + Claude Code – BuckAI HPC Practicum</title>
+<title>Lab 02 — VS Code Remote-SSH + an AI coding assistant – BuckAI HPC Practicum</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -286,7 +286,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../labs/labs_overview.html">Labs</a></li><li class="breadcrumb-item"><a href="../labs/lab02_vscode_claude.html">Lab 02 — VS Code Remote-SSH + Claude Code</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../labs/labs_overview.html">Labs</a></li><li class="breadcrumb-item"><a href="../labs/lab02_vscode_ai.html">Lab 02 — VS Code Remote-SSH + an AI coding assistant</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -351,8 +351,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../labs/lab02_vscode_claude.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Lab 02 — VS Code Remote-SSH + Claude Code</span></a>
+  <a href="../labs/lab02_vscode_ai.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Lab 02 — VS Code Remote-SSH + an AI coding assistant</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -455,20 +455,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#install-the-remote-ssh-extension-5-min" id="toc-install-the-remote-ssh-extension-5-min" class="nav-link" data-scroll-target="#install-the-remote-ssh-extension-5-min">1. Install the Remote-SSH extension (5 min)</a></li>
   <li><a href="#configure-vs-code-timeouts-5-min" id="toc-configure-vs-code-timeouts-5-min" class="nav-link" data-scroll-target="#configure-vs-code-timeouts-5-min">2. Configure VS Code timeouts (5 min)</a></li>
   <li><a href="#connect-to-unity-5-min" id="toc-connect-to-unity-5-min" class="nav-link" data-scroll-target="#connect-to-unity-5-min">3. Connect to Unity (5 min)</a></li>
-  <li><a href="#open-a-working-directory-on-unity-5-min" id="toc-open-a-working-directory-on-unity-5-min" class="nav-link" data-scroll-target="#open-a-working-directory-on-unity-5-min">4. Open a working directory on Unity (5 min)</a></li>
-  <li><a href="#open-vs-codes-integrated-terminal-and-verify-its-on-unity-5-min" id="toc-open-vs-codes-integrated-terminal-and-verify-its-on-unity-5-min" class="nav-link" data-scroll-target="#open-vs-codes-integrated-terminal-and-verify-its-on-unity-5-min">5. Open VS Code’s integrated terminal — and verify it’s on Unity (5 min)</a></li>
-  <li><a href="#install-claude-code-extension-on-the-remote-side-10-min" id="toc-install-claude-code-extension-on-the-remote-side-10-min" class="nav-link" data-scroll-target="#install-claude-code-extension-on-the-remote-side-10-min">6. Install Claude Code extension on the remote side (10 min)</a></li>
-  <li><a href="#use-claude-to-write-and-run-a-script-10-min" id="toc-use-claude-to-write-and-run-a-script-10-min" class="nav-link" data-scroll-target="#use-claude-to-write-and-run-a-script-10-min">7. Use Claude to write and run a script (10 min)</a></li>
-  <li><a href="#optional-but-useful-set-up-auto-save-2-min" id="toc-optional-but-useful-set-up-auto-save-2-min" class="nav-link" data-scroll-target="#optional-but-useful-set-up-auto-save-2-min">8. (Optional but useful) Set up auto-save (2 min)</a></li>
+  <li><a href="#open-a-working-directory-on-unity-3-min" id="toc-open-a-working-directory-on-unity-3-min" class="nav-link" data-scroll-target="#open-a-working-directory-on-unity-3-min">4. Open a working directory on Unity (3 min)</a></li>
+  <li><a href="#open-vs-codes-integrated-terminal-and-verify-its-on-unity-2-min" id="toc-open-vs-codes-integrated-terminal-and-verify-its-on-unity-2-min" class="nav-link" data-scroll-target="#open-vs-codes-integrated-terminal-and-verify-its-on-unity-2-min">5. Open VS Code’s integrated terminal — and verify it’s on Unity (2 min)</a></li>
+  <li><a href="#install-your-chosen-ai-assistant-pick-one-track-1015-min" id="toc-install-your-chosen-ai-assistant-pick-one-track-1015-min" class="nav-link" data-scroll-target="#install-your-chosen-ai-assistant-pick-one-track-1015-min">6. Install your chosen AI assistant — pick ONE track (10–15 min)</a></li>
+  <li><a href="#use-your-assistant-to-write-and-run-a-script-10-min" id="toc-use-your-assistant-to-write-and-run-a-script-10-min" class="nav-link" data-scroll-target="#use-your-assistant-to-write-and-run-a-script-10-min">7. Use your assistant to write and run a script (10 min)</a></li>
+  <li><a href="#optional-set-up-auto-save-2-min" id="toc-optional-set-up-auto-save-2-min" class="nav-link" data-scroll-target="#optional-set-up-auto-save-2-min">8. (Optional) Set up auto-save (2 min)</a></li>
   </ul></li>
   <li><a href="#deliverables" id="toc-deliverables" class="nav-link" data-scroll-target="#deliverables">Deliverables</a></li>
   <li><a href="#self-check" id="toc-self-check" class="nav-link" data-scroll-target="#self-check">Self-check</a></li>
   <li><a href="#common-issues" id="toc-common-issues" class="nav-link" data-scroll-target="#common-issues">Common issues</a>
   <ul class="collapse">
   <li><a href="#vs-code-connecting-with-ssh-timed-out" id="toc-vs-code-connecting-with-ssh-timed-out" class="nav-link" data-scroll-target="#vs-code-connecting-with-ssh-timed-out">❌ VS Code “Connecting with SSH timed out”</a></li>
-  <li><a href="#claude-code-installed-on-the-wrong-side" id="toc-claude-code-installed-on-the-wrong-side" class="nav-link" data-scroll-target="#claude-code-installed-on-the-wrong-side">❌ Claude Code installed on the wrong side</a></li>
+  <li><a href="#assistant-installed-on-the-wrong-side" id="toc-assistant-installed-on-the-wrong-side" class="nav-link" data-scroll-target="#assistant-installed-on-the-wrong-side">❌ Assistant installed on the wrong side</a></li>
   <li><a href="#integrated-terminal-opens-on-the-mac-instead-of-unity" id="toc-integrated-terminal-opens-on-the-mac-instead-of-unity" class="nav-link" data-scroll-target="#integrated-terminal-opens-on-the-mac-instead-of-unity">❌ Integrated terminal opens on the Mac instead of Unity</a></li>
   <li><a href="#aliases-env-vars-from-.bashrc-dont-show-up-in-the-terminal" id="toc-aliases-env-vars-from-.bashrc-dont-show-up-in-the-terminal" class="nav-link" data-scroll-target="#aliases-env-vars-from-.bashrc-dont-show-up-in-the-terminal">❌ Aliases / env vars from <code>.bashrc</code> don’t show up in the terminal</a></li>
+  <li><a href="#copilot-says-status-sign-in-required-even-after-signing-in" id="toc-copilot-says-status-sign-in-required-even-after-signing-in" class="nav-link" data-scroll-target="#copilot-says-status-sign-in-required-even-after-signing-in">❌ Copilot says “Status: Sign in required” even after signing in</a></li>
+  <li><a href="#gemini-code-assist-says-no-access-with-my-buckeyemail-address" id="toc-gemini-code-assist-says-no-access-with-my-buckeyemail-address" class="nav-link" data-scroll-target="#gemini-code-assist-says-no-access-with-my-buckeyemail-address">❌ Gemini Code Assist says “no access” with my buckeyemail address</a></li>
+  <li><a href="#claude-code-says-claude-command-not-found-inside-vs-codes-terminal" id="toc-claude-code-says-claude-command-not-found-inside-vs-codes-terminal" class="nav-link" data-scroll-target="#claude-code-says-claude-command-not-found-inside-vs-codes-terminal">❌ Claude Code says “claude: command not found” inside VS Code’s terminal</a></li>
   </ul></li>
   <li><a href="#time-estimate" id="toc-time-estimate" class="nav-link" data-scroll-target="#time-estimate">Time estimate</a></li>
   <li><a href="#extensions-optional" id="toc-extensions-optional" class="nav-link" data-scroll-target="#extensions-optional">Extensions (optional)</a></li>
@@ -481,9 +484,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../labs/labs_overview.html">Labs</a></li><li class="breadcrumb-item"><a href="../labs/lab02_vscode_claude.html">Lab 02 — VS Code Remote-SSH + Claude Code</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../labs/labs_overview.html">Labs</a></li><li class="breadcrumb-item"><a href="../labs/lab02_vscode_ai.html">Lab 02 — VS Code Remote-SSH + an AI coding assistant</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Lab 02 — VS Code Remote-SSH + Claude Code</h1>
+<h1 class="title">Lab 02 — VS Code Remote-SSH + an AI coding assistant</h1>
 </div>
 
 
@@ -502,14 +505,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="goal" class="level1">
 <h1>Goal</h1>
-<p>Turn raw SSH access into a productive development environment: an editor that runs locally but sees files on the cluster, with an AI coding assistant integrated into the same workflow.</p>
-<p>By the end of this lab, you’ll be editing Python files that live on Unity, running them on Unity, asking Claude to debug them — all without ever leaving VS Code on your laptop.</p>
+<p>Turn raw SSH access into a productive development environment: an editor that runs locally but sees files on the cluster, with an <strong>AI coding assistant</strong> of your choice integrated into the same workflow.</p>
+<p>By the end of this lab you’ll be editing Python files that live on Unity, running them on Unity, asking your AI assistant to debug them — all without ever leaving VS Code on your laptop.</p>
+<p>You’ll pick <strong>one</strong> assistant for the rest of this course based on the institutional access you have through OSU. Your three options:</p>
+<ul>
+<li><strong>Claude Code</strong> (Anthropic) — terminal-driven, strong diff-review and agent-style edits</li>
+<li><strong>GitHub Copilot</strong> (Microsoft / GitHub) — free for students via <a href="https://education.github.com/">GitHub Education</a>, strong inline completions</li>
+<li><strong>Gemini Code Assist</strong> (Google) — through your OSU Google Workspace account</li>
+</ul>
+<p>Any of them works for every other lab. Pick the one whose login you already have.</p>
 <hr>
 <section id="reading" class="level2">
 <h2 class="anchored" data-anchor-id="reading">Reading</h2>
 <ul>
-<li><strong><a href="http://buckai-observatory.org/buckai-hpc-handbook/ssh/vscode_remote_ssh.html">VS Code Remote-SSH + Claude Code on HPC</a></strong> — read end-to-end (~20 minutes).</li>
+<li><strong><a href="http://buckai-observatory.org/buckai-hpc-handbook/ssh/vscode_remote_ssh.html">Handbook: VS Code Remote-SSH + AI Coding Assistants on HPC</a></strong> — sections 1–7 in detail. Section 7 covers each of the three assistants individually.</li>
 </ul>
+<p>Budget ~25 minutes for the reading.</p>
 <hr>
 </section>
 <section id="learning-objectives" class="level2">
@@ -518,8 +529,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ol type="1">
 <li><strong>Connect</strong> VS Code Remote-SSH to Unity using your <code>~/.ssh/config</code> from Lab 1.</li>
 <li><strong>Configure</strong> the VS Code SSH timeouts so the connection process accommodates Duo MFA.</li>
-<li><strong>Install</strong> the Claude Code extension on the <strong>remote</strong> (cluster) side, not just locally.</li>
-<li><strong>Use</strong> Claude Code to write and run a small script, with diff review in VS Code.</li>
+<li><strong>Install</strong> an AI coding assistant extension on the <strong>remote</strong> (cluster) side, not just locally.</li>
+<li><strong>Authenticate</strong> the assistant with an OSU institutional account where applicable.</li>
+<li><strong>Use</strong> the assistant to write and run a small script, with diff review or inline completion in VS Code.</li>
 </ol>
 <hr>
 </section>
@@ -528,8 +540,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><strong>Lab 1 complete</strong> — <code>ssh unity</code> works with one Duo prompt and multiplexing.</li>
 <li><strong>VS Code installed</strong> on your laptop (<a href="https://code.visualstudio.com">code.visualstudio.com</a>).</li>
-<li>A <strong>Claude account</strong> (the free tier suffices for this course). Sign up at <a href="https://claude.ai">claude.ai</a>.</li>
+<li>Account credentials for <strong>at least one</strong> of the three assistants:
+<ul>
+<li><strong>Claude Code:</strong> a Claude account (<a href="https://claude.ai">claude.ai</a>; free tier works for this course)</li>
+<li><strong>GitHub Copilot:</strong> a GitHub account with <a href="https://education.github.com/">GitHub Education</a> verification using your <code>.osu.edu</code> email (free for verified students)</li>
+<li><strong>Gemini Code Assist:</strong> an OSU Google account (your <code>buckeyemail</code> is typically linked)</li>
+</ul></li>
 </ul>
+<p>OSU students often have access to multiple of these — see <a href="http://buckai-observatory.org/buckai-hpc-handbook/ssh/vscode_remote_ssh.html#osu-institutional-access-to-enterprise-privacy-ai-tools">Handbook §7.1</a> for the institutional-access summary and privacy-tier guidance.</p>
 <hr>
 </section>
 <section id="tasks" class="level2">
@@ -539,7 +557,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ol type="1">
 <li>Open VS Code → Extensions panel (<code>Cmd+Shift+X</code>)</li>
 <li>Search for <strong>Remote - SSH</strong></li>
-<li>Install the one published by <strong>Microsoft</strong> (verified publisher checkmark)</li>
+<li>Install the one published by <strong>Microsoft</strong> (verified publisher)</li>
 </ol>
 </section>
 <section id="configure-vs-code-timeouts-5-min" class="level3">
@@ -553,7 +571,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         "unity": "linux"
     }
 }</code></pre>
-<p>Save. See <a href="http://buckai-observatory.org/buckai-hpc-handbook/ssh/vscode_remote_ssh.html#configure-vs-code-timeouts">handbook §3</a> for what each setting does.</p>
+<p>Save.</p>
 </section>
 <section id="connect-to-unity-5-min" class="level3">
 <h3 class="anchored" data-anchor-id="connect-to-unity-5-min">3. Connect to Unity (5 min)</h3>
@@ -565,64 +583,116 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ol>
 <p>If it hangs or times out, see “Common issues” below.</p>
 </section>
-<section id="open-a-working-directory-on-unity-5-min" class="level3">
-<h3 class="anchored" data-anchor-id="open-a-working-directory-on-unity-5-min">4. Open a working directory on Unity (5 min)</h3>
+<section id="open-a-working-directory-on-unity-3-min" class="level3">
+<h3 class="anchored" data-anchor-id="open-a-working-directory-on-unity-3-min">4. Open a working directory on Unity (3 min)</h3>
 <ol type="1">
 <li><strong>File → Open Folder…</strong></li>
 <li>Navigate to (or create) <code>~/hpc_practicum/</code> on Unity</li>
 <li>Open it</li>
 </ol>
 </section>
-<section id="open-vs-codes-integrated-terminal-and-verify-its-on-unity-5-min" class="level3">
-<h3 class="anchored" data-anchor-id="open-vs-codes-integrated-terminal-and-verify-its-on-unity-5-min">5. Open VS Code’s integrated terminal — and verify it’s on Unity (5 min)</h3>
+<section id="open-vs-codes-integrated-terminal-and-verify-its-on-unity-2-min" class="level3">
+<h3 class="anchored" data-anchor-id="open-vs-codes-integrated-terminal-and-verify-its-on-unity-2-min">5. Open VS Code’s integrated terminal — and verify it’s on Unity (2 min)</h3>
 <p>Press <code>Ctrl+`</code> (backtick). The terminal that opens should be running on <strong>Unity</strong>, not on your Mac. Confirm:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">hostname</span>              <span class="co"># should be a Unity hostname, not your laptop's</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="va">$USER</span>            <span class="co"># should be yourname.##</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="install-claude-code-extension-on-the-remote-side-10-min" class="level3">
-<h3 class="anchored" data-anchor-id="install-claude-code-extension-on-the-remote-side-10-min">6. Install Claude Code extension on the remote side (10 min)</h3>
+<section id="install-your-chosen-ai-assistant-pick-one-track-1015-min" class="level3">
+<h3 class="anchored" data-anchor-id="install-your-chosen-ai-assistant-pick-one-track-1015-min">6. Install your chosen AI assistant — pick ONE track (10–15 min)</h3>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Important
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>The single most common mistake</strong>: installing the extension on <strong>Local</strong> instead of <strong>SSH: unity</strong>. After installing, the Extensions panel will show two sections — make sure your assistant appears under <strong>“SSH: unity - Installed”</strong>, not just under “Local - Installed”. If it’s only local, click the extension’s gear icon → <strong>Install in SSH: unity</strong>.</p>
+</div>
+</div>
+<section id="track-a-claude-code" class="level4">
+<h4 class="anchored" data-anchor-id="track-a-claude-code">Track A — Claude Code</h4>
 <ol type="1">
-<li>Open Extensions panel (<code>Cmd+Shift+X</code>)</li>
-<li>Search for <strong>Claude Code</strong></li>
-<li><strong>Critical:</strong> Look at the panel — you’ll see two sections: <strong>Local - Installed</strong> and <strong>SSH: unity - Installed</strong>. Install it under the <strong>SSH: unity</strong> section.</li>
-<li>Authorize Claude in VS Code (it’ll guide you through a browser-based sign-in).</li>
+<li>From a fresh laptop browser tab, sign in at <a href="https://claude.ai">claude.ai</a> once so the auth flow is ready.</li>
+<li>In the VS Code integrated terminal (on Unity), install the Claude CLI per <a href="https://docs.anthropic.com/claude-code">Anthropic’s instructions</a>.</li>
+<li><code>cd ~/hpc_practicum/ &amp;&amp; claude</code> — the first run prompts to install the VS Code extension. Accept.</li>
+<li>Confirm in the Extensions panel that <strong>Claude Code</strong> appears under <strong>SSH: unity - Installed</strong>.</li>
 </ol>
-<p>✅ <strong>Self-check:</strong> In the Extensions panel, “Claude Code” should show under the “SSH: unity - Installed” section.</p>
+<p>✅ <strong>Self-check:</strong> In an integrated terminal, <code>which claude</code> returns a path on Unity, and the Claude Code icon is visible in VS Code’s left sidebar.</p>
 </section>
-<section id="use-claude-to-write-and-run-a-script-10-min" class="level3">
-<h3 class="anchored" data-anchor-id="use-claude-to-write-and-run-a-script-10-min">7. Use Claude to write and run a script (10 min)</h3>
-<p>In the VS Code chat panel (Claude icon in the sidebar), ask:</p>
-<blockquote class="blockquote">
-<p>Create a Python file <code>hello_cluster.py</code> in this directory that: - Prints the hostname - Prints the current Slurm-related env vars (or notes that none are set if we’re on the login node) - Prints the available CPU count and total RAM Then run it.</p>
-</blockquote>
-<p>Claude will:</p>
+<section id="track-b-github-copilot" class="level4">
+<h4 class="anchored" data-anchor-id="track-b-github-copilot">Track B — GitHub Copilot</h4>
 <ol type="1">
-<li>Propose the file content (you can accept or modify)</li>
-<li>The diff viewer pops up — review and accept</li>
-<li>Claude runs the file in the integrated terminal; the output appears</li>
+<li><strong>One-time:</strong> activate your GitHub Education student benefits at <a href="https://education.github.com/">education.github.com</a> using your <code>.osu.edu</code> email. Wait for verification (can take a few minutes to a day).</li>
+<li>In VS Code’s Extensions panel (<code>Cmd+Shift+X</code>), search for <strong>GitHub Copilot</strong> and <strong>GitHub Copilot Chat</strong>.</li>
+<li><strong>Install both</strong> — and make sure each shows under <strong>SSH: unity - Installed</strong>.</li>
+<li>When prompted, sign in with your GitHub account; authorize Copilot in your browser.</li>
 </ol>
+<p>✅ <strong>Self-check:</strong> A small Copilot icon appears in the VS Code status bar (bottom-right). Click it to confirm “Status: Ready”.</p>
+</section>
+<section id="track-c-gemini-code-assist" class="level4">
+<h4 class="anchored" data-anchor-id="track-c-gemini-code-assist">Track C — Gemini Code Assist</h4>
+<ol type="1">
+<li><strong>One-time:</strong> verify your OSU Google account works at <a href="https://gemini.google.com">gemini.google.com</a>. Sign in with your <code>buckeyemail.osu.edu</code> address.</li>
+<li>In VS Code’s Extensions panel, search for <strong>Gemini Code Assist</strong>.</li>
+<li>Install — and make sure it shows under <strong>SSH: unity - Installed</strong>.</li>
+<li>Sign in with your Google account when prompted.</li>
+</ol>
+<p>✅ <strong>Self-check:</strong> A Gemini icon appears in VS Code’s left sidebar; clicking it opens a chat panel.</p>
+</section>
+</section>
+<section id="use-your-assistant-to-write-and-run-a-script-10-min" class="level3">
+<h3 class="anchored" data-anchor-id="use-your-assistant-to-write-and-run-a-script-10-min">7. Use your assistant to write and run a script (10 min)</h3>
+<p>The exact UI differs slightly per tool, but every one of them can take a natural-language request and either propose code in chat or directly edit a file. Try this:</p>
+<p><strong>The prompt</strong> (paste into your assistant’s chat or terminal):</p>
+<blockquote class="blockquote">
+<p>Create a Python file <code>hello_cluster.py</code> in this directory that:</p>
+<ul>
+<li>Prints the hostname of the machine it’s running on</li>
+<li>Prints any environment variables starting with “SLURM_” (or notes if there are none — we’re on the login node, not a Slurm job)</li>
+<li>Prints the available CPU count (<code>os.cpu_count()</code>) and total RAM (using <code>psutil.virtual_memory().total</code> if <code>psutil</code> is installed, otherwise just skip)</li>
+</ul>
+<p>Then run it.</p>
+</blockquote>
+<p>What you should see depends on the assistant:</p>
+<ul>
+<li><strong>Claude Code:</strong> the diff viewer pops up showing the proposed <code>hello_cluster.py</code>. Accept. Claude then runs it in the integrated terminal; the output appears.</li>
+<li><strong>Copilot Chat:</strong> the chat panel shows the proposed code. Click <strong>Apply</strong> to create the file. Then run it manually: <code>python hello_cluster.py</code>.</li>
+<li><strong>Gemini Code Assist:</strong> the chat shows the proposed code. Click <strong>Insert</strong> or copy-paste into a new file. Run it manually.</li>
+</ul>
 <p>Read the output. Confirm you understand each printed value.</p>
 </section>
-<section id="optional-but-useful-set-up-auto-save-2-min" class="level3">
-<h3 class="anchored" data-anchor-id="optional-but-useful-set-up-auto-save-2-min">8. (Optional but useful) Set up auto-save (2 min)</h3>
-<p><code>Cmd+,</code> to open settings, search <strong>auto save</strong> → set <strong>Auto Save</strong> to <code>afterDelay</code> with delay <code>1000</code>. This makes the editor reload changes Claude makes without conflicting with unsaved buffer state.</p>
+<section id="optional-set-up-auto-save-2-min" class="level3">
+<h3 class="anchored" data-anchor-id="optional-set-up-auto-save-2-min">8. (Optional) Set up auto-save (2 min)</h3>
+<p><code>Cmd+,</code> to open settings, search <strong>auto save</strong> → set <strong>Auto Save</strong> to <code>afterDelay</code> with delay <code>1000</code>. When your assistant edits an already-open file, the editor reloads cleanly.</p>
 <hr>
 </section>
 </section>
 <section id="deliverables" class="level2">
 <h2 class="anchored" data-anchor-id="deliverables">Deliverables</h2>
+<p>Save to <code>lab02/</code> in your personal repo:</p>
 <ol type="1">
-<li><p><strong>Screenshot</strong> of VS Code connected to Unity, showing:</p>
+<li><p><strong>Screenshot</strong> showing:</p>
 <ul>
 <li>Bottom-left <strong><code>SSH: unity</code></strong> indicator in green</li>
 <li>The integrated terminal showing a Unity hostname</li>
-<li>The Extensions panel scrolled to show <strong>Claude Code</strong> under “SSH: unity - Installed” Save as <code>lab02/vscode_connected.png</code>.</li>
+<li>The Extensions panel scrolled to show your AI assistant’s extension under <strong>“SSH: unity - Installed”</strong></li>
+</ul>
+<p>Save as <code>lab02/vscode_connected.png</code>.</p></li>
+<li><p><strong><code>lab02/hello_cluster.py</code></strong> — the file your assistant generated (or your edited version), saved on Unity in <code>~/hpc_practicum/</code> and copied to your deliverables.</p></li>
+<li><p><strong><code>lab02/which_assistant.md</code></strong> — a brief note (3–5 sentences):</p>
+<ul>
+<li>Which assistant did you install — Claude, Copilot, or Gemini?</li>
+<li>Which OSU institutional account did you use to authenticate?</li>
+<li>Why did you pick this one (access, familiarity, recommendation)?</li>
 </ul></li>
-<li><p><strong>The <code>hello_cluster.py</code> file</strong> Claude generated (or your edited version), saved on Unity in <code>~/hpc_practicum/</code> and copied to <code>lab02/hello_cluster.py</code> in your course deliverables.</p></li>
-<li><p><strong>A short reflection</strong> (3–5 sentences) in <code>lab02/reflection.md</code>:</p>
+<li><p><strong><code>lab02/reflection.md</code></strong> — 3–5 sentences:</p>
 <ul>
 <li>What does it mean that the integrated terminal “runs on Unity”?</li>
 <li>Where does <code>hello_cluster.py</code> physically live — on your Mac or on Unity?</li>
+<li>What’s one thing that would have surprised past-you about how this AI-assisted, remote-cluster workflow feels?</li>
 </ul></li>
 </ol>
 <hr>
@@ -632,8 +702,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul class="task-list">
 <li><label><input type="checkbox">You can close your laptop lid, reopen it, and VS Code automatically reconnects to Unity with no Duo prompt</label></li>
 <li><label><input type="checkbox"><code>hostname</code> in the integrated terminal returns a Unity hostname</label></li>
-<li><label><input type="checkbox">You can ask Claude to edit <code>hello_cluster.py</code> and see the diff viewer pop up</label></li>
-<li><label><input type="checkbox">Claude Code extension is installed on the remote (“SSH: unity”) side, not local</label></li>
+<li><label><input type="checkbox">Your chosen assistant’s extension appears under <strong>“SSH: unity - Installed”</strong>, not just under “Local - Installed”</label></li>
+<li><label><input type="checkbox">You can ask your assistant to edit a file and see a diff or insertion proposal in VS Code</label></li>
 </ul>
 <hr>
 </section>
@@ -643,36 +713,54 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="vs-code-connecting-with-ssh-timed-out">❌ VS Code “Connecting with SSH timed out”</h3>
 <p>Most often: SSH multiplexing isn’t working, so VS Code’s parallel sub-connections each trigger Duo and race. Verify Lab 1’s Section 7 (two <code>ssh unity</code> from regular Terminal should give one Duo and one instant connect). If that works, increase <code>remote.SSH.connectTimeout</code> to 180.</p>
 </section>
-<section id="claude-code-installed-on-the-wrong-side" class="level3">
-<h3 class="anchored" data-anchor-id="claude-code-installed-on-the-wrong-side">❌ Claude Code installed on the wrong side</h3>
-<p>If you see Claude Code only under “Local - Installed”, click the gear → <strong>Install in SSH: unity</strong>.</p>
+<section id="assistant-installed-on-the-wrong-side" class="level3">
+<h3 class="anchored" data-anchor-id="assistant-installed-on-the-wrong-side">❌ Assistant installed on the wrong side</h3>
+<p>If your assistant only appears under “Local - Installed”, click the gear → <strong>Install in SSH: unity</strong>. This is <em>the</em> most common source of “why doesn’t it see my files?” frustration.</p>
 </section>
 <section id="integrated-terminal-opens-on-the-mac-instead-of-unity" class="level3">
 <h3 class="anchored" data-anchor-id="integrated-terminal-opens-on-the-mac-instead-of-unity">❌ Integrated terminal opens on the Mac instead of Unity</h3>
-<p>You opened a Local VS Code window instead of one connected to unity. Use <code>Cmd+Shift+P</code> → <strong>Remote-SSH: Connect to Host</strong> to open a new remote window. The terminal in <em>that</em> window will be on Unity.</p>
+<p>You opened a Local VS Code window instead of one connected to Unity. Use <code>Cmd+Shift+P</code> → <strong>Remote-SSH: Connect to Host</strong> to open a new remote window. The terminal in <em>that</em> window will be on Unity.</p>
 </section>
 <section id="aliases-env-vars-from-.bashrc-dont-show-up-in-the-terminal" class="level3">
 <h3 class="anchored" data-anchor-id="aliases-env-vars-from-.bashrc-dont-show-up-in-the-terminal">❌ Aliases / env vars from <code>.bashrc</code> don’t show up in the terminal</h3>
-<p>Your <code>.bash_profile</code> needs to source <code>.bashrc</code>. On Unity the default does this already — see <a href="http://buckai-observatory.org/buckai-hpc-handbook/hpc/shell_environment.html#startup-files-bash_profile-vs-bashrc">handbook §6</a> of Shell Environment for the fix if your <code>.bash_profile</code> is non-default.</p>
+<p>Your <code>.bash_profile</code> needs to source <code>.bashrc</code>. On Unity the default does this already — see <a href="http://buckai-observatory.org/buckai-hpc-handbook/hpc/shell_environment.html#startup-files-bash_profile-vs-bashrc">Handbook §2 of Shell Environment</a> for the fix if your <code>.bash_profile</code> is non-default.</p>
+</section>
+<section id="copilot-says-status-sign-in-required-even-after-signing-in" class="level3">
+<h3 class="anchored" data-anchor-id="copilot-says-status-sign-in-required-even-after-signing-in">❌ Copilot says “Status: Sign in required” even after signing in</h3>
+<p>This happens if your GitHub Education verification hasn’t completed yet, or your Copilot subscription expired. Visit <a href="https://github.com/settings/copilot">github.com/settings/copilot</a> to check status.</p>
+</section>
+<section id="gemini-code-assist-says-no-access-with-my-buckeyemail-address" class="level3">
+<h3 class="anchored" data-anchor-id="gemini-code-assist-says-no-access-with-my-buckeyemail-address">❌ Gemini Code Assist says “no access” with my buckeyemail address</h3>
+<p>OSU’s Google Workspace activation can lag — your departmental admin or the OSU IT help desk can sometimes expedite, but it may also just need to be re-tried later. In the meantime, switch to Track A or Track B.</p>
+</section>
+<section id="claude-code-says-claude-command-not-found-inside-vs-codes-terminal" class="level3">
+<h3 class="anchored" data-anchor-id="claude-code-says-claude-command-not-found-inside-vs-codes-terminal">❌ Claude Code says “claude: command not found” inside VS Code’s terminal</h3>
+<p>The CLI wasn’t installed on the cluster yet (Task 6 step 2), or your <code>PATH</code> doesn’t include where it went. Check <code>ls -l ~/.npm-global/bin/claude</code> (or wherever the install put it) and add to <code>PATH</code> in your <code>.bashrc</code> if needed.</p>
 <hr>
 </section>
 </section>
 <section id="time-estimate" class="level2">
 <h2 class="anchored" data-anchor-id="time-estimate">Time estimate</h2>
 <ul>
-<li>Reading: ~20 minutes</li>
-<li>Lab tasks: ~45 minutes (the first VS Code Remote-SSH connect downloads the VS Code Server on Unity, which takes ~30 seconds once)</li>
-<li>Reflection: ~5 minutes</li>
+<li>Reading: ~25 min</li>
+<li>Lab tasks: ~50 min (the first VS Code Remote-SSH connect downloads the VS Code Server on Unity, which takes ~30 seconds once)</li>
+<li>Deliverables: ~10 min</li>
 </ul>
-<p><strong>Total: ~70 minutes</strong></p>
+<p><strong>Total: ~75 minutes</strong></p>
 <hr>
 </section>
 <section id="extensions-optional" class="level2">
 <h2 class="anchored" data-anchor-id="extensions-optional">Extensions (optional)</h2>
 <ul>
+<li><strong>Install a second assistant</strong> to compare them side-by-side. They don’t conflict in VS Code — you might end up using Copilot for inline completions and Claude Code in the terminal for bigger edits, for example.</li>
 <li><strong>Set up VS Code’s settings sync</strong> so your remote VS Code configuration follows you to new laptops.</li>
-<li>Try the <strong>selection-prompting shortcut</strong>: highlight code in an editor pane, press <code>Option+K</code> (Mac), and a precise <code>@file#L23-L45</code> reference is inserted into your Claude prompt.</li>
-<li>Explore the <strong>Problems panel</strong> — install a Python linter (<code>pylint</code> or <code>ruff</code>) on Unity, and watch Claude see and fix the errors it surfaces.</li>
+<li><strong>Try the selection-prompting shortcut</strong> for whichever assistant you installed:
+<ul>
+<li>Claude Code: <code>Option+K</code> inserts an <code>@file#L23-L45</code> reference into your Claude prompt</li>
+<li>Copilot: <code>Cmd+I</code> opens an inline chat at the selection</li>
+<li>Gemini: right-click → “Ask Gemini”</li>
+</ul></li>
+<li><strong>Explore the Problems panel</strong> — install a Python linter (<code>pylint</code> or <code>ruff</code>) on Unity in a mamba env, then watch your assistant see and fix the errors it surfaces.</li>
 </ul>
 <hr>
 </section>

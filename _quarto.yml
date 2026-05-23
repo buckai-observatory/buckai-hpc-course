@@ -20,7 +20,7 @@ website:
         contents:
           - labs/labs_overview.qmd
           - labs/lab01_ssh_setup.qmd
-          - labs/lab02_vscode_claude.qmd
+          - labs/lab02_vscode_ai.qmd
           - labs/lab03_shell_environment.qmd
           - labs/lab04_persistent_sessions.qmd
           - labs/lab05_mamba_envs.qmd

@@ -313,4 +313,4 @@ The `AddKeysToAgent yes` + `UseKeychain yes` combination is doing a lot of work 
 
 ## What's next?
 
-Once SSH is working, move on to **[Lab 02 — VS Code Remote-SSH + Claude Code](lab02_vscode_claude.qmd)**, where you'll turn this raw SSH access into a full editor + AI-assistant development environment.
+Once SSH is working, move on to **[Lab 02 — VS Code Remote-SSH + an AI coding assistant](lab02_vscode_ai.qmd)**, where you'll turn this raw SSH access into a full editor + AI-assistant development environment.

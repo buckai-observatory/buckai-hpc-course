@@ -21,7 +21,7 @@ Over a semester, you will work through 12 weekly hands-on labs plus a 3-week cap
 By the end of this practicum you will be able to:
 
 1. **Connect** to OSU's Unity HPC cluster securely from your laptop via SSH, with multiplexing so Duo only prompts once.
-2. **Develop** on the cluster using VS Code Remote-SSH plus an AI coding assistant (Claude Code).
+2. **Develop** on the cluster using VS Code Remote-SSH plus an AI coding assistant of your choice (Claude Code, GitHub Copilot, or Gemini Code Assist).
 3. **Configure** your shell environment (`.bashrc`, aliases, `PATH`, `umask 002` for group collaboration) for productive long-term use.
 4. **Maintain persistent sessions** that survive disconnects using `tmux` and the `livenode` pattern.
 5. **Build and share reproducible Python environments** with mamba, understanding the failure modes of mixing pip with conda.
@@ -51,7 +51,7 @@ By the end of this practicum you will be able to:
 | Week | Topic | Lab | Reading |
 |---:|---|---|---|
 | 1  | SSH and connection multiplexing | [Lab 01](labs/lab01_ssh_setup.qmd) | Handbook: SSH Setup, SSH Keys |
-| 2  | VS Code Remote-SSH + Claude Code | [Lab 02](labs/lab02_vscode_claude.qmd) | Handbook: VS Code Remote-SSH |
+| 2  | VS Code Remote-SSH + an AI coding assistant | [Lab 02](labs/lab02_vscode_ai.qmd) | Handbook: VS Code Remote-SSH |
 | 3  | Shell environment foundations | [Lab 03](labs/lab03_shell_environment.qmd) | Handbook: Shell Environment §1–4 |
 | 4  | Persistent sessions: tmux + livenode | [Lab 04](labs/lab04_persistent_sessions.qmd) | Handbook: Persistent Sessions |
 | 5  | Mamba and your first project env | [Lab 05](labs/lab05_mamba_envs.qmd) | Handbook: Python Environments §1–5 |
@@ -108,13 +108,18 @@ You also need a working laptop with:
 
 - **macOS** (most handbook examples) or **Linux** (analogous); **Windows users:** use [WSL2](https://learn.microsoft.com/en-us/windows/wsl/install) for the SSH parts.
 - **VS Code** (free, [code.visualstudio.com](https://code.visualstudio.com))
-- An **AI coding assistant** account — Claude Code is what the labs use. The free tier suffices for the course.
+- An **AI coding assistant** account. You'll pick one of these in Lab 2 and use it for the rest of the course:
+  - **Claude Code** ([claude.ai](https://claude.ai)) — free tier works
+  - **GitHub Copilot** — free for verified students through [GitHub Education](https://education.github.com/)
+  - **Gemini Code Assist** — through your OSU Google Workspace / `buckeyemail.osu.edu` account
+
+  OSU students often have institutional access to more than one of these, with enterprise-privacy terms. Pick whichever fits your existing accounts.
 
 ---
 
 ## 8. Academic integrity and AI use
 
-This course explicitly **expects** you to use AI coding assistants — Claude Code is one of the deliverables to install in Lab 2. Using AI to debug, explain errors, suggest commands, or write Slurm scripts is **encouraged**.
+This course explicitly **expects** you to use AI coding assistants — installing one (your choice among Claude Code, GitHub Copilot, or Gemini Code Assist) is a deliverable in Lab 2. Using AI to debug, explain errors, suggest commands, or write Slurm scripts is **encouraged**.
 
 What we ask of you instead:
 

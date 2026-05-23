@@ -316,8 +316,8 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./labs/lab02_vscode_claude.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Lab 02 — VS Code Remote-SSH + Claude Code</span></a>
+  <a href="./labs/lab02_vscode_ai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Lab 02 — VS Code Remote-SSH + an AI coding assistant</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -463,7 +463,7 @@ ul.task-list li input[type="checkbox"] {
 <p>By the end of this practicum you will be able to:</p>
 <ol type="1">
 <li><strong>Connect</strong> to OSU’s Unity HPC cluster securely from your laptop via SSH, with multiplexing so Duo only prompts once.</li>
-<li><strong>Develop</strong> on the cluster using VS Code Remote-SSH plus an AI coding assistant (Claude Code).</li>
+<li><strong>Develop</strong> on the cluster using VS Code Remote-SSH plus an AI coding assistant of your choice (Claude Code, GitHub Copilot, or Gemini Code Assist).</li>
 <li><strong>Configure</strong> your shell environment (<code>.bashrc</code>, aliases, <code>PATH</code>, <code>umask 002</code> for group collaboration) for productive long-term use.</li>
 <li><strong>Maintain persistent sessions</strong> that survive disconnects using <code>tmux</code> and the <code>livenode</code> pattern.</li>
 <li><strong>Build and share reproducible Python environments</strong> with mamba, understanding the failure modes of mixing pip with conda.</li>
@@ -511,8 +511,8 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td style="text-align: right;">2</td>
-<td>VS Code Remote-SSH + Claude Code</td>
-<td><a href="./labs/lab02_vscode_claude.html">Lab 02</a></td>
+<td>VS Code Remote-SSH + an AI coding assistant</td>
+<td><a href="./labs/lab02_vscode_ai.html">Lab 02</a></td>
 <td>Handbook: VS Code Remote-SSH</td>
 </tr>
 <tr class="odd">
@@ -636,13 +636,19 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><strong>macOS</strong> (most handbook examples) or <strong>Linux</strong> (analogous); <strong>Windows users:</strong> use <a href="https://learn.microsoft.com/en-us/windows/wsl/install">WSL2</a> for the SSH parts.</li>
 <li><strong>VS Code</strong> (free, <a href="https://code.visualstudio.com">code.visualstudio.com</a>)</li>
-<li>An <strong>AI coding assistant</strong> account — Claude Code is what the labs use. The free tier suffices for the course.</li>
+<li>An <strong>AI coding assistant</strong> account. You’ll pick one of these in Lab 2 and use it for the rest of the course:
+<ul>
+<li><strong>Claude Code</strong> (<a href="https://claude.ai">claude.ai</a>) — free tier works</li>
+<li><strong>GitHub Copilot</strong> — free for verified students through <a href="https://education.github.com/">GitHub Education</a></li>
+<li><strong>Gemini Code Assist</strong> — through your OSU Google Workspace / <code>buckeyemail.osu.edu</code> account</li>
+</ul>
+OSU students often have institutional access to more than one of these, with enterprise-privacy terms. Pick whichever fits your existing accounts.</li>
 </ul>
 <hr>
 </section>
 <section id="academic-integrity-and-ai-use" class="level2">
 <h2 class="anchored" data-anchor-id="academic-integrity-and-ai-use">8. Academic integrity and AI use</h2>
-<p>This course explicitly <strong>expects</strong> you to use AI coding assistants — Claude Code is one of the deliverables to install in Lab 2. Using AI to debug, explain errors, suggest commands, or write Slurm scripts is <strong>encouraged</strong>.</p>
+<p>This course explicitly <strong>expects</strong> you to use AI coding assistants — installing one (your choice among Claude Code, GitHub Copilot, or Gemini Code Assist) is a deliverable in Lab 2. Using AI to debug, explain errors, suggest commands, or write Slurm scripts is <strong>encouraged</strong>.</p>
 <p>What we ask of you instead:</p>
 <ul>
 <li><strong>Understand</strong> what the AI writes before submitting it as your work. If the AI gives you a <code>#SBATCH --gpus=4</code> line, you should be able to explain why 4 GPUs versus 1.</li>

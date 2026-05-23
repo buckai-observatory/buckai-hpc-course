@@ -13,8 +13,8 @@ You should generally do the labs in order — later ones assume earlier setup is
 [**Lab 01 — SSH config and multiplexing**](lab01_ssh_setup.qmd)
 : Generate an SSH key, copy it to ASC and Unity, write a `~/.ssh/config` with connection multiplexing, and demonstrate that `ssh unity` works with only one Duo prompt per ten-minute window. **Deliverable:** working SSH config + screenshot/log showing two consecutive logins with only one Duo tap.
 
-[**Lab 02 — VS Code Remote-SSH + Claude Code**](lab02_vscode_claude.qmd)
-: Install VS Code, set up Remote-SSH timeouts, connect to Unity, install the Claude Code extension on the *remote* side, and have Claude write and run a small "hello, cluster" script. **Deliverable:** screenshot of VS Code connected to Unity with the Claude Code extension active, plus the generated `hello.py`.
+[**Lab 02 — VS Code Remote-SSH + an AI coding assistant**](lab02_vscode_ai.qmd)
+: Install VS Code, set up Remote-SSH timeouts, connect to Unity, and install one of three AI coding assistants — **Claude Code**, **GitHub Copilot**, or **Gemini Code Assist** — on the *remote* side. Have your chosen assistant write and run a small "hello, cluster" script. **Deliverable:** screenshot of VS Code connected to Unity with your chosen assistant's extension active, plus the generated `hello_cluster.py`.
 
 [**Lab 03 — Shell environment foundations**](lab03_shell_environment.qmd)
 : Inspect your `.bash_profile` and `.bashrc`, add `umask 002`, install 5 useful aliases, find your Unix groups and Slurm partitions. **Deliverable:** annotated `.bashrc` diff + output of `groups` and `sacctmgr show association user=$USER`.
