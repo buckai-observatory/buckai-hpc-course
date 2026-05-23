@@ -1,0 +1,68 @@
+---
+title: "Lab 11 — Job arrays for many independent tasks"
+---
+
+::: {.callout-note}
+**Status:** stub. The format below is the template for the lab; the prose still needs to be expanded.
+:::
+
+# Goal
+
+Process **many similar inputs** in parallel with a single Slurm submission using a **job array**, instead of writing a loop that submits one job per file (which is bad-citizen behavior on the cluster).
+
+---
+
+## Reading
+
+- [Handbook: CPU Templates §4](http://buckai-observatory.org/buckai-hpc-handbook/slurm/slurm_cpu_templates.html#job-arrays-many-similar-tasks) — the job-array template and its explanation.
+
+---
+
+## Learning objectives
+
+1. Write a Slurm array job with `--array=0-N` and an index-into-files pattern.
+2. Use the `%A_%a` output naming scheme to keep array logs distinguishable.
+3. Cap the number of concurrent tasks with `%K` syntax (`--array=0-99%20`) — and explain why this matters on a shared cluster.
+4. Confirm completion across all array tasks at once.
+
+---
+
+## Tasks (sketch)
+
+1. **Provided:** a directory `~/lab11_data/` with 20 CSV files of varying sizes.
+2. Write `process_one.py` that takes one filename as argument and produces one output file (e.g. summary statistics).
+3. Write `process_array.slurm` using a job-array pattern: map `$SLURM_ARRAY_TASK_ID` → one of the 20 files, run `process_one.py` on it.
+4. Use `--array=0-19%5` to cap concurrent tasks at 5.
+5. Submit, watch `squeue -u $USER` show many tasks (`12345_0`, `12345_1`, ...).
+6. Verify all 20 output files exist.
+
+---
+
+## Deliverables
+
+1. `lab11/process_one.py` — the per-file processing script.
+2. `lab11/process_array.slurm` — the array submission script.
+3. `lab11/output_listing.txt` — `ls -la` of the output directory showing 20 files.
+4. `lab11/seff_one_task.txt` — `seff 12345_0` (or any one task's efficiency).
+5. `lab11/reflection.md` — 3–5 sentences: why is the concurrent cap (`%K`) important? What goes wrong without it?
+
+---
+
+## Self-check
+
+- [ ] All 20 outputs were produced
+- [ ] Each task wrote to its own log file (`logs/process_array-12345_0.out`, `_1`, etc.)
+- [ ] You can name two scenarios where job arrays are the right choice over a bash loop submitting jobs
+
+---
+
+## Time estimate
+
+~1 hour.
+
+---
+
+## Extensions
+
+- Add **dependent jobs**: a follow-up "aggregate" job that runs only after all 20 array tasks succeed, using `--dependency=afterok:12345`.
+- Try `srun` inside the array script to launch the processing in a sub-allocation — useful when each task itself needs multiple CPUs.

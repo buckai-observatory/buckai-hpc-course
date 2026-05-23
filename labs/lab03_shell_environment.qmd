@@ -1,0 +1,67 @@
+---
+title: "Lab 03 — Shell environment foundations"
+---
+
+::: {.callout-note}
+**Status:** stub. The format below is the template for the lab; the prose still needs to be expanded.
+:::
+
+# Goal
+
+Configure your `~/.bashrc` for productive, collaborative HPC work — aliases that save typing, `umask 002` so files you create are readable by your group, and a clear understanding of which Unix groups and Slurm partitions you belong to.
+
+---
+
+## Reading
+
+- [Handbook: Shell Environment](http://buckai-observatory.org/buckai-hpc-handbook/hpc/shell_environment.html) — sections 1–4 (startup files, aliases, groups & partitions).
+
+---
+
+## Learning objectives
+
+1. Explain the difference between `.bash_profile` and `.bashrc` and verify yours are correctly chained.
+2. Find your own Unix groups (`groups`, `id`) and Slurm partitions (`sacctmgr show association user=$USER`).
+3. Add `umask 002` to your `.bashrc` and understand why it matters for shared lab directories.
+4. Install 5+ useful aliases tailored to your workflow.
+
+---
+
+## Tasks (sketch)
+
+1. Inspect `~/.bash_profile` — does it source `.bashrc`? (On Unity it should by default.)
+2. Run `groups` and `id` — record what you see.
+3. Run `sacctmgr show association user=$USER format=Account,Partition` — note which partitions you can submit to.
+4. Add `umask 002` to your `.bashrc`.
+5. Add 5 useful aliases (suggestions: `getnode`, `runs`, `lst`, `proj`, `rpwd` — adapt to your real paths).
+6. `source ~/.bashrc` to apply.
+7. Test each alias.
+
+---
+
+## Deliverables
+
+1. `lab03/bashrc_diff.patch` — the diff between your `.bashrc` before/after this lab.
+2. `lab03/groups_partitions.txt` — output of `groups`, `id`, and `sacctmgr show association user=$USER`.
+3. `lab03/reflection.md` — 3–5 sentences explaining what `umask 002` does and why it matters for shared lab directories.
+
+---
+
+## Self-check
+
+- [ ] Each new alias runs from a fresh shell (open a new VS Code terminal — they should be loaded automatically)
+- [ ] `umask` in a fresh shell prints `0002`
+- [ ] You can name at least one Slurm partition you're authorized to submit to
+
+---
+
+## Time estimate
+
+~1 hour.
+
+---
+
+## Extensions
+
+- Add a function (not just an alias) — e.g. `slinfo()` from the handbook — that takes a Slurm job ID and returns its working directory.
+- Set up a `~/.secrets` file (chmod 600) for any API keys, sourced from `.bashrc` but kept out of version control.

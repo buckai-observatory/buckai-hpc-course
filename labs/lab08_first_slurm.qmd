@@ -1,0 +1,87 @@
+---
+title: "Lab 08 — Your first Slurm batch job"
+---
+
+::: {.callout-note}
+**Status:** stub. The format below is the template for the lab; the prose still needs to be expanded.
+:::
+
+# Goal
+
+Write your first **unattended** Slurm batch job — submit it with `sbatch`, monitor with `squeue`, find its output, cancel one, and use `seff` to read its post-mortem efficiency report.
+
+---
+
+## Reading
+
+- [Handbook: Slurm Basics](http://buckai-observatory.org/buckai-hpc-handbook/slurm/slurm_basics.html) — end-to-end.
+
+---
+
+## Learning objectives
+
+1. Write a minimal `myjob.slurm` script with the right `#SBATCH` directives.
+2. Submit with `sbatch`, monitor with `squeue -u $USER`, find output in `logs/`.
+3. Submit a longer job, then **cancel it** with `scancel`.
+4. Read `seff <jobid>` and explain what each line of the efficiency report means.
+
+---
+
+## Tasks (sketch)
+
+1. Make sure `logs/` exists in your project directory: `mkdir -p ~/hpc_practicum/logs`.
+2. Write `~/hpc_practicum/myjob.slurm`:
+   ```bash
+   #!/bin/bash
+   #SBATCH --job-name=lab08
+   #SBATCH --partition=batch
+   #SBATCH --time=00:05:00
+   #SBATCH --cpus-per-task=1
+   #SBATCH --mem=2G
+   #SBATCH --output=logs/%x-%j.out
+
+   source ~/miniforge3/etc/profile.d/conda.sh
+   mamba activate eslab
+
+   echo "Hello from $(hostname) at $(date)"
+   python -c "import numpy; print(f'NumPy {numpy.__version__}')"
+   sleep 30
+   echo "Done at $(date)"
+   ```
+3. `sbatch myjob.slurm` — note the job ID.
+4. `squeue -u $USER` — watch it go from `PD` to `R` to `CD`.
+5. `cat logs/lab08-<jobid>.out` — inspect output.
+6. `seff <jobid>` — record CPU and Memory efficiency.
+7. Now submit one that takes longer (`sleep 600`), then `scancel <jobid>` while it's still running. Confirm with `squeue`.
+
+---
+
+## Deliverables
+
+1. `lab08/myjob.slurm` — your batch script.
+2. `lab08/output.log` — copy of the output log from your first successful job.
+3. `lab08/seff.txt` — output of `seff <jobid>`.
+4. `lab08/reflection.md` — 3–5 sentences:
+   - What `seff` numbers do you see? Are they good or bad?
+   - What might you change about `--cpus-per-task` or `--mem` next time?
+
+---
+
+## Self-check
+
+- [ ] You submitted, monitored, and saw output from a Slurm job
+- [ ] You can name the four most common Slurm job states (`PD`, `R`, `CD`, `F`)
+- [ ] You can read `seff`'s CPU Efficiency and Memory Efficiency numbers
+
+---
+
+## Time estimate
+
+~1 hour, though wait time in the queue is variable.
+
+---
+
+## Extensions
+
+- Add `--mail-type=END,FAIL` and `--mail-user=yourname@osu.edu` and confirm you get an email when the job finishes.
+- Try a job that intentionally fails (e.g. `exit 1` at the end) — confirm Slurm reports it as `FAILED`.

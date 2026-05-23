@@ -1,0 +1,131 @@
+---
+title: "Syllabus"
+---
+
+# BuckAI HPC Practicum — Syllabus
+
+A 1-credit-hour, self-guided, asynchronous practicum in real-world HPC, taught entirely online through this site and the companion [BuckAI HPC Handbook](http://buckai-observatory.org/buckai-hpc-handbook/).
+
+---
+
+## 1. Course description
+
+Most grad students in the natural sciences will eventually need to run code on a shared compute cluster — but the journey from "I have an account" to "I can submit a reproducible, right-sized job that uses cluster resources responsibly" is rarely covered in any class. This practicum fills that gap.
+
+Over a semester, you will work through 12 weekly hands-on labs plus a 3-week capstone project, building up from your first SSH connection to a complete reproducible research repo running on Unity or OSC. Each lab is structured to take roughly **one hour of focused work** (though expect 30–90 minutes depending on prior background and how hard you get bitten by Slurm's queue gods).
+
+---
+
+## 2. Learning outcomes
+
+By the end of this practicum you will be able to:
+
+1. **Connect** to OSU's Unity HPC cluster securely from your laptop via SSH, with multiplexing so Duo only prompts once.
+2. **Develop** on the cluster using VS Code Remote-SSH plus an AI coding assistant (Claude Code).
+3. **Configure** your shell environment (`.bashrc`, aliases, `PATH`, `umask 002` for group collaboration) for productive long-term use.
+4. **Maintain persistent sessions** that survive disconnects using `tmux` and the `livenode` pattern.
+5. **Build and share reproducible Python environments** with mamba, understanding the failure modes of mixing pip with conda.
+6. **Run Jupyter notebooks** on Unity GPUs/CPUs, viewed in your laptop's browser via either OnDemand or an SSH tunnel.
+7. **Submit, monitor, and debug** Slurm batch jobs, including array jobs and GPU jobs.
+8. **Right-size your resource requests** (memory, CPUs, walltime) based on real measurements — not guesses — so your jobs run sooner and don't block other users.
+9. **Diagnose** resource problems using `seff`, `nvidia-smi`, `/usr/bin/time -v`, and `psutil` instrumentation.
+10. **Package** a small research project as a reproducible repo with `environment.yml`, `conda-lock.yml`, Slurm scripts, and a README.
+
+---
+
+## 3. Audience and prerequisites
+
+- **Primary audience:** Grad students in Earth Sciences and related departments in the OSU College of Arts and Sciences.
+- **Welcome:** Postdocs, advanced undergrads, anyone else at OSU who wants to learn HPC the practical way.
+- **Prerequisites:**
+  - Comfort with **Python** (loops, functions, virtual environments).
+  - Basic Unix terminal skills (`cd`, `ls`, `cat`, editing files with `nano` or `vim`).
+  - A laptop (macOS preferred for the SSH parts of the handbook, but Linux works analogously; Windows users should use WSL2).
+  - An OSU email account.
+- **NOT required:** Prior HPC experience. Cluster knowledge. C/C++ or Fortran. Linux sysadmin background.
+
+---
+
+## 4. Structure: 15 weeks at a glance
+
+| Week | Topic | Lab | Reading |
+|---:|---|---|---|
+| 1  | SSH and connection multiplexing | [Lab 01](labs/lab01_ssh_setup.qmd) | Handbook: SSH Setup, SSH Keys |
+| 2  | VS Code Remote-SSH + Claude Code | [Lab 02](labs/lab02_vscode_claude.qmd) | Handbook: VS Code Remote-SSH |
+| 3  | Shell environment foundations | [Lab 03](labs/lab03_shell_environment.qmd) | Handbook: Shell Environment §1–4 |
+| 4  | Persistent sessions: tmux + livenode | [Lab 04](labs/lab04_persistent_sessions.qmd) | Handbook: Persistent Sessions |
+| 5  | Mamba and your first project env | [Lab 05](labs/lab05_mamba_envs.qmd) | Handbook: Python Environments §1–5 |
+| 6  | The pip-conda trap and how to recover | [Lab 06](labs/lab06_pip_trap.qmd) | Handbook: Python Environments §6 |
+| 7  | Jupyter on the cluster: OnDemand vs. SSH tunnel | [Lab 07](labs/lab07_jupyter.qmd) | Handbook: Jupyter & TensorBoard |
+| 8  | Your first Slurm batch job | [Lab 08](labs/lab08_first_slurm.qmd) | Handbook: Slurm Basics |
+| 9  | **Right-sizing — the headline lab** | [Lab 09](labs/lab09_right_sizing.qmd) | Handbook: Slurm Best Practices §1–4 |
+| 10 | Measuring memory + the diagnostic wrapper | [Lab 10](labs/lab10_diagnostics.qmd) | Handbook: Slurm Best Practices §5–9 |
+| 11 | Job arrays — many independent tasks | [Lab 11](labs/lab11_job_arrays.qmd) | Handbook: CPU Templates §4 |
+| 12 | GPU jobs (or alternative: hyperparam sweep) | [Lab 12](labs/lab12_gpu_or_sweep.qmd) | Handbook: GPU Templates |
+| 13 | **Capstone:** scope, design, set up repo | [Capstone](capstone/project_guide.qmd) | — |
+| 14 | **Capstone:** implement, run, iterate | [Capstone](capstone/project_guide.qmd) | — |
+| 15 | **Capstone:** finalize, document, share | [Capstone](capstone/project_guide.qmd) | — |
+
+---
+
+## 5. How each lab is structured
+
+Every lab follows the same fixed template so you always know where to find what:
+
+1. **Reading** — which handbook chapter(s) to read first
+2. **Learning objectives** — 3–4 concrete things you'll be able to do after
+3. **Setup / Prerequisites** — what should already be working from earlier labs
+4. **Tasks** — numbered, concrete steps
+5. **Deliverables** — exact artifacts to produce (file contents, screenshots, command outputs)
+6. **Self-check** — how to know you got it right
+7. **Common issues** — troubleshooting pointers for the predictable failure modes
+8. **Time estimate** — what to expect; budget more if HPC is your first rodeo
+9. **Extensions** — optional deeper challenges for the curious or already-experienced
+
+---
+
+## 6. Expectations and self-assessment
+
+This is a **self-guided** practicum. There is no instructor watching over your shoulder, and the labs are designed so you can verify your own success against the deliverables.
+
+A good rhythm:
+
+- Pick a **fixed time slot** each week — Tuesday after lab meeting, Saturday morning, whenever works for you. Consistency matters more than total hours.
+- Read the assigned handbook chapter **first**, then do the lab. The labs assume you've done the reading.
+- When something doesn't work (and it will), **read the error message**, check the "Common issues" section of the lab, search the handbook, then ask a peer or your PI/advisor. Cluster admins are also reachable for genuinely cluster-side problems.
+- Keep your work in a personal git repo from week 1. By week 15 you'll have a portfolio of your HPC journey.
+
+---
+
+## 7. Getting accounts
+
+You'll need at least one of these to do the labs:
+
+- **OSU Unity (ASC):** Most labs target Unity. Account requests through your department or [asctech.osu.edu](https://asctech.osu.edu/). Free for OSU students; takes 1–3 business days.
+- **OSC (Pitzer / Cardinal / Owens):** Optional but useful for cross-cluster comparison. Free academic accounts via [my.osc.edu](https://my.osc.edu/).
+
+You also need a working laptop with:
+
+- **macOS** (most handbook examples) or **Linux** (analogous); **Windows users:** use [WSL2](https://learn.microsoft.com/en-us/windows/wsl/install) for the SSH parts.
+- **VS Code** (free, [code.visualstudio.com](https://code.visualstudio.com))
+- An **AI coding assistant** account — Claude Code is what the labs use. The free tier suffices for the course.
+
+---
+
+## 8. Academic integrity and AI use
+
+This course explicitly **expects** you to use AI coding assistants — Claude Code is one of the deliverables to install in Lab 2. Using AI to debug, explain errors, suggest commands, or write Slurm scripts is **encouraged**.
+
+What we ask of you instead:
+
+- **Understand** what the AI writes before submitting it as your work. If the AI gives you a `#SBATCH --gpus=4` line, you should be able to explain why 4 GPUs versus 1.
+- **Verify** that AI-generated code actually does what you think. Run it. Read the output. Don't trust blindly.
+- **Cite** when an AI suggested a non-obvious solution — a one-line comment in your code or a note in your README is enough.
+
+The capstone project must be **your own scientific question** and **your own design decisions**, even if AI helped you implement them.
+
+---
+
+## 9. Acknowledgments
+
+Built at the [BuckAI Observatory](https://buckai-observatory.org) at OSU. Reading material is from the [BuckAI HPC Handbook](http://buckai-observatory.org/buckai-hpc-handbook/). Course content is open-source; feedback and pull requests welcome.

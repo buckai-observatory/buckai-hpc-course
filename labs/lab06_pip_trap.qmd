@@ -1,0 +1,83 @@
+---
+title: "Lab 06 — The pip-conda trap and how to recover"
+---
+
+::: {.callout-note}
+**Status:** stub. The format below is the template for the lab; the prose still needs to be expanded.
+:::
+
+# Goal
+
+Experience — in a controlled setting — the most common way Python environments silently break on HPC, and learn the rules for safely mixing `pip` with `mamba`.
+
+This is a *cautionary* lab: you'll deliberately wreck an env, then practice recovery, then redo it correctly. The discomfort is the lesson.
+
+---
+
+## Reading
+
+- [Handbook: Python Environments §6](http://buckai-observatory.org/buckai-hpc-handbook/hpc/conda_envs.html#mamba-vs-pip-where-things-go-wrong) — read carefully, including the "nightmare scenario" and the four safety rules.
+
+---
+
+## Learning objectives
+
+1. Recognize when a `pip install` is about to overwrite a conda-managed package (and why that's bad).
+2. Use `mamba list` to audit which packages were installed by mamba vs by pip.
+3. Recover from a broken env by deletion-and-rebuild.
+4. Install pip-only packages safely with `pip install --no-deps`.
+
+---
+
+## Tasks (sketch)
+
+1. Create a fresh test env:
+   ```bash
+   mamba create -n piptrap python=3.11 numpy scipy pandas
+   mamba activate piptrap
+   mamba list | head -20
+   ```
+2. Note which channel `numpy` came from (`conda-forge`). Note its version.
+3. Now deliberately wreck it:
+   ```bash
+   pip install --force-reinstall numpy
+   ```
+4. `mamba list | grep numpy` — what changed? The channel column should now say `pypi`.
+5. Try `python -c "import numpy; import scipy; scipy.linalg.svd(numpy.eye(5))"` and see if it works (or breaks).
+6. Diagnose: in `lab06/incident.md`, write a few sentences about what just happened.
+7. Recover: `mamba env remove -n piptrap && mamba create -n piptrap python=3.11 numpy scipy pandas`.
+8. Now install something pip-only the *right* way. Pick any small PyPI-only package (e.g. `lazy_loader`, or any GitHub library):
+   ```bash
+   pip install --no-deps <package>
+   ```
+9. Verify `mamba list` still shows numpy from `conda-forge`.
+
+---
+
+## Deliverables
+
+1. `lab06/before.txt` — `mamba list` output before the pip wrecking.
+2. `lab06/after_wreck.txt` — `mamba list` after `pip install --force-reinstall numpy` — show how the channel changed.
+3. `lab06/incident.md` — your mini incident report: what changed, why it's dangerous, how you recovered.
+4. `lab06/after_recovery.txt` — final `mamba list` showing a clean env with the pip-only package added safely.
+
+---
+
+## Self-check
+
+- [ ] You can articulate in one sentence why `pip install --upgrade numpy` is dangerous inside a conda env
+- [ ] You can interpret `mamba list` to tell which packages are pip-installed vs conda-installed
+- [ ] You know the rule: `mamba install` everything you can, then `pip install --no-deps` only the rest
+
+---
+
+## Time estimate
+
+~1 hour.
+
+---
+
+## Extensions
+
+- Try `conda-lock`: generate a `conda-lock.yml` from your `environment.yml`; recreate the env exactly with `conda-lock install`.
+- Set up a `.gitignore` for your env (don't commit `envs/`; do commit `environment.yml`).

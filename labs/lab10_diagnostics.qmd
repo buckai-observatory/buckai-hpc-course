@@ -1,0 +1,66 @@
+---
+title: "Lab 10 — Measuring memory + the diagnostic wrapper"
+---
+
+::: {.callout-note}
+**Status:** stub. The format below is the template for the lab; the prose still needs to be expanded.
+:::
+
+# Goal
+
+Instrument a Python script so you can **measure its actual memory and CPU use** instead of guessing, and build a reusable Slurm batch-script template (`diagnostic.slurm`) that captures these measurements for every future job.
+
+---
+
+## Reading
+
+- [Handbook: Slurm Best Practices §5–9](http://buckai-observatory.org/buckai-hpc-handbook/slurm/slurm_best_practices.html#how-much-memory-does-my-code-actually-use) — measurement techniques, the diagnostic wrapper, and the seff post-mortem loop.
+
+---
+
+## Learning objectives
+
+1. Wrap a Python invocation in `/usr/bin/time -v` and find the peak resident set size in the output.
+2. Instrument Python code with `psutil` to log memory usage at specific moments.
+3. Build a `diagnostic.slurm` template that includes vital-signs logging, thread-count exports, and `/usr/bin/time -v`.
+4. Use the resulting log to right-size future submissions.
+
+---
+
+## Tasks (sketch)
+
+1. **Provided code:** `mem_intensive.py` — a script with three phases (load data, do something, write output) of distinctly different memory footprints.
+2. Add `psutil` checkpoints between each phase: print RSS in GB.
+3. Submit as a Slurm job wrapped in `/usr/bin/time -v`. Inspect the log: at what phase was memory peak?
+4. Save the handbook's diagnostic wrapper as `~/templates/diagnostic.slurm`.
+5. Use `diagnostic.slurm` to re-run `mem_intensive.py`. Compare the log to the previous one — note the additional information.
+
+---
+
+## Deliverables
+
+1. `lab10/mem_intensive_instrumented.py` — your annotated version with `psutil` checkpoints.
+2. `lab10/diagnostic.slurm` — your personal batch template.
+3. `lab10/job_log.txt` — the full Slurm output log, showing both `psutil` checkpoints and `/usr/bin/time -v` summary.
+4. `lab10/right_sized.md` — based on what you observed, what `--mem` and `--cpus-per-task` would you use for this job?
+
+---
+
+## Self-check
+
+- [ ] You can find "Maximum resident set size" in `/usr/bin/time -v` output and convert it to GB
+- [ ] Your `diagnostic.slurm` includes thread-count env exports (`OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK`, etc.)
+- [ ] You used your template for a real job and got useful diagnostic output
+
+---
+
+## Time estimate
+
+~1 hour.
+
+---
+
+## Extensions
+
+- Add a background `nvidia-smi` logger to `diagnostic.slurm` (Handbook §8) for future GPU jobs.
+- Extend the `psutil` instrumentation to track CPU% and disk I/O.

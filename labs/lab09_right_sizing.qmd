@@ -1,0 +1,89 @@
+---
+title: "Lab 09 — Right-sizing: the headline lab"
+---
+
+::: {.callout-note}
+**Status:** stub. The format below is the template for the lab; the prose still needs to be expanded.
+:::
+
+# Goal
+
+Experience first-hand why **over-requesting Slurm resources is bad for your own job** (and the cluster). Submit the same single-threaded scikit-learn job twice — first with a deliberate over-allocation, then right-sized based on `seff` — and compare queue wait time, runtime, and efficiency.
+
+This is the **most important Slurm skill** you will learn in this course.
+
+---
+
+## Reading
+
+- [Handbook: Slurm Best Practices §1–4](http://buckai-observatory.org/buckai-hpc-handbook/slurm/slurm_best_practices.html) — the backfill scheduler, the resource axes, the worked example.
+
+---
+
+## Learning objectives
+
+1. Predict in advance which of two equivalent jobs will start sooner in the queue, given their `--time` and `--mem`.
+2. Read a `seff` efficiency report and identify whether CPU and memory were over- or under-requested.
+3. Convert a `seff` report into specific changes for the next submission.
+4. Articulate (in your own words) why "I'll just grab the whole node so I'm safe" hurts both the cluster and yourself.
+
+---
+
+## Tasks (sketch)
+
+1. **Provided code:** `fit_rf.py` (we'll provide this in `lab09/starter/`). It loads a CSV, trains a single-threaded scikit-learn RandomForestClassifier, saves the model. Expected: uses ~5 GB RAM, runs in ~3 minutes on 1 CPU.
+
+2. **Round 1 — the over-ask.** Submit `fit_rf.slurm` with deliberately bad resource requests:
+   ```
+   --cpus-per-task=16
+   --mem=64G
+   --time=12:00:00
+   ```
+   Submit, wait for it to start, wait for it to finish. Note the queue wait time.
+
+3. Run `seff <jobid>`. Record CPU Efficiency and Memory Efficiency.
+
+4. **Round 2 — right-sized.** Based on the `seff` output, write a new `fit_rf.slurm` with realistic resource requests. Submit; record queue wait time and `seff` again.
+
+5. Compare the two runs. Reflect on what changed.
+
+---
+
+## Deliverables
+
+1. `lab09/fit_rf_overasked.slurm` and `lab09/seff_overasked.txt` — the bad version + its efficiency report.
+2. `lab09/fit_rf_rightsized.slurm` and `lab09/seff_rightsized.txt` — the good version + its report.
+3. `lab09/comparison.md` — a short side-by-side table:
+   | | Over-asked | Right-sized |
+   |---|---|---|
+   | Requested cpus | 16 | 1 |
+   | Requested mem | 64G | ? |
+   | Queue wait | ?s | ?s |
+   | Walltime | ?s | ?s |
+   | CPU Efficiency | ?% | ?% |
+   | Memory Efficiency | ?% | ?% |
+4. `lab09/reflection.md` — 5–8 sentences answering:
+   - What pattern did you see in queue wait times?
+   - Did the over-allocated job run *faster*? Why or why not?
+   - In what circumstances *would* over-allocating actually help?
+
+---
+
+## Self-check
+
+- [ ] Your right-sized job has Memory Efficiency > 80% (or you can explain why not)
+- [ ] You can predict, given two `#SBATCH` blocks, which will likely start sooner
+- [ ] You understand that allocated resources are *reserved*, not measured
+
+---
+
+## Time estimate
+
+~1.5 hours (allow time for queue waits — that's the lesson).
+
+---
+
+## Extensions
+
+- Submit a third version that's deliberately *under*-asked (`--mem=1G`) and observe it fail with `OOM`. Compare to the right-sized version.
+- Submit a job during peak hours vs. off-hours and compare queue waits.

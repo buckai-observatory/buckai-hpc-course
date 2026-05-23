@@ -1,0 +1,91 @@
+---
+title: "Lab 12 — GPU jobs (or alternative: hyperparameter sweep)"
+---
+
+::: {.callout-note}
+**Status:** stub. The format below is the template for the lab; the prose still needs to be expanded.
+:::
+
+# Goal
+
+Run a small **GPU** training job on Unity (Track A) — or, if you don't have GPU access yet, run a CPU-based **hyperparameter sweep** as a job array (Track B). Either way, learn how to interpret GPU utilization logs or sweep results to right-size future jobs.
+
+---
+
+## Reading
+
+- **Track A (GPU):** [Handbook: GPU Templates](http://buckai-observatory.org/buckai-hpc-handbook/slurm/slurm_gpu_templates.html) — sections 1, 2, 7.
+- **Track B (CPU sweep):** [Handbook: GPU Templates §4](http://buckai-observatory.org/buckai-hpc-handbook/slurm/slurm_gpu_templates.html#gpu-job-array-for-hyperparameter-sweeps), adapted for CPU.
+
+---
+
+## Learning objectives
+
+1. (Track A) Request a GPU in a Slurm job and verify your code sees it with `nvidia-smi` + `torch.cuda.is_available()`.
+2. (Track A) Run a small PyTorch training (e.g. MNIST classifier) and capture GPU utilization over time.
+3. (Track A) Read `logs/gpu-<jobid>.log` and decide whether you have a dataloader bottleneck (and what to do about it).
+4. (Track B) Write a job-array sweep over a grid of hyperparameters, each task using 1 CPU.
+5. (Track B) Aggregate results across array tasks into a summary table.
+
+---
+
+## Tasks (sketch)
+
+**Track A:**
+
+1. `sinteractive -p <group> --gres=gpu:1 --cpus-per-task=4 --mem=16G --time=01:00:00`
+2. Verify `nvidia-smi` shows a GPU. Verify `python -c "import torch; print(torch.cuda.is_available())"` is `True`.
+3. Provided: a small PyTorch MNIST training script.
+4. Submit as a Slurm batch job with the GPU diagnostic wrapper from the handbook (background `nvidia-smi` logger).
+5. Once done, inspect `logs/gpu-<jobid>.log`. Identify periods of low GPU utilization.
+
+**Track B:**
+
+1. Provided: a small `train.py` that takes `--lr` and `--seed` as args, runs a CPU-based training, prints a final metric.
+2. Write a job-array sweep over 12 (lr, seed) combinations.
+3. Aggregate the 12 final metrics into one table.
+
+---
+
+## Deliverables
+
+**Track A:**
+
+1. `lab12/train_mnist.py` — your training script.
+2. `lab12/train.slurm` — the Slurm script.
+3. `lab12/gpu_log.txt` — the `nvidia-smi`-over-time log.
+4. `lab12/analysis.md` — 3–5 sentences interpreting the log. Was the GPU saturated? Are you bottlenecked on dataloading?
+
+**Track B:**
+
+1. `lab12/sweep.slurm` — the array script.
+2. `lab12/results.csv` — aggregated final metrics from all 12 runs.
+3. `lab12/analysis.md` — which hyperparameter combination won, and how confident are you?
+
+---
+
+## Self-check
+
+**Track A:**
+
+- [ ] You can name what `nvidia-smi`'s `Volatile GPU-Util` column means
+- [ ] Your training ran without `CUDA OOM` (or you reduced batch size to avoid it)
+
+**Track B:**
+
+- [ ] All 12 array tasks completed
+- [ ] You can identify the best hyperparameter combo from your CSV
+
+---
+
+## Time estimate
+
+~1.5 hours.
+
+---
+
+## Extensions
+
+- (Track A) Add **mixed-precision** (`torch.cuda.amp`) and compare GPU memory + speed.
+- (Track A) Try a multi-GPU DDP run if your partition has multi-GPU nodes available.
+- (Track B) Convert the sweep to a [grid search via Optuna or Hydra](https://hydra.cc/) for more sophisticated sweeps.

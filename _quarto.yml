@@ -1,0 +1,48 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "BuckAI HPC Practicum"
+  favicon: images/BuckAI_logo_transp.png
+
+  page-navigation: true
+
+  sidebar:
+    style: "docked"
+    search: true
+    logo: images/BuckAI_logo_transp.png
+    contents:
+      - index.qmd
+      - syllabus.qmd
+      - section: "Labs"
+        icon: "clipboard-check"
+        contents:
+          - labs/labs_overview.qmd
+          - labs/lab01_ssh_setup.qmd
+          - labs/lab02_vscode_claude.qmd
+          - labs/lab03_shell_environment.qmd
+          - labs/lab04_persistent_sessions.qmd
+          - labs/lab05_mamba_envs.qmd
+          - labs/lab06_pip_trap.qmd
+          - labs/lab07_jupyter.qmd
+          - labs/lab08_first_slurm.qmd
+          - labs/lab09_right_sizing.qmd
+          - labs/lab10_diagnostics.qmd
+          - labs/lab11_job_arrays.qmd
+          - labs/lab12_gpu_or_sweep.qmd
+      - section: "Capstone"
+        icon: "trophy"
+        contents:
+          - capstone/project_guide.qmd
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    toggle: true
+    toc: true
+    toc-depth: 3
+    code-copy: true
+    css: styles.css

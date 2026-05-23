@@ -1,0 +1,72 @@
+---
+title: "Lab 07 — Jupyter on the cluster: OnDemand vs. SSH tunnel"
+---
+
+::: {.callout-note}
+**Status:** stub. The format below is the template for the lab; the prose still needs to be expanded.
+:::
+
+# Goal
+
+Run a Jupyter notebook **on Unity**, viewed in your laptop's browser, two different ways: via Unity OnDemand (the easy path) and via SSH port forwarding (the flexible path with GPU access and your own custom env).
+
+---
+
+## Reading
+
+- [Handbook: Running Jupyter and TensorBoard from Your Laptop](http://buckai-observatory.org/buckai-hpc-handbook/hpc/jupyter_and_tensorboard.html) — end-to-end.
+
+---
+
+## Learning objectives
+
+1. Launch a Jupyter Notebook session via Unity OnDemand and use the **`/notebook/...` → `/lab` URL hack** to upgrade to JupyterLab.
+2. Set up the headless approach: `sinteractive` → `jupyter notebook --no-browser` → `ssh -L 9099:127.0.0.1:8888 mynode`.
+3. Run a notebook against your `eslab` mamba environment (from Lab 5).
+4. Articulate when to use OnDemand vs. the SSH-tunnel approach.
+
+---
+
+## Tasks (sketch)
+
+1. Visit [ondemand.asc.ohio-state.edu](https://ondemand.asc.ohio-state.edu). Log in.
+2. **Interactive Apps → Jupyter Notebook**. Launch a session on `batch` for ~1 hour.
+3. Click "Connect to Jupyter". Then edit the URL: replace `/notebook/.../tree` with `/lab` to enter JupyterLab.
+4. Create a new notebook with the `eslab` kernel. Load a small CSV from `/fs/project/<group>/` and make a plot.
+5. Now do the headless approach:
+   - SSH to Unity, run `sinteractive -p <group> --cpus-per-task=2 --mem=8G --time=02:00:00`
+   - Once allocated, `mamba activate eslab; jupyter notebook --no-browser --port=8888`
+   - Note the token printed.
+   - From another Terminal on your Mac: `ssh -L 9099:127.0.0.1:8888 mynode` (replace `mynode` with your real node hostname)
+   - Open `http://127.0.0.1:9099` in your browser; paste the token.
+6. Run the same notebook in this second setup.
+
+---
+
+## Deliverables
+
+1. `lab07/ondemand_lab.png` — screenshot of JupyterLab (after the `/lab` switch) showing your `eslab` kernel selected.
+2. `lab07/tunnel_lab.png` — screenshot of the same notebook running via the SSH-tunnel approach.
+3. `lab07/notebook.ipynb` — the notebook itself, with at least one plot from real data.
+4. `lab07/reflection.md` — 3–5 sentences comparing OnDemand vs SSH-tunnel: when would you use each, and what does each give up?
+
+---
+
+## Self-check
+
+- [ ] You launched a JupyterLab (not just Notebook) session via OnDemand
+- [ ] You completed the headless approach end-to-end and saw the same notebook content
+- [ ] You can name at least one limitation of OnDemand (e.g. no GPU sessions for Jupyter)
+
+---
+
+## Time estimate
+
+~1.5 hours (more if OnDemand allocation takes a while in the queue).
+
+---
+
+## Extensions
+
+- Try TensorBoard the same way: start `tensorboard --logdir runs --port 6006` on Unity, tunnel with `ssh -L 16006:127.0.0.1:6006 unity`.
+- Set up an alias `jup` on your Mac and an alias `jup` on Unity (the handbook pattern) so the workflow is two commands.

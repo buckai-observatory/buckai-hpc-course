@@ -1,0 +1,1413 @@
+[
+  {
+    "objectID": "syllabus.html",
+    "href": "syllabus.html",
+    "title": "Syllabus",
+    "section": "",
+    "text": "A 1-credit-hour, self-guided, asynchronous practicum in real-world HPC, taught entirely online through this site and the companion BuckAI HPC Handbook.\n\n\n\nMost grad students in the natural sciences will eventually need to run code on a shared compute cluster — but the journey from “I have an account” to “I can submit a reproducible, right-sized job that uses cluster resources responsibly” is rarely covered in any class. This practicum fills that gap.\nOver a semester, you will work through 12 weekly hands-on labs plus a 3-week capstone project, building up from your first SSH connection to a complete reproducible research repo running on Unity or OSC. Each lab is structured to take roughly one hour of focused work (though expect 30–90 minutes depending on prior background and how hard you get bitten by Slurm’s queue gods).\n\n\n\n\nBy the end of this practicum you will be able to:\n\nConnect to OSU’s Unity HPC cluster securely from your laptop via SSH, with multiplexing so Duo only prompts once.\nDevelop on the cluster using VS Code Remote-SSH plus an AI coding assistant (Claude Code).\nConfigure your shell environment (.bashrc, aliases, PATH, umask 002 for group collaboration) for productive long-term use.\nMaintain persistent sessions that survive disconnects using tmux and the livenode pattern.\nBuild and share reproducible Python environments with mamba, understanding the failure modes of mixing pip with conda.\nRun Jupyter notebooks on Unity GPUs/CPUs, viewed in your laptop’s browser via either OnDemand or an SSH tunnel.\nSubmit, monitor, and debug Slurm batch jobs, including array jobs and GPU jobs.\nRight-size your resource requests (memory, CPUs, walltime) based on real measurements — not guesses — so your jobs run sooner and don’t block other users.\nDiagnose resource problems using seff, nvidia-smi, /usr/bin/time -v, and psutil instrumentation.\nPackage a small research project as a reproducible repo with environment.yml, conda-lock.yml, Slurm scripts, and a README.\n\n\n\n\n\n\nPrimary audience: Grad students in Earth Sciences and related departments in the OSU College of Arts and Sciences.\nWelcome: Postdocs, advanced undergrads, anyone else at OSU who wants to learn HPC the practical way.\nPrerequisites:\n\nComfort with Python (loops, functions, virtual environments).\nBasic Unix terminal skills (cd, ls, cat, editing files with nano or vim).\nA laptop (macOS preferred for the SSH parts of the handbook, but Linux works analogously; Windows users should use WSL2).\nAn OSU email account.\n\nNOT required: Prior HPC experience. Cluster knowledge. C/C++ or Fortran. Linux sysadmin background.\n\n\n\n\n\n\n\n\nWeek\nTopic\nLab\nReading\n\n\n\n\n1\nSSH and connection multiplexing\nLab 01\nHandbook: SSH Setup, SSH Keys\n\n\n2\nVS Code Remote-SSH + Claude Code\nLab 02\nHandbook: VS Code Remote-SSH\n\n\n3\nShell environment foundations\nLab 03\nHandbook: Shell Environment §1–4\n\n\n4\nPersistent sessions: tmux + livenode\nLab 04\nHandbook: Persistent Sessions\n\n\n5\nMamba and your first project env\nLab 05\nHandbook: Python Environments §1–5\n\n\n6\nThe pip-conda trap and how to recover\nLab 06\nHandbook: Python Environments §6\n\n\n7\nJupyter on the cluster: OnDemand vs. SSH tunnel\nLab 07\nHandbook: Jupyter & TensorBoard\n\n\n8\nYour first Slurm batch job\nLab 08\nHandbook: Slurm Basics\n\n\n9\nRight-sizing — the headline lab\nLab 09\nHandbook: Slurm Best Practices §1–4\n\n\n10\nMeasuring memory + the diagnostic wrapper\nLab 10\nHandbook: Slurm Best Practices §5–9\n\n\n11\nJob arrays — many independent tasks\nLab 11\nHandbook: CPU Templates §4\n\n\n12\nGPU jobs (or alternative: hyperparam sweep)\nLab 12\nHandbook: GPU Templates\n\n\n13\nCapstone: scope, design, set up repo\nCapstone\n—\n\n\n14\nCapstone: implement, run, iterate\nCapstone\n—\n\n\n15\nCapstone: finalize, document, share\nCapstone\n—\n\n\n\n\n\n\n\nEvery lab follows the same fixed template so you always know where to find what:\n\nReading — which handbook chapter(s) to read first\nLearning objectives — 3–4 concrete things you’ll be able to do after\nSetup / Prerequisites — what should already be working from earlier labs\nTasks — numbered, concrete steps\nDeliverables — exact artifacts to produce (file contents, screenshots, command outputs)\nSelf-check — how to know you got it right\nCommon issues — troubleshooting pointers for the predictable failure modes\nTime estimate — what to expect; budget more if HPC is your first rodeo\nExtensions — optional deeper challenges for the curious or already-experienced\n\n\n\n\n\nThis is a self-guided practicum. There is no instructor watching over your shoulder, and the labs are designed so you can verify your own success against the deliverables.\nA good rhythm:\n\nPick a fixed time slot each week — Tuesday after lab meeting, Saturday morning, whenever works for you. Consistency matters more than total hours.\nRead the assigned handbook chapter first, then do the lab. The labs assume you’ve done the reading.\nWhen something doesn’t work (and it will), read the error message, check the “Common issues” section of the lab, search the handbook, then ask a peer or your PI/advisor. Cluster admins are also reachable for genuinely cluster-side problems.\nKeep your work in a personal git repo from week 1. By week 15 you’ll have a portfolio of your HPC journey.\n\n\n\n\n\nYou’ll need at least one of these to do the labs:\n\nOSU Unity (ASC): Most labs target Unity. Account requests through your department or asctech.osu.edu. Free for OSU students; takes 1–3 business days.\nOSC (Pitzer / Cardinal / Owens): Optional but useful for cross-cluster comparison. Free academic accounts via my.osc.edu.\n\nYou also need a working laptop with:\n\nmacOS (most handbook examples) or Linux (analogous); Windows users: use WSL2 for the SSH parts.\nVS Code (free, code.visualstudio.com)\nAn AI coding assistant account — Claude Code is what the labs use. The free tier suffices for the course.\n\n\n\n\n\nThis course explicitly expects you to use AI coding assistants — Claude Code is one of the deliverables to install in Lab 2. Using AI to debug, explain errors, suggest commands, or write Slurm scripts is encouraged.\nWhat we ask of you instead:\n\nUnderstand what the AI writes before submitting it as your work. If the AI gives you a #SBATCH --gpus=4 line, you should be able to explain why 4 GPUs versus 1.\nVerify that AI-generated code actually does what you think. Run it. Read the output. Don’t trust blindly.\nCite when an AI suggested a non-obvious solution — a one-line comment in your code or a note in your README is enough.\n\nThe capstone project must be your own scientific question and your own design decisions, even if AI helped you implement them.\n\n\n\n\nBuilt at the BuckAI Observatory at OSU. Reading material is from the BuckAI HPC Handbook. Course content is open-source; feedback and pull requests welcome.",
+    "crumbs": [
+      "Syllabus"
+    ]
+  },
+  {
+    "objectID": "syllabus.html#course-description",
+    "href": "syllabus.html#course-description",
+    "title": "Syllabus",
+    "section": "",
+    "text": "Most grad students in the natural sciences will eventually need to run code on a shared compute cluster — but the journey from “I have an account” to “I can submit a reproducible, right-sized job that uses cluster resources responsibly” is rarely covered in any class. This practicum fills that gap.\nOver a semester, you will work through 12 weekly hands-on labs plus a 3-week capstone project, building up from your first SSH connection to a complete reproducible research repo running on Unity or OSC. Each lab is structured to take roughly one hour of focused work (though expect 30–90 minutes depending on prior background and how hard you get bitten by Slurm’s queue gods).",
+    "crumbs": [
+      "Syllabus"
+    ]
+  },
+  {
+    "objectID": "syllabus.html#learning-outcomes",
+    "href": "syllabus.html#learning-outcomes",
+    "title": "Syllabus",
+    "section": "",
+    "text": "By the end of this practicum you will be able to:\n\nConnect to OSU’s Unity HPC cluster securely from your laptop via SSH, with multiplexing so Duo only prompts once.\nDevelop on the cluster using VS Code Remote-SSH plus an AI coding assistant (Claude Code).\nConfigure your shell environment (.bashrc, aliases, PATH, umask 002 for group collaboration) for productive long-term use.\nMaintain persistent sessions that survive disconnects using tmux and the livenode pattern.\nBuild and share reproducible Python environments with mamba, understanding the failure modes of mixing pip with conda.\nRun Jupyter notebooks on Unity GPUs/CPUs, viewed in your laptop’s browser via either OnDemand or an SSH tunnel.\nSubmit, monitor, and debug Slurm batch jobs, including array jobs and GPU jobs.\nRight-size your resource requests (memory, CPUs, walltime) based on real measurements — not guesses — so your jobs run sooner and don’t block other users.\nDiagnose resource problems using seff, nvidia-smi, /usr/bin/time -v, and psutil instrumentation.\nPackage a small research project as a reproducible repo with environment.yml, conda-lock.yml, Slurm scripts, and a README.",
+    "crumbs": [
+      "Syllabus"
+    ]
+  },
+  {
+    "objectID": "syllabus.html#audience-and-prerequisites",
+    "href": "syllabus.html#audience-and-prerequisites",
+    "title": "Syllabus",
+    "section": "",
+    "text": "Primary audience: Grad students in Earth Sciences and related departments in the OSU College of Arts and Sciences.\nWelcome: Postdocs, advanced undergrads, anyone else at OSU who wants to learn HPC the practical way.\nPrerequisites:\n\nComfort with Python (loops, functions, virtual environments).\nBasic Unix terminal skills (cd, ls, cat, editing files with nano or vim).\nA laptop (macOS preferred for the SSH parts of the handbook, but Linux works analogously; Windows users should use WSL2).\nAn OSU email account.\n\nNOT required: Prior HPC experience. Cluster knowledge. C/C++ or Fortran. Linux sysadmin background.",
+    "crumbs": [
+      "Syllabus"
+    ]
+  },
+  {
+    "objectID": "syllabus.html#structure-15-weeks-at-a-glance",
+    "href": "syllabus.html#structure-15-weeks-at-a-glance",
+    "title": "Syllabus",
+    "section": "",
+    "text": "Week\nTopic\nLab\nReading\n\n\n\n\n1\nSSH and connection multiplexing\nLab 01\nHandbook: SSH Setup, SSH Keys\n\n\n2\nVS Code Remote-SSH + Claude Code\nLab 02\nHandbook: VS Code Remote-SSH\n\n\n3\nShell environment foundations\nLab 03\nHandbook: Shell Environment §1–4\n\n\n4\nPersistent sessions: tmux + livenode\nLab 04\nHandbook: Persistent Sessions\n\n\n5\nMamba and your first project env\nLab 05\nHandbook: Python Environments §1–5\n\n\n6\nThe pip-conda trap and how to recover\nLab 06\nHandbook: Python Environments §6\n\n\n7\nJupyter on the cluster: OnDemand vs. SSH tunnel\nLab 07\nHandbook: Jupyter & TensorBoard\n\n\n8\nYour first Slurm batch job\nLab 08\nHandbook: Slurm Basics\n\n\n9\nRight-sizing — the headline lab\nLab 09\nHandbook: Slurm Best Practices §1–4\n\n\n10\nMeasuring memory + the diagnostic wrapper\nLab 10\nHandbook: Slurm Best Practices §5–9\n\n\n11\nJob arrays — many independent tasks\nLab 11\nHandbook: CPU Templates §4\n\n\n12\nGPU jobs (or alternative: hyperparam sweep)\nLab 12\nHandbook: GPU Templates\n\n\n13\nCapstone: scope, design, set up repo\nCapstone\n—\n\n\n14\nCapstone: implement, run, iterate\nCapstone\n—\n\n\n15\nCapstone: finalize, document, share\nCapstone\n—",
+    "crumbs": [
+      "Syllabus"
+    ]
+  },
+  {
+    "objectID": "syllabus.html#how-each-lab-is-structured",
+    "href": "syllabus.html#how-each-lab-is-structured",
+    "title": "Syllabus",
+    "section": "",
+    "text": "Every lab follows the same fixed template so you always know where to find what:\n\nReading — which handbook chapter(s) to read first\nLearning objectives — 3–4 concrete things you’ll be able to do after\nSetup / Prerequisites — what should already be working from earlier labs\nTasks — numbered, concrete steps\nDeliverables — exact artifacts to produce (file contents, screenshots, command outputs)\nSelf-check — how to know you got it right\nCommon issues — troubleshooting pointers for the predictable failure modes\nTime estimate — what to expect; budget more if HPC is your first rodeo\nExtensions — optional deeper challenges for the curious or already-experienced",
+    "crumbs": [
+      "Syllabus"
+    ]
+  },
+  {
+    "objectID": "syllabus.html#expectations-and-self-assessment",
+    "href": "syllabus.html#expectations-and-self-assessment",
+    "title": "Syllabus",
+    "section": "",
+    "text": "This is a self-guided practicum. There is no instructor watching over your shoulder, and the labs are designed so you can verify your own success against the deliverables.\nA good rhythm:\n\nPick a fixed time slot each week — Tuesday after lab meeting, Saturday morning, whenever works for you. Consistency matters more than total hours.\nRead the assigned handbook chapter first, then do the lab. The labs assume you’ve done the reading.\nWhen something doesn’t work (and it will), read the error message, check the “Common issues” section of the lab, search the handbook, then ask a peer or your PI/advisor. Cluster admins are also reachable for genuinely cluster-side problems.\nKeep your work in a personal git repo from week 1. By week 15 you’ll have a portfolio of your HPC journey.",
+    "crumbs": [
+      "Syllabus"
+    ]
+  },
+  {
+    "objectID": "syllabus.html#getting-accounts",
+    "href": "syllabus.html#getting-accounts",
+    "title": "Syllabus",
+    "section": "",
+    "text": "You’ll need at least one of these to do the labs:\n\nOSU Unity (ASC): Most labs target Unity. Account requests through your department or asctech.osu.edu. Free for OSU students; takes 1–3 business days.\nOSC (Pitzer / Cardinal / Owens): Optional but useful for cross-cluster comparison. Free academic accounts via my.osc.edu.\n\nYou also need a working laptop with:\n\nmacOS (most handbook examples) or Linux (analogous); Windows users: use WSL2 for the SSH parts.\nVS Code (free, code.visualstudio.com)\nAn AI coding assistant account — Claude Code is what the labs use. The free tier suffices for the course.",
+    "crumbs": [
+      "Syllabus"
+    ]
+  },
+  {
+    "objectID": "syllabus.html#academic-integrity-and-ai-use",
+    "href": "syllabus.html#academic-integrity-and-ai-use",
+    "title": "Syllabus",
+    "section": "",
+    "text": "This course explicitly expects you to use AI coding assistants — Claude Code is one of the deliverables to install in Lab 2. Using AI to debug, explain errors, suggest commands, or write Slurm scripts is encouraged.\nWhat we ask of you instead:\n\nUnderstand what the AI writes before submitting it as your work. If the AI gives you a #SBATCH --gpus=4 line, you should be able to explain why 4 GPUs versus 1.\nVerify that AI-generated code actually does what you think. Run it. Read the output. Don’t trust blindly.\nCite when an AI suggested a non-obvious solution — a one-line comment in your code or a note in your README is enough.\n\nThe capstone project must be your own scientific question and your own design decisions, even if AI helped you implement them.",
+    "crumbs": [
+      "Syllabus"
+    ]
+  },
+  {
+    "objectID": "syllabus.html#acknowledgments",
+    "href": "syllabus.html#acknowledgments",
+    "title": "Syllabus",
+    "section": "",
+    "text": "Built at the BuckAI Observatory at OSU. Reading material is from the BuckAI HPC Handbook. Course content is open-source; feedback and pull requests welcome.",
+    "crumbs": [
+      "Syllabus"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "BuckAI HPC Practicum",
+    "section": "",
+    "text": "BuckAI HPC Practicum\nA 1-credit-hour, self-guided, asynchronous practicum that takes grad students in Earth Sciences (and the broader College of Arts & Sciences) from \"I have a Unity account and don't know what to do with it\" to \"I can run reproducible HPC jobs and analyze the results.\"",
+    "crumbs": [
+      "BuckAI HPC Practicum"
+    ]
+  },
+  {
+    "objectID": "index.html#a-1-credit-self-guided-practicum-in-real-world-hpc",
+    "href": "index.html#a-1-credit-self-guided-practicum-in-real-world-hpc",
+    "title": "BuckAI HPC Practicum",
+    "section": "A 1-credit, self-guided practicum in real-world HPC",
+    "text": "A 1-credit, self-guided practicum in real-world HPC\nThis course is for grad students who want to become comfortable running research code on a real HPC cluster — but who don’t have time for a full semester of system-administration theory. Each week takes about 1 hour and produces a concrete artifact (a config file, a Slurm job log, a seff efficiency report, a screenshot, a reproducible repo).\nBy the end of the semester you will have:\n\nA working SSH + VS Code Remote-SSH setup against OSU’s Unity HPC cluster, with one-Duo-per-session multiplexing\nA productive shell environment (.bashrc, aliases, umask 002, group/partition awareness)\nA persistent-session workflow (tmux + livenode) that survives laptop sleeps and reboots\nFluency with mamba environments, including the dangers of mixing pip\nA working Jupyter-on-the-cluster setup, both via OnDemand and via SSH tunneling\nThe instincts of a polite HPC user: right-sizing memory, CPU, and walltime requests so your jobs run sooner and don’t block others\nA small capstone project packaged as a reproducible GitHub repo, run end-to-end on Unity or OSC\n\n\n\n\n\n\n  Read\n\nEach lab is grounded in chapters from the BuckAI HPC Handbook, our open-source reference. You’ll read 1–2 chapters per week before doing the lab.\n\n\n\n\n\n\n\n  Do\n\nTwelve hands-on labs over the first 12 weeks of the semester, plus a 3-week capstone project. Most labs produce a verifiable artifact you can self-check.",
+    "crumbs": [
+      "BuckAI HPC Practicum"
+    ]
+  },
+  {
+    "objectID": "index.html#start-here",
+    "href": "index.html#start-here",
+    "title": "BuckAI HPC Practicum",
+    "section": "Start here",
+    "text": "Start here\n\nSyllabus — week-by-week structure, learning outcomes, expectations, and how to get help\nLabs overview — one-line summary of all 12 labs\nLab 1 — SSH config and multiplexing — get connected; takes ~1 hour\nCapstone project guide — what the final 3 weeks look like",
+    "crumbs": [
+      "BuckAI HPC Practicum"
+    ]
+  },
+  {
+    "objectID": "index.html#about-this-course",
+    "href": "index.html#about-this-course",
+    "title": "BuckAI HPC Practicum",
+    "section": "About this course",
+    "text": "About this course\n\nFormat: Self-guided / asynchronous. No lectures, no fixed meeting time.\nTime commitment: ~1 hour/week for 15 weeks (with some labs running longer if you hit a snag — HPC is like that).\nAudience: Grad students in Earth Sciences and related departments in the OSU College of Arts and Sciences. No prior HPC experience required, but comfort with Python and a Unix-style terminal is assumed.\nPlatform: Primary target is OSU’s Unity HPC cluster at ASC, with optional bonus tracks on OSC (Pitzer, Cardinal, Owens) — getting an account on either is straightforward for OSU students.\nSource: This practicum and its reading materials are open-source. Corrections, additions, and pull requests welcome.",
+    "crumbs": [
+      "BuckAI HPC Practicum"
+    ]
+  },
+  {
+    "objectID": "index.html#acknowledgments",
+    "href": "index.html#acknowledgments",
+    "title": "BuckAI HPC Practicum",
+    "section": "Acknowledgments",
+    "text": "Acknowledgments\nBuilt at the BuckAI Observatory at Ohio State University. Underlying reading material is the BuckAI HPC Handbook. Site built with Quarto.",
+    "crumbs": [
+      "BuckAI HPC Practicum"
+    ]
+  },
+  {
+    "objectID": "labs/lab09_right_sizing.html",
+    "href": "labs/lab09_right_sizing.html",
+    "title": "Lab 09 — Right-sizing: the headline lab",
+    "section": "",
+    "text": "Note\n\n\n\nStatus: stub. The format below is the template for the lab; the prose still needs to be expanded.",
+    "crumbs": [
+      "Labs",
+      "Lab 09 — Right-sizing: the headline lab"
+    ]
+  },
+  {
+    "objectID": "labs/lab09_right_sizing.html#reading",
+    "href": "labs/lab09_right_sizing.html#reading",
+    "title": "Lab 09 — Right-sizing: the headline lab",
+    "section": "Reading",
+    "text": "Reading\n\nHandbook: Slurm Best Practices §1–4 — the backfill scheduler, the resource axes, the worked example.",
+    "crumbs": [
+      "Labs",
+      "Lab 09 — Right-sizing: the headline lab"
+    ]
+  },
+  {
+    "objectID": "labs/lab09_right_sizing.html#learning-objectives",
+    "href": "labs/lab09_right_sizing.html#learning-objectives",
+    "title": "Lab 09 — Right-sizing: the headline lab",
+    "section": "Learning objectives",
+    "text": "Learning objectives\n\nPredict in advance which of two equivalent jobs will start sooner in the queue, given their --time and --mem.\nRead a seff efficiency report and identify whether CPU and memory were over- or under-requested.\nConvert a seff report into specific changes for the next submission.\nArticulate (in your own words) why “I’ll just grab the whole node so I’m safe” hurts both the cluster and yourself.",
+    "crumbs": [
+      "Labs",
+      "Lab 09 — Right-sizing: the headline lab"
+    ]
+  },
+  {
+    "objectID": "labs/lab09_right_sizing.html#tasks-sketch",
+    "href": "labs/lab09_right_sizing.html#tasks-sketch",
+    "title": "Lab 09 — Right-sizing: the headline lab",
+    "section": "Tasks (sketch)",
+    "text": "Tasks (sketch)\n\nProvided code: fit_rf.py (we’ll provide this in lab09/starter/). It loads a CSV, trains a single-threaded scikit-learn RandomForestClassifier, saves the model. Expected: uses ~5 GB RAM, runs in ~3 minutes on 1 CPU.\nRound 1 — the over-ask. Submit fit_rf.slurm with deliberately bad resource requests:\n--cpus-per-task=16\n--mem=64G\n--time=12:00:00\nSubmit, wait for it to start, wait for it to finish. Note the queue wait time.\nRun seff &lt;jobid&gt;. Record CPU Efficiency and Memory Efficiency.\nRound 2 — right-sized. Based on the seff output, write a new fit_rf.slurm with realistic resource requests. Submit; record queue wait time and seff again.\nCompare the two runs. Reflect on what changed.",
+    "crumbs": [
+      "Labs",
+      "Lab 09 — Right-sizing: the headline lab"
+    ]
+  },
+  {
+    "objectID": "labs/lab09_right_sizing.html#deliverables",
+    "href": "labs/lab09_right_sizing.html#deliverables",
+    "title": "Lab 09 — Right-sizing: the headline lab",
+    "section": "Deliverables",
+    "text": "Deliverables\n\nlab09/fit_rf_overasked.slurm and lab09/seff_overasked.txt — the bad version + its efficiency report.\nlab09/fit_rf_rightsized.slurm and lab09/seff_rightsized.txt — the good version + its report.\nlab09/comparison.md — a short side-by-side table: | | Over-asked | Right-sized | |—|—|—| | Requested cpus | 16 | 1 | | Requested mem | 64G | ? | | Queue wait | ?s | ?s | | Walltime | ?s | ?s | | CPU Efficiency | ?% | ?% | | Memory Efficiency | ?% | ?% |\nlab09/reflection.md — 5–8 sentences answering:\n\nWhat pattern did you see in queue wait times?\nDid the over-allocated job run faster? Why or why not?\nIn what circumstances would over-allocating actually help?",
+    "crumbs": [
+      "Labs",
+      "Lab 09 — Right-sizing: the headline lab"
+    ]
+  },
+  {
+    "objectID": "labs/lab09_right_sizing.html#self-check",
+    "href": "labs/lab09_right_sizing.html#self-check",
+    "title": "Lab 09 — Right-sizing: the headline lab",
+    "section": "Self-check",
+    "text": "Self-check\n\nYour right-sized job has Memory Efficiency &gt; 80% (or you can explain why not)\nYou can predict, given two #SBATCH blocks, which will likely start sooner\nYou understand that allocated resources are reserved, not measured",
+    "crumbs": [
+      "Labs",
+      "Lab 09 — Right-sizing: the headline lab"
+    ]
+  },
+  {
+    "objectID": "labs/lab09_right_sizing.html#time-estimate",
+    "href": "labs/lab09_right_sizing.html#time-estimate",
+    "title": "Lab 09 — Right-sizing: the headline lab",
+    "section": "Time estimate",
+    "text": "Time estimate\n~1.5 hours (allow time for queue waits — that’s the lesson).",
+    "crumbs": [
+      "Labs",
+      "Lab 09 — Right-sizing: the headline lab"
+    ]
+  },
+  {
+    "objectID": "labs/lab09_right_sizing.html#extensions",
+    "href": "labs/lab09_right_sizing.html#extensions",
+    "title": "Lab 09 — Right-sizing: the headline lab",
+    "section": "Extensions",
+    "text": "Extensions\n\nSubmit a third version that’s deliberately under-asked (--mem=1G) and observe it fail with OOM. Compare to the right-sized version.\nSubmit a job during peak hours vs. off-hours and compare queue waits.",
+    "crumbs": [
+      "Labs",
+      "Lab 09 — Right-sizing: the headline lab"
+    ]
+  },
+  {
+    "objectID": "labs/lab03_shell_environment.html",
+    "href": "labs/lab03_shell_environment.html",
+    "title": "Lab 03 — Shell environment foundations",
+    "section": "",
+    "text": "Note\n\n\n\nStatus: stub. The format below is the template for the lab; the prose still needs to be expanded.",
+    "crumbs": [
+      "Labs",
+      "Lab 03 — Shell environment foundations"
+    ]
+  },
+  {
+    "objectID": "labs/lab03_shell_environment.html#reading",
+    "href": "labs/lab03_shell_environment.html#reading",
+    "title": "Lab 03 — Shell environment foundations",
+    "section": "Reading",
+    "text": "Reading\n\nHandbook: Shell Environment — sections 1–4 (startup files, aliases, groups & partitions).",
+    "crumbs": [
+      "Labs",
+      "Lab 03 — Shell environment foundations"
+    ]
+  },
+  {
+    "objectID": "labs/lab03_shell_environment.html#learning-objectives",
+    "href": "labs/lab03_shell_environment.html#learning-objectives",
+    "title": "Lab 03 — Shell environment foundations",
+    "section": "Learning objectives",
+    "text": "Learning objectives\n\nExplain the difference between .bash_profile and .bashrc and verify yours are correctly chained.\nFind your own Unix groups (groups, id) and Slurm partitions (sacctmgr show association user=$USER).\nAdd umask 002 to your .bashrc and understand why it matters for shared lab directories.\nInstall 5+ useful aliases tailored to your workflow.",
+    "crumbs": [
+      "Labs",
+      "Lab 03 — Shell environment foundations"
+    ]
+  },
+  {
+    "objectID": "labs/lab03_shell_environment.html#tasks-sketch",
+    "href": "labs/lab03_shell_environment.html#tasks-sketch",
+    "title": "Lab 03 — Shell environment foundations",
+    "section": "Tasks (sketch)",
+    "text": "Tasks (sketch)\n\nInspect ~/.bash_profile — does it source .bashrc? (On Unity it should by default.)\nRun groups and id — record what you see.\nRun sacctmgr show association user=$USER format=Account,Partition — note which partitions you can submit to.\nAdd umask 002 to your .bashrc.\nAdd 5 useful aliases (suggestions: getnode, runs, lst, proj, rpwd — adapt to your real paths).\nsource ~/.bashrc to apply.\nTest each alias.",
+    "crumbs": [
+      "Labs",
+      "Lab 03 — Shell environment foundations"
+    ]
+  },
+  {
+    "objectID": "labs/lab03_shell_environment.html#deliverables",
+    "href": "labs/lab03_shell_environment.html#deliverables",
+    "title": "Lab 03 — Shell environment foundations",
+    "section": "Deliverables",
+    "text": "Deliverables\n\nlab03/bashrc_diff.patch — the diff between your .bashrc before/after this lab.\nlab03/groups_partitions.txt — output of groups, id, and sacctmgr show association user=$USER.\nlab03/reflection.md — 3–5 sentences explaining what umask 002 does and why it matters for shared lab directories.",
+    "crumbs": [
+      "Labs",
+      "Lab 03 — Shell environment foundations"
+    ]
+  },
+  {
+    "objectID": "labs/lab03_shell_environment.html#self-check",
+    "href": "labs/lab03_shell_environment.html#self-check",
+    "title": "Lab 03 — Shell environment foundations",
+    "section": "Self-check",
+    "text": "Self-check\n\nEach new alias runs from a fresh shell (open a new VS Code terminal — they should be loaded automatically)\numask in a fresh shell prints 0002\nYou can name at least one Slurm partition you’re authorized to submit to",
+    "crumbs": [
+      "Labs",
+      "Lab 03 — Shell environment foundations"
+    ]
+  },
+  {
+    "objectID": "labs/lab03_shell_environment.html#time-estimate",
+    "href": "labs/lab03_shell_environment.html#time-estimate",
+    "title": "Lab 03 — Shell environment foundations",
+    "section": "Time estimate",
+    "text": "Time estimate\n~1 hour.",
+    "crumbs": [
+      "Labs",
+      "Lab 03 — Shell environment foundations"
+    ]
+  },
+  {
+    "objectID": "labs/lab03_shell_environment.html#extensions",
+    "href": "labs/lab03_shell_environment.html#extensions",
+    "title": "Lab 03 — Shell environment foundations",
+    "section": "Extensions",
+    "text": "Extensions\n\nAdd a function (not just an alias) — e.g. slinfo() from the handbook — that takes a Slurm job ID and returns its working directory.\nSet up a ~/.secrets file (chmod 600) for any API keys, sourced from .bashrc but kept out of version control.",
+    "crumbs": [
+      "Labs",
+      "Lab 03 — Shell environment foundations"
+    ]
+  },
+  {
+    "objectID": "labs/lab10_diagnostics.html",
+    "href": "labs/lab10_diagnostics.html",
+    "title": "Lab 10 — Measuring memory + the diagnostic wrapper",
+    "section": "",
+    "text": "Note\n\n\n\nStatus: stub. The format below is the template for the lab; the prose still needs to be expanded.",
+    "crumbs": [
+      "Labs",
+      "Lab 10 — Measuring memory + the diagnostic wrapper"
+    ]
+  },
+  {
+    "objectID": "labs/lab10_diagnostics.html#reading",
+    "href": "labs/lab10_diagnostics.html#reading",
+    "title": "Lab 10 — Measuring memory + the diagnostic wrapper",
+    "section": "Reading",
+    "text": "Reading\n\nHandbook: Slurm Best Practices §5–9 — measurement techniques, the diagnostic wrapper, and the seff post-mortem loop.",
+    "crumbs": [
+      "Labs",
+      "Lab 10 — Measuring memory + the diagnostic wrapper"
+    ]
+  },
+  {
+    "objectID": "labs/lab10_diagnostics.html#learning-objectives",
+    "href": "labs/lab10_diagnostics.html#learning-objectives",
+    "title": "Lab 10 — Measuring memory + the diagnostic wrapper",
+    "section": "Learning objectives",
+    "text": "Learning objectives\n\nWrap a Python invocation in /usr/bin/time -v and find the peak resident set size in the output.\nInstrument Python code with psutil to log memory usage at specific moments.\nBuild a diagnostic.slurm template that includes vital-signs logging, thread-count exports, and /usr/bin/time -v.\nUse the resulting log to right-size future submissions.",
+    "crumbs": [
+      "Labs",
+      "Lab 10 — Measuring memory + the diagnostic wrapper"
+    ]
+  },
+  {
+    "objectID": "labs/lab10_diagnostics.html#tasks-sketch",
+    "href": "labs/lab10_diagnostics.html#tasks-sketch",
+    "title": "Lab 10 — Measuring memory + the diagnostic wrapper",
+    "section": "Tasks (sketch)",
+    "text": "Tasks (sketch)\n\nProvided code: mem_intensive.py — a script with three phases (load data, do something, write output) of distinctly different memory footprints.\nAdd psutil checkpoints between each phase: print RSS in GB.\nSubmit as a Slurm job wrapped in /usr/bin/time -v. Inspect the log: at what phase was memory peak?\nSave the handbook’s diagnostic wrapper as ~/templates/diagnostic.slurm.\nUse diagnostic.slurm to re-run mem_intensive.py. Compare the log to the previous one — note the additional information.",
+    "crumbs": [
+      "Labs",
+      "Lab 10 — Measuring memory + the diagnostic wrapper"
+    ]
+  },
+  {
+    "objectID": "labs/lab10_diagnostics.html#deliverables",
+    "href": "labs/lab10_diagnostics.html#deliverables",
+    "title": "Lab 10 — Measuring memory + the diagnostic wrapper",
+    "section": "Deliverables",
+    "text": "Deliverables\n\nlab10/mem_intensive_instrumented.py — your annotated version with psutil checkpoints.\nlab10/diagnostic.slurm — your personal batch template.\nlab10/job_log.txt — the full Slurm output log, showing both psutil checkpoints and /usr/bin/time -v summary.\nlab10/right_sized.md — based on what you observed, what --mem and --cpus-per-task would you use for this job?",
+    "crumbs": [
+      "Labs",
+      "Lab 10 — Measuring memory + the diagnostic wrapper"
+    ]
+  },
+  {
+    "objectID": "labs/lab10_diagnostics.html#self-check",
+    "href": "labs/lab10_diagnostics.html#self-check",
+    "title": "Lab 10 — Measuring memory + the diagnostic wrapper",
+    "section": "Self-check",
+    "text": "Self-check\n\nYou can find “Maximum resident set size” in /usr/bin/time -v output and convert it to GB\nYour diagnostic.slurm includes thread-count env exports (OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK, etc.)\nYou used your template for a real job and got useful diagnostic output",
+    "crumbs": [
+      "Labs",
+      "Lab 10 — Measuring memory + the diagnostic wrapper"
+    ]
+  },
+  {
+    "objectID": "labs/lab10_diagnostics.html#time-estimate",
+    "href": "labs/lab10_diagnostics.html#time-estimate",
+    "title": "Lab 10 — Measuring memory + the diagnostic wrapper",
+    "section": "Time estimate",
+    "text": "Time estimate\n~1 hour.",
+    "crumbs": [
+      "Labs",
+      "Lab 10 — Measuring memory + the diagnostic wrapper"
+    ]
+  },
+  {
+    "objectID": "labs/lab10_diagnostics.html#extensions",
+    "href": "labs/lab10_diagnostics.html#extensions",
+    "title": "Lab 10 — Measuring memory + the diagnostic wrapper",
+    "section": "Extensions",
+    "text": "Extensions\n\nAdd a background nvidia-smi logger to diagnostic.slurm (Handbook §8) for future GPU jobs.\nExtend the psutil instrumentation to track CPU% and disk I/O.",
+    "crumbs": [
+      "Labs",
+      "Lab 10 — Measuring memory + the diagnostic wrapper"
+    ]
+  },
+  {
+    "objectID": "labs/lab02_vscode_claude.html",
+    "href": "labs/lab02_vscode_claude.html",
+    "title": "Lab 02 — VS Code Remote-SSH + Claude Code",
+    "section": "",
+    "text": "Turn raw SSH access into a productive development environment: an editor that runs locally but sees files on the cluster, with an AI coding assistant integrated into the same workflow.\nBy the end of this lab, you’ll be editing Python files that live on Unity, running them on Unity, asking Claude to debug them — all without ever leaving VS Code on your laptop.\n\n\n\n\nVS Code Remote-SSH + Claude Code on HPC — read end-to-end (~20 minutes).\n\n\n\n\n\nBy the end of this lab you will be able to:\n\nConnect VS Code Remote-SSH to Unity using your ~/.ssh/config from Lab 1.\nConfigure the VS Code SSH timeouts so the connection process accommodates Duo MFA.\nInstall the Claude Code extension on the remote (cluster) side, not just locally.\nUse Claude Code to write and run a small script, with diff review in VS Code.\n\n\n\n\n\n\nLab 1 complete — ssh unity works with one Duo prompt and multiplexing.\nVS Code installed on your laptop (code.visualstudio.com).\nA Claude account (the free tier suffices for this course). Sign up at claude.ai.\n\n\n\n\n\n\n\n\nOpen VS Code → Extensions panel (Cmd+Shift+X)\nSearch for Remote - SSH\nInstall the one published by Microsoft (verified publisher checkmark)\n\n\n\n\nCmd+Shift+P → Preferences: Open User Settings (JSON) → add (or merge with existing):\n{\n    \"remote.SSH.connectTimeout\": 120,\n    \"remote.SSH.useLocalServer\": true,\n    \"remote.SSH.showLoginTerminal\": true,\n    \"remote.SSH.remotePlatform\": {\n        \"unity\": \"linux\"\n    }\n}\nSave. See handbook §3 for what each setting does.\n\n\n\n\nCmd+Shift+P → Remote-SSH: Connect to Host…\nSelect unity (VS Code reads your ~/.ssh/config)\nNew VS Code window opens; approve one Duo push\nBottom-left corner should turn green: SSH: unity\n\nIf it hangs or times out, see “Common issues” below.\n\n\n\n\nFile → Open Folder…\nNavigate to (or create) ~/hpc_practicum/ on Unity\nOpen it\n\n\n\n\nPress Ctrl+` (backtick). The terminal that opens should be running on Unity, not on your Mac. Confirm:\nhostname              # should be a Unity hostname, not your laptop's\necho $USER            # should be yourname.##\n\n\n\n\nOpen Extensions panel (Cmd+Shift+X)\nSearch for Claude Code\nCritical: Look at the panel — you’ll see two sections: Local - Installed and SSH: unity - Installed. Install it under the SSH: unity section.\nAuthorize Claude in VS Code (it’ll guide you through a browser-based sign-in).\n\n✅ Self-check: In the Extensions panel, “Claude Code” should show under the “SSH: unity - Installed” section.\n\n\n\nIn the VS Code chat panel (Claude icon in the sidebar), ask:\n\nCreate a Python file hello_cluster.py in this directory that: - Prints the hostname - Prints the current Slurm-related env vars (or notes that none are set if we’re on the login node) - Prints the available CPU count and total RAM Then run it.\n\nClaude will:\n\nPropose the file content (you can accept or modify)\nThe diff viewer pops up — review and accept\nClaude runs the file in the integrated terminal; the output appears\n\nRead the output. Confirm you understand each printed value.\n\n\n\nCmd+, to open settings, search auto save → set Auto Save to afterDelay with delay 1000. This makes the editor reload changes Claude makes without conflicting with unsaved buffer state.\n\n\n\n\n\n\nScreenshot of VS Code connected to Unity, showing:\n\nBottom-left SSH: unity indicator in green\nThe integrated terminal showing a Unity hostname\nThe Extensions panel scrolled to show Claude Code under “SSH: unity - Installed” Save as lab02/vscode_connected.png.\n\nThe hello_cluster.py file Claude generated (or your edited version), saved on Unity in ~/hpc_practicum/ and copied to lab02/hello_cluster.py in your course deliverables.\nA short reflection (3–5 sentences) in lab02/reflection.md:\n\nWhat does it mean that the integrated terminal “runs on Unity”?\nWhere does hello_cluster.py physically live — on your Mac or on Unity?\n\n\n\n\n\n\n\nYou can close your laptop lid, reopen it, and VS Code automatically reconnects to Unity with no Duo prompt\nhostname in the integrated terminal returns a Unity hostname\nYou can ask Claude to edit hello_cluster.py and see the diff viewer pop up\nClaude Code extension is installed on the remote (“SSH: unity”) side, not local\n\n\n\n\n\n\n\nMost often: SSH multiplexing isn’t working, so VS Code’s parallel sub-connections each trigger Duo and race. Verify Lab 1’s Section 7 (two ssh unity from regular Terminal should give one Duo and one instant connect). If that works, increase remote.SSH.connectTimeout to 180.\n\n\n\nIf you see Claude Code only under “Local - Installed”, click the gear → Install in SSH: unity.\n\n\n\nYou opened a Local VS Code window instead of one connected to unity. Use Cmd+Shift+P → Remote-SSH: Connect to Host to open a new remote window. The terminal in that window will be on Unity.\n\n\n\nYour .bash_profile needs to source .bashrc. On Unity the default does this already — see handbook §6 of Shell Environment for the fix if your .bash_profile is non-default.\n\n\n\n\n\n\nReading: ~20 minutes\nLab tasks: ~45 minutes (the first VS Code Remote-SSH connect downloads the VS Code Server on Unity, which takes ~30 seconds once)\nReflection: ~5 minutes\n\nTotal: ~70 minutes\n\n\n\n\n\nSet up VS Code’s settings sync so your remote VS Code configuration follows you to new laptops.\nTry the selection-prompting shortcut: highlight code in an editor pane, press Option+K (Mac), and a precise @file#L23-L45 reference is inserted into your Claude prompt.\nExplore the Problems panel — install a Python linter (pylint or ruff) on Unity, and watch Claude see and fix the errors it surfaces.\n\n\n\n\n\nNow that the development environment is in place, Lab 03 — Shell environment foundations turns to making your .bashrc work for you.",
+    "crumbs": [
+      "Labs",
+      "Lab 02 — VS Code Remote-SSH + Claude Code"
+    ]
+  },
+  {
+    "objectID": "labs/lab02_vscode_claude.html#reading",
+    "href": "labs/lab02_vscode_claude.html#reading",
+    "title": "Lab 02 — VS Code Remote-SSH + Claude Code",
+    "section": "",
+    "text": "VS Code Remote-SSH + Claude Code on HPC — read end-to-end (~20 minutes).",
+    "crumbs": [
+      "Labs",
+      "Lab 02 — VS Code Remote-SSH + Claude Code"
+    ]
+  },
+  {
+    "objectID": "labs/lab02_vscode_claude.html#learning-objectives",
+    "href": "labs/lab02_vscode_claude.html#learning-objectives",
+    "title": "Lab 02 — VS Code Remote-SSH + Claude Code",
+    "section": "",
+    "text": "By the end of this lab you will be able to:\n\nConnect VS Code Remote-SSH to Unity using your ~/.ssh/config from Lab 1.\nConfigure the VS Code SSH timeouts so the connection process accommodates Duo MFA.\nInstall the Claude Code extension on the remote (cluster) side, not just locally.\nUse Claude Code to write and run a small script, with diff review in VS Code.",
+    "crumbs": [
+      "Labs",
+      "Lab 02 — VS Code Remote-SSH + Claude Code"
+    ]
+  },
+  {
+    "objectID": "labs/lab02_vscode_claude.html#setup-prerequisites",
+    "href": "labs/lab02_vscode_claude.html#setup-prerequisites",
+    "title": "Lab 02 — VS Code Remote-SSH + Claude Code",
+    "section": "",
+    "text": "Lab 1 complete — ssh unity works with one Duo prompt and multiplexing.\nVS Code installed on your laptop (code.visualstudio.com).\nA Claude account (the free tier suffices for this course). Sign up at claude.ai.",
+    "crumbs": [
+      "Labs",
+      "Lab 02 — VS Code Remote-SSH + Claude Code"
+    ]
+  },
+  {
+    "objectID": "labs/lab02_vscode_claude.html#tasks",
+    "href": "labs/lab02_vscode_claude.html#tasks",
+    "title": "Lab 02 — VS Code Remote-SSH + Claude Code",
+    "section": "",
+    "text": "Open VS Code → Extensions panel (Cmd+Shift+X)\nSearch for Remote - SSH\nInstall the one published by Microsoft (verified publisher checkmark)\n\n\n\n\nCmd+Shift+P → Preferences: Open User Settings (JSON) → add (or merge with existing):\n{\n    \"remote.SSH.connectTimeout\": 120,\n    \"remote.SSH.useLocalServer\": true,\n    \"remote.SSH.showLoginTerminal\": true,\n    \"remote.SSH.remotePlatform\": {\n        \"unity\": \"linux\"\n    }\n}\nSave. See handbook §3 for what each setting does.\n\n\n\n\nCmd+Shift+P → Remote-SSH: Connect to Host…\nSelect unity (VS Code reads your ~/.ssh/config)\nNew VS Code window opens; approve one Duo push\nBottom-left corner should turn green: SSH: unity\n\nIf it hangs or times out, see “Common issues” below.\n\n\n\n\nFile → Open Folder…\nNavigate to (or create) ~/hpc_practicum/ on Unity\nOpen it\n\n\n\n\nPress Ctrl+` (backtick). The terminal that opens should be running on Unity, not on your Mac. Confirm:\nhostname              # should be a Unity hostname, not your laptop's\necho $USER            # should be yourname.##\n\n\n\n\nOpen Extensions panel (Cmd+Shift+X)\nSearch for Claude Code\nCritical: Look at the panel — you’ll see two sections: Local - Installed and SSH: unity - Installed. Install it under the SSH: unity section.\nAuthorize Claude in VS Code (it’ll guide you through a browser-based sign-in).\n\n✅ Self-check: In the Extensions panel, “Claude Code” should show under the “SSH: unity - Installed” section.\n\n\n\nIn the VS Code chat panel (Claude icon in the sidebar), ask:\n\nCreate a Python file hello_cluster.py in this directory that: - Prints the hostname - Prints the current Slurm-related env vars (or notes that none are set if we’re on the login node) - Prints the available CPU count and total RAM Then run it.\n\nClaude will:\n\nPropose the file content (you can accept or modify)\nThe diff viewer pops up — review and accept\nClaude runs the file in the integrated terminal; the output appears\n\nRead the output. Confirm you understand each printed value.\n\n\n\nCmd+, to open settings, search auto save → set Auto Save to afterDelay with delay 1000. This makes the editor reload changes Claude makes without conflicting with unsaved buffer state.",
+    "crumbs": [
+      "Labs",
+      "Lab 02 — VS Code Remote-SSH + Claude Code"
+    ]
+  },
+  {
+    "objectID": "labs/lab02_vscode_claude.html#deliverables",
+    "href": "labs/lab02_vscode_claude.html#deliverables",
+    "title": "Lab 02 — VS Code Remote-SSH + Claude Code",
+    "section": "",
+    "text": "Screenshot of VS Code connected to Unity, showing:\n\nBottom-left SSH: unity indicator in green\nThe integrated terminal showing a Unity hostname\nThe Extensions panel scrolled to show Claude Code under “SSH: unity - Installed” Save as lab02/vscode_connected.png.\n\nThe hello_cluster.py file Claude generated (or your edited version), saved on Unity in ~/hpc_practicum/ and copied to lab02/hello_cluster.py in your course deliverables.\nA short reflection (3–5 sentences) in lab02/reflection.md:\n\nWhat does it mean that the integrated terminal “runs on Unity”?\nWhere does hello_cluster.py physically live — on your Mac or on Unity?",
+    "crumbs": [
+      "Labs",
+      "Lab 02 — VS Code Remote-SSH + Claude Code"
+    ]
+  },
+  {
+    "objectID": "labs/lab02_vscode_claude.html#self-check",
+    "href": "labs/lab02_vscode_claude.html#self-check",
+    "title": "Lab 02 — VS Code Remote-SSH + Claude Code",
+    "section": "",
+    "text": "You can close your laptop lid, reopen it, and VS Code automatically reconnects to Unity with no Duo prompt\nhostname in the integrated terminal returns a Unity hostname\nYou can ask Claude to edit hello_cluster.py and see the diff viewer pop up\nClaude Code extension is installed on the remote (“SSH: unity”) side, not local",
+    "crumbs": [
+      "Labs",
+      "Lab 02 — VS Code Remote-SSH + Claude Code"
+    ]
+  },
+  {
+    "objectID": "labs/lab02_vscode_claude.html#common-issues",
+    "href": "labs/lab02_vscode_claude.html#common-issues",
+    "title": "Lab 02 — VS Code Remote-SSH + Claude Code",
+    "section": "",
+    "text": "Most often: SSH multiplexing isn’t working, so VS Code’s parallel sub-connections each trigger Duo and race. Verify Lab 1’s Section 7 (two ssh unity from regular Terminal should give one Duo and one instant connect). If that works, increase remote.SSH.connectTimeout to 180.\n\n\n\nIf you see Claude Code only under “Local - Installed”, click the gear → Install in SSH: unity.\n\n\n\nYou opened a Local VS Code window instead of one connected to unity. Use Cmd+Shift+P → Remote-SSH: Connect to Host to open a new remote window. The terminal in that window will be on Unity.\n\n\n\nYour .bash_profile needs to source .bashrc. On Unity the default does this already — see handbook §6 of Shell Environment for the fix if your .bash_profile is non-default.",
+    "crumbs": [
+      "Labs",
+      "Lab 02 — VS Code Remote-SSH + Claude Code"
+    ]
+  },
+  {
+    "objectID": "labs/lab02_vscode_claude.html#time-estimate",
+    "href": "labs/lab02_vscode_claude.html#time-estimate",
+    "title": "Lab 02 — VS Code Remote-SSH + Claude Code",
+    "section": "",
+    "text": "Reading: ~20 minutes\nLab tasks: ~45 minutes (the first VS Code Remote-SSH connect downloads the VS Code Server on Unity, which takes ~30 seconds once)\nReflection: ~5 minutes\n\nTotal: ~70 minutes",
+    "crumbs": [
+      "Labs",
+      "Lab 02 — VS Code Remote-SSH + Claude Code"
+    ]
+  },
+  {
+    "objectID": "labs/lab02_vscode_claude.html#extensions-optional",
+    "href": "labs/lab02_vscode_claude.html#extensions-optional",
+    "title": "Lab 02 — VS Code Remote-SSH + Claude Code",
+    "section": "",
+    "text": "Set up VS Code’s settings sync so your remote VS Code configuration follows you to new laptops.\nTry the selection-prompting shortcut: highlight code in an editor pane, press Option+K (Mac), and a precise @file#L23-L45 reference is inserted into your Claude prompt.\nExplore the Problems panel — install a Python linter (pylint or ruff) on Unity, and watch Claude see and fix the errors it surfaces.",
+    "crumbs": [
+      "Labs",
+      "Lab 02 — VS Code Remote-SSH + Claude Code"
+    ]
+  },
+  {
+    "objectID": "labs/lab02_vscode_claude.html#whats-next",
+    "href": "labs/lab02_vscode_claude.html#whats-next",
+    "title": "Lab 02 — VS Code Remote-SSH + Claude Code",
+    "section": "",
+    "text": "Now that the development environment is in place, Lab 03 — Shell environment foundations turns to making your .bashrc work for you.",
+    "crumbs": [
+      "Labs",
+      "Lab 02 — VS Code Remote-SSH + Claude Code"
+    ]
+  },
+  {
+    "objectID": "labs/lab08_first_slurm.html",
+    "href": "labs/lab08_first_slurm.html",
+    "title": "Lab 08 — Your first Slurm batch job",
+    "section": "",
+    "text": "Note\n\n\n\nStatus: stub. The format below is the template for the lab; the prose still needs to be expanded.",
+    "crumbs": [
+      "Labs",
+      "Lab 08 — Your first Slurm batch job"
+    ]
+  },
+  {
+    "objectID": "labs/lab08_first_slurm.html#reading",
+    "href": "labs/lab08_first_slurm.html#reading",
+    "title": "Lab 08 — Your first Slurm batch job",
+    "section": "Reading",
+    "text": "Reading\n\nHandbook: Slurm Basics — end-to-end.",
+    "crumbs": [
+      "Labs",
+      "Lab 08 — Your first Slurm batch job"
+    ]
+  },
+  {
+    "objectID": "labs/lab08_first_slurm.html#learning-objectives",
+    "href": "labs/lab08_first_slurm.html#learning-objectives",
+    "title": "Lab 08 — Your first Slurm batch job",
+    "section": "Learning objectives",
+    "text": "Learning objectives\n\nWrite a minimal myjob.slurm script with the right #SBATCH directives.\nSubmit with sbatch, monitor with squeue -u $USER, find output in logs/.\nSubmit a longer job, then cancel it with scancel.\nRead seff &lt;jobid&gt; and explain what each line of the efficiency report means.",
+    "crumbs": [
+      "Labs",
+      "Lab 08 — Your first Slurm batch job"
+    ]
+  },
+  {
+    "objectID": "labs/lab08_first_slurm.html#tasks-sketch",
+    "href": "labs/lab08_first_slurm.html#tasks-sketch",
+    "title": "Lab 08 — Your first Slurm batch job",
+    "section": "Tasks (sketch)",
+    "text": "Tasks (sketch)\n\nMake sure logs/ exists in your project directory: mkdir -p ~/hpc_practicum/logs.\nWrite ~/hpc_practicum/myjob.slurm:\n#!/bin/bash\n#SBATCH --job-name=lab08\n#SBATCH --partition=batch\n#SBATCH --time=00:05:00\n#SBATCH --cpus-per-task=1\n#SBATCH --mem=2G\n#SBATCH --output=logs/%x-%j.out\n\nsource ~/miniforge3/etc/profile.d/conda.sh\nmamba activate eslab\n\necho \"Hello from $(hostname) at $(date)\"\npython -c \"import numpy; print(f'NumPy {numpy.__version__}')\"\nsleep 30\necho \"Done at $(date)\"\nsbatch myjob.slurm — note the job ID.\nsqueue -u $USER — watch it go from PD to R to CD.\ncat logs/lab08-&lt;jobid&gt;.out — inspect output.\nseff &lt;jobid&gt; — record CPU and Memory efficiency.\nNow submit one that takes longer (sleep 600), then scancel &lt;jobid&gt; while it’s still running. Confirm with squeue.",
+    "crumbs": [
+      "Labs",
+      "Lab 08 — Your first Slurm batch job"
+    ]
+  },
+  {
+    "objectID": "labs/lab08_first_slurm.html#deliverables",
+    "href": "labs/lab08_first_slurm.html#deliverables",
+    "title": "Lab 08 — Your first Slurm batch job",
+    "section": "Deliverables",
+    "text": "Deliverables\n\nlab08/myjob.slurm — your batch script.\nlab08/output.log — copy of the output log from your first successful job.\nlab08/seff.txt — output of seff &lt;jobid&gt;.\nlab08/reflection.md — 3–5 sentences:\n\nWhat seff numbers do you see? Are they good or bad?\nWhat might you change about --cpus-per-task or --mem next time?",
+    "crumbs": [
+      "Labs",
+      "Lab 08 — Your first Slurm batch job"
+    ]
+  },
+  {
+    "objectID": "labs/lab08_first_slurm.html#self-check",
+    "href": "labs/lab08_first_slurm.html#self-check",
+    "title": "Lab 08 — Your first Slurm batch job",
+    "section": "Self-check",
+    "text": "Self-check\n\nYou submitted, monitored, and saw output from a Slurm job\nYou can name the four most common Slurm job states (PD, R, CD, F)\nYou can read seff’s CPU Efficiency and Memory Efficiency numbers",
+    "crumbs": [
+      "Labs",
+      "Lab 08 — Your first Slurm batch job"
+    ]
+  },
+  {
+    "objectID": "labs/lab08_first_slurm.html#time-estimate",
+    "href": "labs/lab08_first_slurm.html#time-estimate",
+    "title": "Lab 08 — Your first Slurm batch job",
+    "section": "Time estimate",
+    "text": "Time estimate\n~1 hour, though wait time in the queue is variable.",
+    "crumbs": [
+      "Labs",
+      "Lab 08 — Your first Slurm batch job"
+    ]
+  },
+  {
+    "objectID": "labs/lab08_first_slurm.html#extensions",
+    "href": "labs/lab08_first_slurm.html#extensions",
+    "title": "Lab 08 — Your first Slurm batch job",
+    "section": "Extensions",
+    "text": "Extensions\n\nAdd --mail-type=END,FAIL and --mail-user=yourname@osu.edu and confirm you get an email when the job finishes.\nTry a job that intentionally fails (e.g. exit 1 at the end) — confirm Slurm reports it as FAILED.",
+    "crumbs": [
+      "Labs",
+      "Lab 08 — Your first Slurm batch job"
+    ]
+  },
+  {
+    "objectID": "labs/lab01_ssh_setup.html",
+    "href": "labs/lab01_ssh_setup.html",
+    "title": "Lab 01 — SSH config and connection multiplexing",
+    "section": "",
+    "text": "Get your laptop and Unity talking to each other securely, automatically, and with only one Duo prompt per session. By the end of this lab, you should be able to type ssh unity and land on the cluster in under two seconds, without typing a password or approving Duo for every connection.\nThis lab is the foundation for every later lab in this practicum. Don’t skip steps.\n\n\n\nBefore starting, read these two chapters of the BuckAI HPC Handbook:\n\nSSH Setup for ASC and Unity — sections 1–7 in detail; skim 8 (compute-node aliases — we’ll touch on that at the end).\nSSH Keys — Concepts & Best Practices — read end-to-end; it’s short.\n\nThe reading is ~25 minutes; budget that plus ~45 minutes for the lab itself.\n\n\n\n\nBy the end of this lab you will be able to:\n\nGenerate an Ed25519 SSH key pair and explain what each half does.\nInstall your public key on the ASC jumphost and the Unity login node with ssh-copy-id.\nWrite a ~/.ssh/config that automates the two-hop journey (laptop → jumphost → Unity).\nEnable connection multiplexing so subsequent SSH sessions reuse the first authenticated connection — drastically reducing Duo prompts.\n\n\n\n\n\n\nA laptop running macOS (preferred) or Linux. Windows users: do this lab inside WSL2.\nAn ASC / Unity account — make sure you can log in with your OSU credentials somewhere (e.g. through ASC’s web portal). If you can’t, request an account before continuing.\nA terminal app: Terminal.app on macOS, any terminal emulator on Linux.\nYour OSU username in the form lastname.## (e.g. smith.123).\n\nThroughout this lab, replace:\n\nyourname.## → your real OSU username\nbuckai_key → whatever you name your key file (it’s just a filename)\n\n\n\n\n\n\n\nOpen Terminal on your Mac:\nmkdir -p ~/.ssh\nchmod 700 ~/.ssh\nmkdir -p ~/.ssh/sockets\nchmod 700 ~/.ssh/sockets\ntouch ~/.ssh/config\nchmod 600 ~/.ssh/config\nThe sockets/ directory is where multiplexed connections will live — this is what makes the “one Duo per ten minutes” magic work.\n✅ Self-check: ls -ld ~/.ssh ~/.ssh/sockets should both show drwx------.\n\n\n\nssh-keygen -t ed25519 -C \"yourname@osu.edu\" -f ~/.ssh/buckai_key\nWhen prompted for a passphrase: for this course, leave it blank (press Enter twice). For real long-term use, a passphrase is more secure — see Handbook §2 of SSH Keys for the tradeoff and how to use the macOS Keychain to remember it.\nYou should now have:\n\n~/.ssh/buckai_key — your private key. Treat like a password. Never share.\n~/.ssh/buckai_key.pub — your public key. Safe to share. Goes on the clusters.\n\nchmod 600 ~/.ssh/buckai_key\nchmod 644 ~/.ssh/buckai_key.pub\n✅ Self-check: cat ~/.ssh/buckai_key.pub should print one line starting with ssh-ed25519 AAAAC3....\n\n\n\nssh-copy-id -i ~/.ssh/buckai_key.pub yourname.##@jump.asc.ohio-state.edu -p 2200\nEnter your OSU password when prompted. This is the last time you’ll type your OSU password for SSH. You’ll also get one Duo prompt — approve it.\n✅ Self-check: Re-running the command should say All keys were skipped because they already exist on the remote system.\n\n\n\nssh-copy-id -i ~/.ssh/buckai_key.pub yourname.##@unity.asc.ohio-state.edu\nThis one won’t prompt for a separate Duo because you’ll be authenticating via the jumphost session you just opened.\n\n\n\nOpen the file:\nnano ~/.ssh/config\nPaste this template, replacing yourname.## with your real OSU username and buckai_key if you named your key differently:\n### Global defaults: apply to ALL hosts\nHost *\n    # Connection multiplexing: authenticate once, reuse the connection\n    ControlMaster auto\n    ControlPath ~/.ssh/sockets/%r@%h:%p\n    ControlPersist 10m\n\n    # Keepalives: prevent firewalls/NAT from dropping idle connections\n    ServerAliveInterval 30\n    ServerAliveCountMax 4\n    TCPKeepAlive yes\n\n    # Prefer your SSH agent + macOS Keychain\n    AddKeysToAgent yes\n    UseKeychain yes\n\n### ASC Jumphost (requires Duo MFA)\nHost ascjumphost\n    HostName jump.asc.ohio-state.edu\n    User yourname.##\n    Port 2200\n    IdentityFile ~/.ssh/buckai_key\n    IdentitiesOnly yes\n\n### Unity Login Node (via jump host)\nHost unity\n    HostName unity.asc.ohio-state.edu\n    User yourname.##\n    IdentityFile ~/.ssh/buckai_key\n    IdentitiesOnly yes\n    ProxyJump ascjumphost\n    # Older HPC SSH daemons may need these for key-based auth to work:\n    HostKeyAlgorithms +ssh-rsa\n    PubkeyAcceptedAlgorithms +ssh-rsa\nSave with Ctrl+O, exit with Ctrl+X.\nRead each section and make sure you understand what it does. The handbook’s Section 5 and 6 of SSH Setup explains every line — don’t move on until you can explain ControlMaster auto and why ServerAliveInterval 30 is more protective than ServerAliveInterval 240.\n\n\n\nssh unity\nWhat should happen:\n\nYou see “Connecting to jump.asc.ohio-state.edu…” (or similar)\nOne Duo prompt on your phone → approve it\nYou’re sitting at a Unity prompt: [yourname.##@unity ~]$\n\nIf you got that, you’re 80% done.\n\n\n\nWithout closing the first SSH session, open a new Terminal tab (Cmd+T) and run:\nssh unity\nWhat should happen:\n\n✅ You land on Unity instantly with no Duo prompt.\n\nThat’s connection multiplexing working. Your second SSH connection reused the authenticated socket from the first one.\nIf the second connection prompts you for Duo again, multiplexing is broken — see “Common issues” below.\n\n\n\n\n\nSave each of the following as evidence of completing this lab:\n\nYour sanitized ~/.ssh/config — paste it into a file lab01/ssh_config.txt, but redact your username by replacing it with yourname.## everywhere. The structure is what we want to see.\nA terminal transcript showing one Duo, two logins. From a fresh Terminal (close any existing SSH sessions first):\n$ date\n$ ssh unity   # (approve Duo)\n$ exit\n$ ssh unity   # should be instant, no Duo\n$ exit\n$ date\nSave the whole transcript to lab01/multiplex_demo.txt. The two date outputs should be less than 30 seconds apart.\nA short reflection (3–5 sentences) in lab01/reflection.md answering:\n\nWhy does ControlPersist 10m exist — what would happen if it were 0?\nWhy is ServerAliveInterval 30 more protective against disconnects than ServerAliveInterval 240?\n\n\n\n\n\n\nBefore moving on, you should be able to:\n\nType ssh unity from a fresh Terminal and land on the cluster with one Duo prompt\nOpen a second tab and type ssh unity again with zero Duo prompts (within 10 minutes of the first)\nExplain in your own words what ControlMaster auto does\nExplain why “bigger ServerAliveInterval = more protective” is wrong\n\n\n\n\n\n\n\nMost likely causes, in order of frequency:\n\nWrong permissions. Run chmod 700 ~/.ssh && chmod 600 ~/.ssh/buckai_key && chmod 600 ~/.ssh/config. SSH silently refuses world-readable key files.\nPublic key not installed. Re-run ssh-copy-id -i ~/.ssh/buckai_key.pub yourname.##@unity.asc.ohio-state.edu.\nWrong key name in ~/.ssh/config (the IdentityFile line).\n\n\n\n\n\nCheck ~/.ssh/sockets/ exists and is writable: ls -ld ~/.ssh/sockets.\nCheck there’s no stale lock: ls ~/.ssh/sockets/ after a failed connection. If you see leftover files, rm ~/.ssh/sockets/* and retry.\nRun ssh -v unity for verbose output. Look for lines containing mux or ControlMaster — they tell you what SSH is actually doing.\n\n\n\n\nThe cluster’s SSH server uses an algorithm modern OpenSSH disabled. Make sure the HostKeyAlgorithms +ssh-rsa and PubkeyAcceptedAlgorithms +ssh-rsa lines are in your Unity Host block.\n\n\n\nchmod 600 ~/.ssh/config\nchmod 700 ~/.ssh\n\n\n\nA stale socket from a previous failed connection. Fix:\nrm ~/.ssh/sockets/*\nssh unity\n\n\n\n\n\n\nReading: ~25 minutes\nLab tasks: ~45 minutes if everything works first try, up to 90 minutes if you hit issues\nReflection: ~5 minutes\n\nTotal: ~1.5 hours, but the time spent debugging here teaches you more than any other lab — pay attention to error messages.\n\n\n\n\nIf you finished quickly and want to go deeper:\n\n\nOnce you have access to a specific Unity compute node (e.g. via sinteractive later in this course, or via your lab’s reserved partition), add a Host block for it:\nHost mynode\n    HostName &lt;real-node-hostname&gt;.asc.ohio-state.edu\n    User yourname.##\n    IdentityFile ~/.ssh/buckai_key\n    IdentitiesOnly yes\n    HostKeyAlgorithms +ssh-rsa\n    PubkeyAcceptedAlgorithms +ssh-rsa\n    ProxyJump unity\nOn Unity, real node hostnames follow the pattern uXXX (u101, u250, u500, etc.). With this block, ssh mynode does three hops behind the scenes (laptop → jumphost → unity → node) — and thanks to multiplexing, still only one Duo prompt per ten-minute window.\n\n\n\nIf you also have an OSC account (Pitzer / Cardinal / Owens):\nHost pitzer\n    HostName pitzer.osc.edu\n    User &lt;your-osc-username&gt;\n    IdentityFile ~/.ssh/osc_key\n    IdentitiesOnly yes\nOSC doesn’t use a jumphost — direct connection is fine. Most everything you learn for Unity will also work on OSC.\n\n\n\nThe AddKeysToAgent yes + UseKeychain yes combination is doing a lot of work for you. Read Handbook SSH Keys §5 for the full story of how macOS’s Keychain remembers your key passphrase across reboots — useful if you decide to add a passphrase to your key later.\n\n\n\n\n\nOnce SSH is working, move on to Lab 02 — VS Code Remote-SSH + Claude Code, where you’ll turn this raw SSH access into a full editor + AI-assistant development environment.",
+    "crumbs": [
+      "Labs",
+      "Lab 01 — SSH config and connection multiplexing"
+    ]
+  },
+  {
+    "objectID": "labs/lab01_ssh_setup.html#reading",
+    "href": "labs/lab01_ssh_setup.html#reading",
+    "title": "Lab 01 — SSH config and connection multiplexing",
+    "section": "",
+    "text": "Before starting, read these two chapters of the BuckAI HPC Handbook:\n\nSSH Setup for ASC and Unity — sections 1–7 in detail; skim 8 (compute-node aliases — we’ll touch on that at the end).\nSSH Keys — Concepts & Best Practices — read end-to-end; it’s short.\n\nThe reading is ~25 minutes; budget that plus ~45 minutes for the lab itself.",
+    "crumbs": [
+      "Labs",
+      "Lab 01 — SSH config and connection multiplexing"
+    ]
+  },
+  {
+    "objectID": "labs/lab01_ssh_setup.html#learning-objectives",
+    "href": "labs/lab01_ssh_setup.html#learning-objectives",
+    "title": "Lab 01 — SSH config and connection multiplexing",
+    "section": "",
+    "text": "By the end of this lab you will be able to:\n\nGenerate an Ed25519 SSH key pair and explain what each half does.\nInstall your public key on the ASC jumphost and the Unity login node with ssh-copy-id.\nWrite a ~/.ssh/config that automates the two-hop journey (laptop → jumphost → Unity).\nEnable connection multiplexing so subsequent SSH sessions reuse the first authenticated connection — drastically reducing Duo prompts.",
+    "crumbs": [
+      "Labs",
+      "Lab 01 — SSH config and connection multiplexing"
+    ]
+  },
+  {
+    "objectID": "labs/lab01_ssh_setup.html#setup-prerequisites",
+    "href": "labs/lab01_ssh_setup.html#setup-prerequisites",
+    "title": "Lab 01 — SSH config and connection multiplexing",
+    "section": "",
+    "text": "A laptop running macOS (preferred) or Linux. Windows users: do this lab inside WSL2.\nAn ASC / Unity account — make sure you can log in with your OSU credentials somewhere (e.g. through ASC’s web portal). If you can’t, request an account before continuing.\nA terminal app: Terminal.app on macOS, any terminal emulator on Linux.\nYour OSU username in the form lastname.## (e.g. smith.123).\n\nThroughout this lab, replace:\n\nyourname.## → your real OSU username\nbuckai_key → whatever you name your key file (it’s just a filename)",
+    "crumbs": [
+      "Labs",
+      "Lab 01 — SSH config and connection multiplexing"
+    ]
+  },
+  {
+    "objectID": "labs/lab01_ssh_setup.html#tasks",
+    "href": "labs/lab01_ssh_setup.html#tasks",
+    "title": "Lab 01 — SSH config and connection multiplexing",
+    "section": "",
+    "text": "Open Terminal on your Mac:\nmkdir -p ~/.ssh\nchmod 700 ~/.ssh\nmkdir -p ~/.ssh/sockets\nchmod 700 ~/.ssh/sockets\ntouch ~/.ssh/config\nchmod 600 ~/.ssh/config\nThe sockets/ directory is where multiplexed connections will live — this is what makes the “one Duo per ten minutes” magic work.\n✅ Self-check: ls -ld ~/.ssh ~/.ssh/sockets should both show drwx------.\n\n\n\nssh-keygen -t ed25519 -C \"yourname@osu.edu\" -f ~/.ssh/buckai_key\nWhen prompted for a passphrase: for this course, leave it blank (press Enter twice). For real long-term use, a passphrase is more secure — see Handbook §2 of SSH Keys for the tradeoff and how to use the macOS Keychain to remember it.\nYou should now have:\n\n~/.ssh/buckai_key — your private key. Treat like a password. Never share.\n~/.ssh/buckai_key.pub — your public key. Safe to share. Goes on the clusters.\n\nchmod 600 ~/.ssh/buckai_key\nchmod 644 ~/.ssh/buckai_key.pub\n✅ Self-check: cat ~/.ssh/buckai_key.pub should print one line starting with ssh-ed25519 AAAAC3....\n\n\n\nssh-copy-id -i ~/.ssh/buckai_key.pub yourname.##@jump.asc.ohio-state.edu -p 2200\nEnter your OSU password when prompted. This is the last time you’ll type your OSU password for SSH. You’ll also get one Duo prompt — approve it.\n✅ Self-check: Re-running the command should say All keys were skipped because they already exist on the remote system.\n\n\n\nssh-copy-id -i ~/.ssh/buckai_key.pub yourname.##@unity.asc.ohio-state.edu\nThis one won’t prompt for a separate Duo because you’ll be authenticating via the jumphost session you just opened.\n\n\n\nOpen the file:\nnano ~/.ssh/config\nPaste this template, replacing yourname.## with your real OSU username and buckai_key if you named your key differently:\n### Global defaults: apply to ALL hosts\nHost *\n    # Connection multiplexing: authenticate once, reuse the connection\n    ControlMaster auto\n    ControlPath ~/.ssh/sockets/%r@%h:%p\n    ControlPersist 10m\n\n    # Keepalives: prevent firewalls/NAT from dropping idle connections\n    ServerAliveInterval 30\n    ServerAliveCountMax 4\n    TCPKeepAlive yes\n\n    # Prefer your SSH agent + macOS Keychain\n    AddKeysToAgent yes\n    UseKeychain yes\n\n### ASC Jumphost (requires Duo MFA)\nHost ascjumphost\n    HostName jump.asc.ohio-state.edu\n    User yourname.##\n    Port 2200\n    IdentityFile ~/.ssh/buckai_key\n    IdentitiesOnly yes\n\n### Unity Login Node (via jump host)\nHost unity\n    HostName unity.asc.ohio-state.edu\n    User yourname.##\n    IdentityFile ~/.ssh/buckai_key\n    IdentitiesOnly yes\n    ProxyJump ascjumphost\n    # Older HPC SSH daemons may need these for key-based auth to work:\n    HostKeyAlgorithms +ssh-rsa\n    PubkeyAcceptedAlgorithms +ssh-rsa\nSave with Ctrl+O, exit with Ctrl+X.\nRead each section and make sure you understand what it does. The handbook’s Section 5 and 6 of SSH Setup explains every line — don’t move on until you can explain ControlMaster auto and why ServerAliveInterval 30 is more protective than ServerAliveInterval 240.\n\n\n\nssh unity\nWhat should happen:\n\nYou see “Connecting to jump.asc.ohio-state.edu…” (or similar)\nOne Duo prompt on your phone → approve it\nYou’re sitting at a Unity prompt: [yourname.##@unity ~]$\n\nIf you got that, you’re 80% done.\n\n\n\nWithout closing the first SSH session, open a new Terminal tab (Cmd+T) and run:\nssh unity\nWhat should happen:\n\n✅ You land on Unity instantly with no Duo prompt.\n\nThat’s connection multiplexing working. Your second SSH connection reused the authenticated socket from the first one.\nIf the second connection prompts you for Duo again, multiplexing is broken — see “Common issues” below.",
+    "crumbs": [
+      "Labs",
+      "Lab 01 — SSH config and connection multiplexing"
+    ]
+  },
+  {
+    "objectID": "labs/lab01_ssh_setup.html#deliverables",
+    "href": "labs/lab01_ssh_setup.html#deliverables",
+    "title": "Lab 01 — SSH config and connection multiplexing",
+    "section": "",
+    "text": "Save each of the following as evidence of completing this lab:\n\nYour sanitized ~/.ssh/config — paste it into a file lab01/ssh_config.txt, but redact your username by replacing it with yourname.## everywhere. The structure is what we want to see.\nA terminal transcript showing one Duo, two logins. From a fresh Terminal (close any existing SSH sessions first):\n$ date\n$ ssh unity   # (approve Duo)\n$ exit\n$ ssh unity   # should be instant, no Duo\n$ exit\n$ date\nSave the whole transcript to lab01/multiplex_demo.txt. The two date outputs should be less than 30 seconds apart.\nA short reflection (3–5 sentences) in lab01/reflection.md answering:\n\nWhy does ControlPersist 10m exist — what would happen if it were 0?\nWhy is ServerAliveInterval 30 more protective against disconnects than ServerAliveInterval 240?",
+    "crumbs": [
+      "Labs",
+      "Lab 01 — SSH config and connection multiplexing"
+    ]
+  },
+  {
+    "objectID": "labs/lab01_ssh_setup.html#self-check",
+    "href": "labs/lab01_ssh_setup.html#self-check",
+    "title": "Lab 01 — SSH config and connection multiplexing",
+    "section": "",
+    "text": "Before moving on, you should be able to:\n\nType ssh unity from a fresh Terminal and land on the cluster with one Duo prompt\nOpen a second tab and type ssh unity again with zero Duo prompts (within 10 minutes of the first)\nExplain in your own words what ControlMaster auto does\nExplain why “bigger ServerAliveInterval = more protective” is wrong",
+    "crumbs": [
+      "Labs",
+      "Lab 01 — SSH config and connection multiplexing"
+    ]
+  },
+  {
+    "objectID": "labs/lab01_ssh_setup.html#common-issues",
+    "href": "labs/lab01_ssh_setup.html#common-issues",
+    "title": "Lab 01 — SSH config and connection multiplexing",
+    "section": "",
+    "text": "Most likely causes, in order of frequency:\n\nWrong permissions. Run chmod 700 ~/.ssh && chmod 600 ~/.ssh/buckai_key && chmod 600 ~/.ssh/config. SSH silently refuses world-readable key files.\nPublic key not installed. Re-run ssh-copy-id -i ~/.ssh/buckai_key.pub yourname.##@unity.asc.ohio-state.edu.\nWrong key name in ~/.ssh/config (the IdentityFile line).\n\n\n\n\n\nCheck ~/.ssh/sockets/ exists and is writable: ls -ld ~/.ssh/sockets.\nCheck there’s no stale lock: ls ~/.ssh/sockets/ after a failed connection. If you see leftover files, rm ~/.ssh/sockets/* and retry.\nRun ssh -v unity for verbose output. Look for lines containing mux or ControlMaster — they tell you what SSH is actually doing.\n\n\n\n\nThe cluster’s SSH server uses an algorithm modern OpenSSH disabled. Make sure the HostKeyAlgorithms +ssh-rsa and PubkeyAcceptedAlgorithms +ssh-rsa lines are in your Unity Host block.\n\n\n\nchmod 600 ~/.ssh/config\nchmod 700 ~/.ssh\n\n\n\nA stale socket from a previous failed connection. Fix:\nrm ~/.ssh/sockets/*\nssh unity",
+    "crumbs": [
+      "Labs",
+      "Lab 01 — SSH config and connection multiplexing"
+    ]
+  },
+  {
+    "objectID": "labs/lab01_ssh_setup.html#time-estimate",
+    "href": "labs/lab01_ssh_setup.html#time-estimate",
+    "title": "Lab 01 — SSH config and connection multiplexing",
+    "section": "",
+    "text": "Reading: ~25 minutes\nLab tasks: ~45 minutes if everything works first try, up to 90 minutes if you hit issues\nReflection: ~5 minutes\n\nTotal: ~1.5 hours, but the time spent debugging here teaches you more than any other lab — pay attention to error messages.",
+    "crumbs": [
+      "Labs",
+      "Lab 01 — SSH config and connection multiplexing"
+    ]
+  },
+  {
+    "objectID": "labs/lab01_ssh_setup.html#extensions-optional",
+    "href": "labs/lab01_ssh_setup.html#extensions-optional",
+    "title": "Lab 01 — SSH config and connection multiplexing",
+    "section": "",
+    "text": "If you finished quickly and want to go deeper:\n\n\nOnce you have access to a specific Unity compute node (e.g. via sinteractive later in this course, or via your lab’s reserved partition), add a Host block for it:\nHost mynode\n    HostName &lt;real-node-hostname&gt;.asc.ohio-state.edu\n    User yourname.##\n    IdentityFile ~/.ssh/buckai_key\n    IdentitiesOnly yes\n    HostKeyAlgorithms +ssh-rsa\n    PubkeyAcceptedAlgorithms +ssh-rsa\n    ProxyJump unity\nOn Unity, real node hostnames follow the pattern uXXX (u101, u250, u500, etc.). With this block, ssh mynode does three hops behind the scenes (laptop → jumphost → unity → node) — and thanks to multiplexing, still only one Duo prompt per ten-minute window.\n\n\n\nIf you also have an OSC account (Pitzer / Cardinal / Owens):\nHost pitzer\n    HostName pitzer.osc.edu\n    User &lt;your-osc-username&gt;\n    IdentityFile ~/.ssh/osc_key\n    IdentitiesOnly yes\nOSC doesn’t use a jumphost — direct connection is fine. Most everything you learn for Unity will also work on OSC.\n\n\n\nThe AddKeysToAgent yes + UseKeychain yes combination is doing a lot of work for you. Read Handbook SSH Keys §5 for the full story of how macOS’s Keychain remembers your key passphrase across reboots — useful if you decide to add a passphrase to your key later.",
+    "crumbs": [
+      "Labs",
+      "Lab 01 — SSH config and connection multiplexing"
+    ]
+  },
+  {
+    "objectID": "labs/lab01_ssh_setup.html#whats-next",
+    "href": "labs/lab01_ssh_setup.html#whats-next",
+    "title": "Lab 01 — SSH config and connection multiplexing",
+    "section": "",
+    "text": "Once SSH is working, move on to Lab 02 — VS Code Remote-SSH + Claude Code, where you’ll turn this raw SSH access into a full editor + AI-assistant development environment.",
+    "crumbs": [
+      "Labs",
+      "Lab 01 — SSH config and connection multiplexing"
+    ]
+  },
+  {
+    "objectID": "labs/lab05_mamba_envs.html",
+    "href": "labs/lab05_mamba_envs.html",
+    "title": "Lab 05 — Mamba and your first project env",
+    "section": "",
+    "text": "Note\n\n\n\nStatus: stub. The format below is the template for the lab; the prose still needs to be expanded.",
+    "crumbs": [
+      "Labs",
+      "Lab 05 — Mamba and your first project env"
+    ]
+  },
+  {
+    "objectID": "labs/lab05_mamba_envs.html#reading",
+    "href": "labs/lab05_mamba_envs.html#reading",
+    "title": "Lab 05 — Mamba and your first project env",
+    "section": "Reading",
+    "text": "Reading\n\nHandbook: Python Environments on Unity — sections 1–5.",
+    "crumbs": [
+      "Labs",
+      "Lab 05 — Mamba and your first project env"
+    ]
+  },
+  {
+    "objectID": "labs/lab05_mamba_envs.html#learning-objectives",
+    "href": "labs/lab05_mamba_envs.html#learning-objectives",
+    "title": "Lab 05 — Mamba and your first project env",
+    "section": "Learning objectives",
+    "text": "Learning objectives\n\nInstall Miniforge3 (which ships with mamba) into your Unity home directory.\nCreate a per-project environment with mamba create -n &lt;name&gt; python=3.11 ....\nActivate/deactivate envs; inspect installed packages with mamba list.\nExport environment.yml (both naive and --from-history forms) and explain the difference.\nRegister the env as a Jupyter kernel for use in Lab 7.",
+    "crumbs": [
+      "Labs",
+      "Lab 05 — Mamba and your first project env"
+    ]
+  },
+  {
+    "objectID": "labs/lab05_mamba_envs.html#tasks-sketch",
+    "href": "labs/lab05_mamba_envs.html#tasks-sketch",
+    "title": "Lab 05 — Mamba and your first project env",
+    "section": "Tasks (sketch)",
+    "text": "Tasks (sketch)\n\nSSH to Unity. Download and run the Miniforge3 installer (Handbook §3.1).\nAccept license, accept default install path, say yes to “Initialize Miniforge3?”.\nRe-open your shell. Verify with mamba --version.\nSet strict channel priority: conda config --set channel_priority strict.\nCreate an env: mamba create -n eslab python=3.11 numpy pandas matplotlib scikit-learn jupyter ipykernel.\nActivate: mamba activate eslab. Run python -c \"import numpy; print(numpy.__version__)\".\nExport: mamba env export -n eslab --from-history &gt; environment.yml.\nRegister kernel: python -m ipykernel install --user --name eslab --display-name \"Python (eslab)\".",
+    "crumbs": [
+      "Labs",
+      "Lab 05 — Mamba and your first project env"
+    ]
+  },
+  {
+    "objectID": "labs/lab05_mamba_envs.html#deliverables",
+    "href": "labs/lab05_mamba_envs.html#deliverables",
+    "title": "Lab 05 — Mamba and your first project env",
+    "section": "Deliverables",
+    "text": "Deliverables\n\nlab05/environment.yml — the exported env spec.\nlab05/mamba_list.txt — output of mamba list -n eslab.\nlab05/kernel_install.txt — output of jupyter kernelspec list showing the eslab kernel.",
+    "crumbs": [
+      "Labs",
+      "Lab 05 — Mamba and your first project env"
+    ]
+  },
+  {
+    "objectID": "labs/lab05_mamba_envs.html#self-check",
+    "href": "labs/lab05_mamba_envs.html#self-check",
+    "title": "Lab 05 — Mamba and your first project env",
+    "section": "Self-check",
+    "text": "Self-check\n\nwhich python after mamba activate eslab points inside ~/miniforge3/envs/eslab/\nenvironment.yml lists python, numpy, pandas, etc. but not every transitive dep (that’s the --from-history magic)\nThe env recreates from your environment.yml: try mamba env create -f environment.yml -n eslab_copy and confirm it works",
+    "crumbs": [
+      "Labs",
+      "Lab 05 — Mamba and your first project env"
+    ]
+  },
+  {
+    "objectID": "labs/lab05_mamba_envs.html#time-estimate",
+    "href": "labs/lab05_mamba_envs.html#time-estimate",
+    "title": "Lab 05 — Mamba and your first project env",
+    "section": "Time estimate",
+    "text": "Time estimate\n~1 hour (most of which is waiting for mamba to download packages).",
+    "crumbs": [
+      "Labs",
+      "Lab 05 — Mamba and your first project env"
+    ]
+  },
+  {
+    "objectID": "labs/lab05_mamba_envs.html#extensions",
+    "href": "labs/lab05_mamba_envs.html#extensions",
+    "title": "Lab 05 — Mamba and your first project env",
+    "section": "Extensions",
+    "text": "Extensions\n\nInstall conda-lock in your base env and produce conda-lock.yml for fully reproducible installs (Handbook §8).\nCreate a shared lab env under /fs/project/&lt;group&gt;/envs/ so labmates can activate it too (Handbook §5). Note: requires umask 002 from Lab 3.",
+    "crumbs": [
+      "Labs",
+      "Lab 05 — Mamba and your first project env"
+    ]
+  },
+  {
+    "objectID": "labs/labs_overview.html",
+    "href": "labs/labs_overview.html",
+    "title": "Labs Overview",
+    "section": "",
+    "text": "The labs progress from “I just got a Unity account” to “I can run a reproducible job on a GPU node.” Each lab takes roughly 1 hour of focused work and produces a verifiable artifact (a config file, a Slurm log, a seff report, a screenshot, an environment.yml, etc.).\nYou should generally do the labs in order — later ones assume earlier setup is in place.\n\n\n\nLab 01 — SSH config and multiplexing\n\nGenerate an SSH key, copy it to ASC and Unity, write a ~/.ssh/config with connection multiplexing, and demonstrate that ssh unity works with only one Duo prompt per ten-minute window. Deliverable: working SSH config + screenshot/log showing two consecutive logins with only one Duo tap.\n\nLab 02 — VS Code Remote-SSH + Claude Code\n\nInstall VS Code, set up Remote-SSH timeouts, connect to Unity, install the Claude Code extension on the remote side, and have Claude write and run a small “hello, cluster” script. Deliverable: screenshot of VS Code connected to Unity with the Claude Code extension active, plus the generated hello.py.\n\nLab 03 — Shell environment foundations\n\nInspect your .bash_profile and .bashrc, add umask 002, install 5 useful aliases, find your Unix groups and Slurm partitions. Deliverable: annotated .bashrc diff + output of groups and sacctmgr show association user=$USER.\n\nLab 04 — Persistent sessions: tmux + livenode\n\nPractice basic tmux (new / detach / attach / kill), then install the livenode() function and demonstrate full reconnection after a disconnect. Deliverable: transcript showing a tmux session that survived a forced disconnect, with a Python process still running inside.\n\n\n\n\n\n\nLab 05 — Mamba and your first project env\n\nInstall Miniforge3, create a project env, install scientific packages, export environment.yml, register the env as a Jupyter kernel. Deliverable: environment.yml + output of mamba list.\n\nLab 06 — The pip-conda trap and how to recover\n\nDeliberately break a mamba env by pip install-ing something that re-installs NumPy from PyPI; diagnose what happened; recover by recreating; redo correctly with pip install --no-deps. Deliverable: mini incident report + the fixed env.\n\nLab 07 — Jupyter on the cluster: OnDemand vs. SSH tunnel\n\nLaunch Jupyter via Unity OnDemand, switch to JupyterLab via the /lab URL trick. Then do the headless approach (sinteractive → jupyter notebook --no-browser → ssh -L ... mynode) and compare. Deliverable: screenshots of both approaches plus a notebook with a small plot rendered from cluster data.\n\n\n\n\n\n\nLab 08 — Your first Slurm batch job\n\nWrite a minimal myjob.slurm that runs a Python script, submit, monitor with squeue, find output, run seff on the completed job. Deliverable: Slurm script + completion log + seff output.\n\nLab 09 — Right-sizing: the headline lab\n\nTake a provided single-threaded scikit-learn job that needs ~30 GB on a 96 GB/48-CPU node. Submit it with a deliberate over-allocation (whole node), examine seff’s efficiency report, then resubmit right-sized. Deliverable: two side-by-side seff outputs + brief reflection on backfill scheduling.\n\nLab 10 — Measuring memory + the diagnostic wrapper\n\nInstrument a provided Python script with psutil checkpoints, run it under /usr/bin/time -v, and build a personal batch-script template based on the handbook’s diagnostic wrapper. Deliverable: instrumented Python script + your diagnostic.slurm template + log from a real run.\n\nLab 11 — Job arrays for many independent tasks\n\nGiven 20 provided input files, write a Slurm array job (with a concurrent-tasks cap) that processes each in parallel. Verify all 20 outputs were produced. Deliverable: the array job script + the 20 outputs + seff for one task.\n\nLab 12 — GPU jobs (or alternative: hyperparameter sweep)\n\nTrack A (GPU-access students): run a small PyTorch MNIST training on a Unity GPU node with the GPU-utilization logger; identify whether you have a dataloader bottleneck. Track B (no GPU access): run a CPU-side hyperparameter sweep as a job array. Deliverable: training log + nvidia-smi log (Track A) or sweep summary (Track B).\n\n\n\n\n\n\nCapstone — Reproducible HPC repo\n\nPick a real problem from your research (or choose from suggested defaults) and produce a complete reproducible repo: environment.yml, Slurm scripts using the right-sizing methodology, a README explaining how to recreate, and actual results (figures, model, dataset, etc.) running end-to-end on Unity or OSC. Deliverable: public GitHub repo URL.",
+    "crumbs": [
+      "Labs",
+      "Labs Overview"
+    ]
+  },
+  {
+    "objectID": "labs/labs_overview.html#module-1-connection-environment",
+    "href": "labs/labs_overview.html#module-1-connection-environment",
+    "title": "Labs Overview",
+    "section": "",
+    "text": "Lab 01 — SSH config and multiplexing\n\nGenerate an SSH key, copy it to ASC and Unity, write a ~/.ssh/config with connection multiplexing, and demonstrate that ssh unity works with only one Duo prompt per ten-minute window. Deliverable: working SSH config + screenshot/log showing two consecutive logins with only one Duo tap.\n\nLab 02 — VS Code Remote-SSH + Claude Code\n\nInstall VS Code, set up Remote-SSH timeouts, connect to Unity, install the Claude Code extension on the remote side, and have Claude write and run a small “hello, cluster” script. Deliverable: screenshot of VS Code connected to Unity with the Claude Code extension active, plus the generated hello.py.\n\nLab 03 — Shell environment foundations\n\nInspect your .bash_profile and .bashrc, add umask 002, install 5 useful aliases, find your Unix groups and Slurm partitions. Deliverable: annotated .bashrc diff + output of groups and sacctmgr show association user=$USER.\n\nLab 04 — Persistent sessions: tmux + livenode\n\nPractice basic tmux (new / detach / attach / kill), then install the livenode() function and demonstrate full reconnection after a disconnect. Deliverable: transcript showing a tmux session that survived a forced disconnect, with a Python process still running inside.",
+    "crumbs": [
+      "Labs",
+      "Labs Overview"
+    ]
+  },
+  {
+    "objectID": "labs/labs_overview.html#module-2-python-environments-notebooks",
+    "href": "labs/labs_overview.html#module-2-python-environments-notebooks",
+    "title": "Labs Overview",
+    "section": "",
+    "text": "Lab 05 — Mamba and your first project env\n\nInstall Miniforge3, create a project env, install scientific packages, export environment.yml, register the env as a Jupyter kernel. Deliverable: environment.yml + output of mamba list.\n\nLab 06 — The pip-conda trap and how to recover\n\nDeliberately break a mamba env by pip install-ing something that re-installs NumPy from PyPI; diagnose what happened; recover by recreating; redo correctly with pip install --no-deps. Deliverable: mini incident report + the fixed env.\n\nLab 07 — Jupyter on the cluster: OnDemand vs. SSH tunnel\n\nLaunch Jupyter via Unity OnDemand, switch to JupyterLab via the /lab URL trick. Then do the headless approach (sinteractive → jupyter notebook --no-browser → ssh -L ... mynode) and compare. Deliverable: screenshots of both approaches plus a notebook with a small plot rendered from cluster data.",
+    "crumbs": [
+      "Labs",
+      "Labs Overview"
+    ]
+  },
+  {
+    "objectID": "labs/labs_overview.html#module-3-slurm-submitting-jobs",
+    "href": "labs/labs_overview.html#module-3-slurm-submitting-jobs",
+    "title": "Labs Overview",
+    "section": "",
+    "text": "Lab 08 — Your first Slurm batch job\n\nWrite a minimal myjob.slurm that runs a Python script, submit, monitor with squeue, find output, run seff on the completed job. Deliverable: Slurm script + completion log + seff output.\n\nLab 09 — Right-sizing: the headline lab\n\nTake a provided single-threaded scikit-learn job that needs ~30 GB on a 96 GB/48-CPU node. Submit it with a deliberate over-allocation (whole node), examine seff’s efficiency report, then resubmit right-sized. Deliverable: two side-by-side seff outputs + brief reflection on backfill scheduling.\n\nLab 10 — Measuring memory + the diagnostic wrapper\n\nInstrument a provided Python script with psutil checkpoints, run it under /usr/bin/time -v, and build a personal batch-script template based on the handbook’s diagnostic wrapper. Deliverable: instrumented Python script + your diagnostic.slurm template + log from a real run.\n\nLab 11 — Job arrays for many independent tasks\n\nGiven 20 provided input files, write a Slurm array job (with a concurrent-tasks cap) that processes each in parallel. Verify all 20 outputs were produced. Deliverable: the array job script + the 20 outputs + seff for one task.\n\nLab 12 — GPU jobs (or alternative: hyperparameter sweep)\n\nTrack A (GPU-access students): run a small PyTorch MNIST training on a Unity GPU node with the GPU-utilization logger; identify whether you have a dataloader bottleneck. Track B (no GPU access): run a CPU-side hyperparameter sweep as a job array. Deliverable: training log + nvidia-smi log (Track A) or sweep summary (Track B).",
+    "crumbs": [
+      "Labs",
+      "Labs Overview"
+    ]
+  },
+  {
+    "objectID": "labs/labs_overview.html#capstone-weeks-1315",
+    "href": "labs/labs_overview.html#capstone-weeks-1315",
+    "title": "Labs Overview",
+    "section": "",
+    "text": "Capstone — Reproducible HPC repo\n\nPick a real problem from your research (or choose from suggested defaults) and produce a complete reproducible repo: environment.yml, Slurm scripts using the right-sizing methodology, a README explaining how to recreate, and actual results (figures, model, dataset, etc.) running end-to-end on Unity or OSC. Deliverable: public GitHub repo URL.",
+    "crumbs": [
+      "Labs",
+      "Labs Overview"
+    ]
+  },
+  {
+    "objectID": "labs/lab04_persistent_sessions.html",
+    "href": "labs/lab04_persistent_sessions.html",
+    "title": "Lab 04 — Persistent sessions: tmux + livenode",
+    "section": "",
+    "text": "Note\n\n\n\nStatus: stub. The format below is the template for the lab; the prose still needs to be expanded.",
+    "crumbs": [
+      "Labs",
+      "Lab 04 — Persistent sessions: tmux + livenode"
+    ]
+  },
+  {
+    "objectID": "labs/lab04_persistent_sessions.html#reading",
+    "href": "labs/lab04_persistent_sessions.html#reading",
+    "title": "Lab 04 — Persistent sessions: tmux + livenode",
+    "section": "Reading",
+    "text": "Reading\n\nHandbook: Persistent Sessions: tmux, nohup, and livenode — end-to-end.",
+    "crumbs": [
+      "Labs",
+      "Lab 04 — Persistent sessions: tmux + livenode"
+    ]
+  },
+  {
+    "objectID": "labs/lab04_persistent_sessions.html#learning-objectives",
+    "href": "labs/lab04_persistent_sessions.html#learning-objectives",
+    "title": "Lab 04 — Persistent sessions: tmux + livenode",
+    "section": "Learning objectives",
+    "text": "Learning objectives\n\nUse the four essential tmux operations: new session, detach (Ctrl+b d), list, attach.\nAdd the livenode() function from the handbook to your .bashrc on Unity.\nDemonstrate that a process started inside a tmux/livenode session survives SSH disconnection.\nExplain when nohup is the right tool and when it isn’t (the Slurm chain-of-death).",
+    "crumbs": [
+      "Labs",
+      "Lab 04 — Persistent sessions: tmux + livenode"
+    ]
+  },
+  {
+    "objectID": "labs/lab04_persistent_sessions.html#tasks-sketch",
+    "href": "labs/lab04_persistent_sessions.html#tasks-sketch",
+    "title": "Lab 04 — Persistent sessions: tmux + livenode",
+    "section": "Tasks (sketch)",
+    "text": "Tasks (sketch)\n\nStart a tmux session tmux new -s test1. Run sleep 600 inside.\nDetach with Ctrl+b d. Run tmux ls. Confirm test1 is listed.\nDisconnect SSH entirely (close the terminal). Reconnect to Unity. Run tmux ls. Confirm test1 is still there.\nReattach: tmux a -t test1. The sleep 600 should still be running.\nAdd the livenode() function to your .bashrc. source ~/.bashrc.\nRun livenode — it should request a node and drop you into a tmux session on it.\nStart a long-running Python process (a simple while True: print(time.time()); time.sleep(1)).\nDetach, disconnect SSH, reconnect, livenode — verify the Python process is still printing.",
+    "crumbs": [
+      "Labs",
+      "Lab 04 — Persistent sessions: tmux + livenode"
+    ]
+  },
+  {
+    "objectID": "labs/lab04_persistent_sessions.html#deliverables",
+    "href": "labs/lab04_persistent_sessions.html#deliverables",
+    "title": "Lab 04 — Persistent sessions: tmux + livenode",
+    "section": "Deliverables",
+    "text": "Deliverables\n\nlab04/tmux_survives.txt — a transcript or screenshot showing: SSH connect → tmux ls → previously-detached session is listed and reattachable.\nlab04/livenode_demo.txt — transcript showing your livenode function in action, including a process that survived a forced disconnect.\nlab04/reflection.md — 3–5 sentences explaining why nohup alone wouldn’t have kept your process alive on a compute node (hint: the Slurm allocation lifecycle).",
+    "crumbs": [
+      "Labs",
+      "Lab 04 — Persistent sessions: tmux + livenode"
+    ]
+  },
+  {
+    "objectID": "labs/lab04_persistent_sessions.html#self-check",
+    "href": "labs/lab04_persistent_sessions.html#self-check",
+    "title": "Lab 04 — Persistent sessions: tmux + livenode",
+    "section": "Self-check",
+    "text": "Self-check\n\nYou can confidently detach from a tmux session and reattach later from a different terminal\nYour livenode function is in your Unity .bashrc and works\nYou can explain in your own words why tmux + sinteractive beats nohup for keeping a Jupyter session alive",
+    "crumbs": [
+      "Labs",
+      "Lab 04 — Persistent sessions: tmux + livenode"
+    ]
+  },
+  {
+    "objectID": "labs/lab04_persistent_sessions.html#time-estimate",
+    "href": "labs/lab04_persistent_sessions.html#time-estimate",
+    "title": "Lab 04 — Persistent sessions: tmux + livenode",
+    "section": "Time estimate",
+    "text": "Time estimate\n~1 hour.",
+    "crumbs": [
+      "Labs",
+      "Lab 04 — Persistent sessions: tmux + livenode"
+    ]
+  },
+  {
+    "objectID": "labs/lab04_persistent_sessions.html#extensions",
+    "href": "labs/lab04_persistent_sessions.html#extensions",
+    "title": "Lab 04 — Persistent sessions: tmux + livenode",
+    "section": "Extensions",
+    "text": "Extensions\n\nAdd livegpu() and livecpu() variants — see Handbook Persistent Sessions §3.4.\nConfigure set -g mouse on in ~/.tmux.conf so scrolling works without entering copy mode.",
+    "crumbs": [
+      "Labs",
+      "Lab 04 — Persistent sessions: tmux + livenode"
+    ]
+  },
+  {
+    "objectID": "labs/lab11_job_arrays.html",
+    "href": "labs/lab11_job_arrays.html",
+    "title": "Lab 11 — Job arrays for many independent tasks",
+    "section": "",
+    "text": "Note\n\n\n\nStatus: stub. The format below is the template for the lab; the prose still needs to be expanded.",
+    "crumbs": [
+      "Labs",
+      "Lab 11 — Job arrays for many independent tasks"
+    ]
+  },
+  {
+    "objectID": "labs/lab11_job_arrays.html#reading",
+    "href": "labs/lab11_job_arrays.html#reading",
+    "title": "Lab 11 — Job arrays for many independent tasks",
+    "section": "Reading",
+    "text": "Reading\n\nHandbook: CPU Templates §4 — the job-array template and its explanation.",
+    "crumbs": [
+      "Labs",
+      "Lab 11 — Job arrays for many independent tasks"
+    ]
+  },
+  {
+    "objectID": "labs/lab11_job_arrays.html#learning-objectives",
+    "href": "labs/lab11_job_arrays.html#learning-objectives",
+    "title": "Lab 11 — Job arrays for many independent tasks",
+    "section": "Learning objectives",
+    "text": "Learning objectives\n\nWrite a Slurm array job with --array=0-N and an index-into-files pattern.\nUse the %A_%a output naming scheme to keep array logs distinguishable.\nCap the number of concurrent tasks with %K syntax (--array=0-99%20) — and explain why this matters on a shared cluster.\nConfirm completion across all array tasks at once.",
+    "crumbs": [
+      "Labs",
+      "Lab 11 — Job arrays for many independent tasks"
+    ]
+  },
+  {
+    "objectID": "labs/lab11_job_arrays.html#tasks-sketch",
+    "href": "labs/lab11_job_arrays.html#tasks-sketch",
+    "title": "Lab 11 — Job arrays for many independent tasks",
+    "section": "Tasks (sketch)",
+    "text": "Tasks (sketch)\n\nProvided: a directory ~/lab11_data/ with 20 CSV files of varying sizes.\nWrite process_one.py that takes one filename as argument and produces one output file (e.g. summary statistics).\nWrite process_array.slurm using a job-array pattern: map $SLURM_ARRAY_TASK_ID → one of the 20 files, run process_one.py on it.\nUse --array=0-19%5 to cap concurrent tasks at 5.\nSubmit, watch squeue -u $USER show many tasks (12345_0, 12345_1, …).\nVerify all 20 output files exist.",
+    "crumbs": [
+      "Labs",
+      "Lab 11 — Job arrays for many independent tasks"
+    ]
+  },
+  {
+    "objectID": "labs/lab11_job_arrays.html#deliverables",
+    "href": "labs/lab11_job_arrays.html#deliverables",
+    "title": "Lab 11 — Job arrays for many independent tasks",
+    "section": "Deliverables",
+    "text": "Deliverables\n\nlab11/process_one.py — the per-file processing script.\nlab11/process_array.slurm — the array submission script.\nlab11/output_listing.txt — ls -la of the output directory showing 20 files.\nlab11/seff_one_task.txt — seff 12345_0 (or any one task’s efficiency).\nlab11/reflection.md — 3–5 sentences: why is the concurrent cap (%K) important? What goes wrong without it?",
+    "crumbs": [
+      "Labs",
+      "Lab 11 — Job arrays for many independent tasks"
+    ]
+  },
+  {
+    "objectID": "labs/lab11_job_arrays.html#self-check",
+    "href": "labs/lab11_job_arrays.html#self-check",
+    "title": "Lab 11 — Job arrays for many independent tasks",
+    "section": "Self-check",
+    "text": "Self-check\n\nAll 20 outputs were produced\nEach task wrote to its own log file (logs/process_array-12345_0.out, _1, etc.)\nYou can name two scenarios where job arrays are the right choice over a bash loop submitting jobs",
+    "crumbs": [
+      "Labs",
+      "Lab 11 — Job arrays for many independent tasks"
+    ]
+  },
+  {
+    "objectID": "labs/lab11_job_arrays.html#time-estimate",
+    "href": "labs/lab11_job_arrays.html#time-estimate",
+    "title": "Lab 11 — Job arrays for many independent tasks",
+    "section": "Time estimate",
+    "text": "Time estimate\n~1 hour.",
+    "crumbs": [
+      "Labs",
+      "Lab 11 — Job arrays for many independent tasks"
+    ]
+  },
+  {
+    "objectID": "labs/lab11_job_arrays.html#extensions",
+    "href": "labs/lab11_job_arrays.html#extensions",
+    "title": "Lab 11 — Job arrays for many independent tasks",
+    "section": "Extensions",
+    "text": "Extensions\n\nAdd dependent jobs: a follow-up “aggregate” job that runs only after all 20 array tasks succeed, using --dependency=afterok:12345.\nTry srun inside the array script to launch the processing in a sub-allocation — useful when each task itself needs multiple CPUs.",
+    "crumbs": [
+      "Labs",
+      "Lab 11 — Job arrays for many independent tasks"
+    ]
+  },
+  {
+    "objectID": "labs/lab06_pip_trap.html",
+    "href": "labs/lab06_pip_trap.html",
+    "title": "Lab 06 — The pip-conda trap and how to recover",
+    "section": "",
+    "text": "Note\n\n\n\nStatus: stub. The format below is the template for the lab; the prose still needs to be expanded.",
+    "crumbs": [
+      "Labs",
+      "Lab 06 — The pip-conda trap and how to recover"
+    ]
+  },
+  {
+    "objectID": "labs/lab06_pip_trap.html#reading",
+    "href": "labs/lab06_pip_trap.html#reading",
+    "title": "Lab 06 — The pip-conda trap and how to recover",
+    "section": "Reading",
+    "text": "Reading\n\nHandbook: Python Environments §6 — read carefully, including the “nightmare scenario” and the four safety rules.",
+    "crumbs": [
+      "Labs",
+      "Lab 06 — The pip-conda trap and how to recover"
+    ]
+  },
+  {
+    "objectID": "labs/lab06_pip_trap.html#learning-objectives",
+    "href": "labs/lab06_pip_trap.html#learning-objectives",
+    "title": "Lab 06 — The pip-conda trap and how to recover",
+    "section": "Learning objectives",
+    "text": "Learning objectives\n\nRecognize when a pip install is about to overwrite a conda-managed package (and why that’s bad).\nUse mamba list to audit which packages were installed by mamba vs by pip.\nRecover from a broken env by deletion-and-rebuild.\nInstall pip-only packages safely with pip install --no-deps.",
+    "crumbs": [
+      "Labs",
+      "Lab 06 — The pip-conda trap and how to recover"
+    ]
+  },
+  {
+    "objectID": "labs/lab06_pip_trap.html#tasks-sketch",
+    "href": "labs/lab06_pip_trap.html#tasks-sketch",
+    "title": "Lab 06 — The pip-conda trap and how to recover",
+    "section": "Tasks (sketch)",
+    "text": "Tasks (sketch)\n\nCreate a fresh test env:\nmamba create -n piptrap python=3.11 numpy scipy pandas\nmamba activate piptrap\nmamba list | head -20\nNote which channel numpy came from (conda-forge). Note its version.\nNow deliberately wreck it:\npip install --force-reinstall numpy\nmamba list | grep numpy — what changed? The channel column should now say pypi.\nTry python -c \"import numpy; import scipy; scipy.linalg.svd(numpy.eye(5))\" and see if it works (or breaks).\nDiagnose: in lab06/incident.md, write a few sentences about what just happened.\nRecover: mamba env remove -n piptrap && mamba create -n piptrap python=3.11 numpy scipy pandas.\nNow install something pip-only the right way. Pick any small PyPI-only package (e.g. lazy_loader, or any GitHub library):\npip install --no-deps &lt;package&gt;\nVerify mamba list still shows numpy from conda-forge.",
+    "crumbs": [
+      "Labs",
+      "Lab 06 — The pip-conda trap and how to recover"
+    ]
+  },
+  {
+    "objectID": "labs/lab06_pip_trap.html#deliverables",
+    "href": "labs/lab06_pip_trap.html#deliverables",
+    "title": "Lab 06 — The pip-conda trap and how to recover",
+    "section": "Deliverables",
+    "text": "Deliverables\n\nlab06/before.txt — mamba list output before the pip wrecking.\nlab06/after_wreck.txt — mamba list after pip install --force-reinstall numpy — show how the channel changed.\nlab06/incident.md — your mini incident report: what changed, why it’s dangerous, how you recovered.\nlab06/after_recovery.txt — final mamba list showing a clean env with the pip-only package added safely.",
+    "crumbs": [
+      "Labs",
+      "Lab 06 — The pip-conda trap and how to recover"
+    ]
+  },
+  {
+    "objectID": "labs/lab06_pip_trap.html#self-check",
+    "href": "labs/lab06_pip_trap.html#self-check",
+    "title": "Lab 06 — The pip-conda trap and how to recover",
+    "section": "Self-check",
+    "text": "Self-check\n\nYou can articulate in one sentence why pip install --upgrade numpy is dangerous inside a conda env\nYou can interpret mamba list to tell which packages are pip-installed vs conda-installed\nYou know the rule: mamba install everything you can, then pip install --no-deps only the rest",
+    "crumbs": [
+      "Labs",
+      "Lab 06 — The pip-conda trap and how to recover"
+    ]
+  },
+  {
+    "objectID": "labs/lab06_pip_trap.html#time-estimate",
+    "href": "labs/lab06_pip_trap.html#time-estimate",
+    "title": "Lab 06 — The pip-conda trap and how to recover",
+    "section": "Time estimate",
+    "text": "Time estimate\n~1 hour.",
+    "crumbs": [
+      "Labs",
+      "Lab 06 — The pip-conda trap and how to recover"
+    ]
+  },
+  {
+    "objectID": "labs/lab06_pip_trap.html#extensions",
+    "href": "labs/lab06_pip_trap.html#extensions",
+    "title": "Lab 06 — The pip-conda trap and how to recover",
+    "section": "Extensions",
+    "text": "Extensions\n\nTry conda-lock: generate a conda-lock.yml from your environment.yml; recreate the env exactly with conda-lock install.\nSet up a .gitignore for your env (don’t commit envs/; do commit environment.yml).",
+    "crumbs": [
+      "Labs",
+      "Lab 06 — The pip-conda trap and how to recover"
+    ]
+  },
+  {
+    "objectID": "labs/lab12_gpu_or_sweep.html",
+    "href": "labs/lab12_gpu_or_sweep.html",
+    "title": "Lab 12 — GPU jobs (or alternative: hyperparameter sweep)",
+    "section": "",
+    "text": "Note\n\n\n\nStatus: stub. The format below is the template for the lab; the prose still needs to be expanded.",
+    "crumbs": [
+      "Labs",
+      "Lab 12 — GPU jobs (or alternative: hyperparameter sweep)"
+    ]
+  },
+  {
+    "objectID": "labs/lab12_gpu_or_sweep.html#reading",
+    "href": "labs/lab12_gpu_or_sweep.html#reading",
+    "title": "Lab 12 — GPU jobs (or alternative: hyperparameter sweep)",
+    "section": "Reading",
+    "text": "Reading\n\nTrack A (GPU): Handbook: GPU Templates — sections 1, 2, 7.\nTrack B (CPU sweep): Handbook: GPU Templates §4, adapted for CPU.",
+    "crumbs": [
+      "Labs",
+      "Lab 12 — GPU jobs (or alternative: hyperparameter sweep)"
+    ]
+  },
+  {
+    "objectID": "labs/lab12_gpu_or_sweep.html#learning-objectives",
+    "href": "labs/lab12_gpu_or_sweep.html#learning-objectives",
+    "title": "Lab 12 — GPU jobs (or alternative: hyperparameter sweep)",
+    "section": "Learning objectives",
+    "text": "Learning objectives\n\n(Track A) Request a GPU in a Slurm job and verify your code sees it with nvidia-smi + torch.cuda.is_available().\n(Track A) Run a small PyTorch training (e.g. MNIST classifier) and capture GPU utilization over time.\n(Track A) Read logs/gpu-&lt;jobid&gt;.log and decide whether you have a dataloader bottleneck (and what to do about it).\n(Track B) Write a job-array sweep over a grid of hyperparameters, each task using 1 CPU.\n(Track B) Aggregate results across array tasks into a summary table.",
+    "crumbs": [
+      "Labs",
+      "Lab 12 — GPU jobs (or alternative: hyperparameter sweep)"
+    ]
+  },
+  {
+    "objectID": "labs/lab12_gpu_or_sweep.html#tasks-sketch",
+    "href": "labs/lab12_gpu_or_sweep.html#tasks-sketch",
+    "title": "Lab 12 — GPU jobs (or alternative: hyperparameter sweep)",
+    "section": "Tasks (sketch)",
+    "text": "Tasks (sketch)\nTrack A:\n\nsinteractive -p &lt;group&gt; --gres=gpu:1 --cpus-per-task=4 --mem=16G --time=01:00:00\nVerify nvidia-smi shows a GPU. Verify python -c \"import torch; print(torch.cuda.is_available())\" is True.\nProvided: a small PyTorch MNIST training script.\nSubmit as a Slurm batch job with the GPU diagnostic wrapper from the handbook (background nvidia-smi logger).\nOnce done, inspect logs/gpu-&lt;jobid&gt;.log. Identify periods of low GPU utilization.\n\nTrack B:\n\nProvided: a small train.py that takes --lr and --seed as args, runs a CPU-based training, prints a final metric.\nWrite a job-array sweep over 12 (lr, seed) combinations.\nAggregate the 12 final metrics into one table.",
+    "crumbs": [
+      "Labs",
+      "Lab 12 — GPU jobs (or alternative: hyperparameter sweep)"
+    ]
+  },
+  {
+    "objectID": "labs/lab12_gpu_or_sweep.html#deliverables",
+    "href": "labs/lab12_gpu_or_sweep.html#deliverables",
+    "title": "Lab 12 — GPU jobs (or alternative: hyperparameter sweep)",
+    "section": "Deliverables",
+    "text": "Deliverables\nTrack A:\n\nlab12/train_mnist.py — your training script.\nlab12/train.slurm — the Slurm script.\nlab12/gpu_log.txt — the nvidia-smi-over-time log.\nlab12/analysis.md — 3–5 sentences interpreting the log. Was the GPU saturated? Are you bottlenecked on dataloading?\n\nTrack B:\n\nlab12/sweep.slurm — the array script.\nlab12/results.csv — aggregated final metrics from all 12 runs.\nlab12/analysis.md — which hyperparameter combination won, and how confident are you?",
+    "crumbs": [
+      "Labs",
+      "Lab 12 — GPU jobs (or alternative: hyperparameter sweep)"
+    ]
+  },
+  {
+    "objectID": "labs/lab12_gpu_or_sweep.html#self-check",
+    "href": "labs/lab12_gpu_or_sweep.html#self-check",
+    "title": "Lab 12 — GPU jobs (or alternative: hyperparameter sweep)",
+    "section": "Self-check",
+    "text": "Self-check\nTrack A:\n\nYou can name what nvidia-smi’s Volatile GPU-Util column means\nYour training ran without CUDA OOM (or you reduced batch size to avoid it)\n\nTrack B:\n\nAll 12 array tasks completed\nYou can identify the best hyperparameter combo from your CSV",
+    "crumbs": [
+      "Labs",
+      "Lab 12 — GPU jobs (or alternative: hyperparameter sweep)"
+    ]
+  },
+  {
+    "objectID": "labs/lab12_gpu_or_sweep.html#time-estimate",
+    "href": "labs/lab12_gpu_or_sweep.html#time-estimate",
+    "title": "Lab 12 — GPU jobs (or alternative: hyperparameter sweep)",
+    "section": "Time estimate",
+    "text": "Time estimate\n~1.5 hours.",
+    "crumbs": [
+      "Labs",
+      "Lab 12 — GPU jobs (or alternative: hyperparameter sweep)"
+    ]
+  },
+  {
+    "objectID": "labs/lab12_gpu_or_sweep.html#extensions",
+    "href": "labs/lab12_gpu_or_sweep.html#extensions",
+    "title": "Lab 12 — GPU jobs (or alternative: hyperparameter sweep)",
+    "section": "Extensions",
+    "text": "Extensions\n\n(Track A) Add mixed-precision (torch.cuda.amp) and compare GPU memory + speed.\n(Track A) Try a multi-GPU DDP run if your partition has multi-GPU nodes available.\n(Track B) Convert the sweep to a grid search via Optuna or Hydra for more sophisticated sweeps.",
+    "crumbs": [
+      "Labs",
+      "Lab 12 — GPU jobs (or alternative: hyperparameter sweep)"
+    ]
+  },
+  {
+    "objectID": "labs/lab07_jupyter.html",
+    "href": "labs/lab07_jupyter.html",
+    "title": "Lab 07 — Jupyter on the cluster: OnDemand vs. SSH tunnel",
+    "section": "",
+    "text": "Note\n\n\n\nStatus: stub. The format below is the template for the lab; the prose still needs to be expanded.",
+    "crumbs": [
+      "Labs",
+      "Lab 07 — Jupyter on the cluster: OnDemand vs. SSH tunnel"
+    ]
+  },
+  {
+    "objectID": "labs/lab07_jupyter.html#reading",
+    "href": "labs/lab07_jupyter.html#reading",
+    "title": "Lab 07 — Jupyter on the cluster: OnDemand vs. SSH tunnel",
+    "section": "Reading",
+    "text": "Reading\n\nHandbook: Running Jupyter and TensorBoard from Your Laptop — end-to-end.",
+    "crumbs": [
+      "Labs",
+      "Lab 07 — Jupyter on the cluster: OnDemand vs. SSH tunnel"
+    ]
+  },
+  {
+    "objectID": "labs/lab07_jupyter.html#learning-objectives",
+    "href": "labs/lab07_jupyter.html#learning-objectives",
+    "title": "Lab 07 — Jupyter on the cluster: OnDemand vs. SSH tunnel",
+    "section": "Learning objectives",
+    "text": "Learning objectives\n\nLaunch a Jupyter Notebook session via Unity OnDemand and use the /notebook/... → /lab URL hack to upgrade to JupyterLab.\nSet up the headless approach: sinteractive → jupyter notebook --no-browser → ssh -L 9099:127.0.0.1:8888 mynode.\nRun a notebook against your eslab mamba environment (from Lab 5).\nArticulate when to use OnDemand vs. the SSH-tunnel approach.",
+    "crumbs": [
+      "Labs",
+      "Lab 07 — Jupyter on the cluster: OnDemand vs. SSH tunnel"
+    ]
+  },
+  {
+    "objectID": "labs/lab07_jupyter.html#tasks-sketch",
+    "href": "labs/lab07_jupyter.html#tasks-sketch",
+    "title": "Lab 07 — Jupyter on the cluster: OnDemand vs. SSH tunnel",
+    "section": "Tasks (sketch)",
+    "text": "Tasks (sketch)\n\nVisit ondemand.asc.ohio-state.edu. Log in.\nInteractive Apps → Jupyter Notebook. Launch a session on batch for ~1 hour.\nClick “Connect to Jupyter”. Then edit the URL: replace /notebook/.../tree with /lab to enter JupyterLab.\nCreate a new notebook with the eslab kernel. Load a small CSV from /fs/project/&lt;group&gt;/ and make a plot.\nNow do the headless approach:\n\nSSH to Unity, run sinteractive -p &lt;group&gt; --cpus-per-task=2 --mem=8G --time=02:00:00\nOnce allocated, mamba activate eslab; jupyter notebook --no-browser --port=8888\nNote the token printed.\nFrom another Terminal on your Mac: ssh -L 9099:127.0.0.1:8888 mynode (replace mynode with your real node hostname)\nOpen http://127.0.0.1:9099 in your browser; paste the token.\n\nRun the same notebook in this second setup.",
+    "crumbs": [
+      "Labs",
+      "Lab 07 — Jupyter on the cluster: OnDemand vs. SSH tunnel"
+    ]
+  },
+  {
+    "objectID": "labs/lab07_jupyter.html#deliverables",
+    "href": "labs/lab07_jupyter.html#deliverables",
+    "title": "Lab 07 — Jupyter on the cluster: OnDemand vs. SSH tunnel",
+    "section": "Deliverables",
+    "text": "Deliverables\n\nlab07/ondemand_lab.png — screenshot of JupyterLab (after the /lab switch) showing your eslab kernel selected.\nlab07/tunnel_lab.png — screenshot of the same notebook running via the SSH-tunnel approach.\nlab07/notebook.ipynb — the notebook itself, with at least one plot from real data.\nlab07/reflection.md — 3–5 sentences comparing OnDemand vs SSH-tunnel: when would you use each, and what does each give up?",
+    "crumbs": [
+      "Labs",
+      "Lab 07 — Jupyter on the cluster: OnDemand vs. SSH tunnel"
+    ]
+  },
+  {
+    "objectID": "labs/lab07_jupyter.html#self-check",
+    "href": "labs/lab07_jupyter.html#self-check",
+    "title": "Lab 07 — Jupyter on the cluster: OnDemand vs. SSH tunnel",
+    "section": "Self-check",
+    "text": "Self-check\n\nYou launched a JupyterLab (not just Notebook) session via OnDemand\nYou completed the headless approach end-to-end and saw the same notebook content\nYou can name at least one limitation of OnDemand (e.g. no GPU sessions for Jupyter)",
+    "crumbs": [
+      "Labs",
+      "Lab 07 — Jupyter on the cluster: OnDemand vs. SSH tunnel"
+    ]
+  },
+  {
+    "objectID": "labs/lab07_jupyter.html#time-estimate",
+    "href": "labs/lab07_jupyter.html#time-estimate",
+    "title": "Lab 07 — Jupyter on the cluster: OnDemand vs. SSH tunnel",
+    "section": "Time estimate",
+    "text": "Time estimate\n~1.5 hours (more if OnDemand allocation takes a while in the queue).",
+    "crumbs": [
+      "Labs",
+      "Lab 07 — Jupyter on the cluster: OnDemand vs. SSH tunnel"
+    ]
+  },
+  {
+    "objectID": "labs/lab07_jupyter.html#extensions",
+    "href": "labs/lab07_jupyter.html#extensions",
+    "title": "Lab 07 — Jupyter on the cluster: OnDemand vs. SSH tunnel",
+    "section": "Extensions",
+    "text": "Extensions\n\nTry TensorBoard the same way: start tensorboard --logdir runs --port 6006 on Unity, tunnel with ssh -L 16006:127.0.0.1:6006 unity.\nSet up an alias jup on your Mac and an alias jup on Unity (the handbook pattern) so the workflow is two commands.",
+    "crumbs": [
+      "Labs",
+      "Lab 07 — Jupyter on the cluster: OnDemand vs. SSH tunnel"
+    ]
+  },
+  {
+    "objectID": "banner.html",
+    "href": "banner.html",
+    "title": "BuckAI HPC Practicum",
+    "section": "",
+    "text": "BuckAI HPC Practicum\nA 1-credit-hour, self-guided, asynchronous practicum that takes grad students in Earth Sciences (and the broader College of Arts & Sciences) from \"I have a Unity account and don't know what to do with it\" to \"I can run reproducible HPC jobs and analyze the results.\""
+  },
+  {
+    "objectID": "capstone/project_guide.html",
+    "href": "capstone/project_guide.html",
+    "title": "Capstone — Reproducible HPC repo",
+    "section": "",
+    "text": "Note\n\n\n\nStatus: stub. Full content still to be expanded — what’s below is the structure.",
+    "crumbs": [
+      "Capstone",
+      "Capstone — Reproducible HPC repo"
+    ]
+  },
+  {
+    "objectID": "capstone/project_guide.html#what-counts-as-a-project",
+    "href": "capstone/project_guide.html#what-counts-as-a-project",
+    "title": "Capstone — Reproducible HPC repo",
+    "section": "What counts as a project",
+    "text": "What counts as a project\nA good capstone has three properties:\n\nIt does real work. Not a “Hello World” — something you might actually run for your research, even if scaled down. Examples: training a classifier on a subset of your real dataset, running a parameter sweep over a small simulation, computing derived data products from a satellite-imagery file, fitting a statistical model.\nIt uses cluster resources non-trivially. At least one of: a multi-hour batch job, a job array, or a GPU job. Pure laptop-scale work doesn’t count.\nIt produces a verifiable artifact. A figure, a trained model file, a results CSV, a derived dataset — something a reader could compare against to verify reproducibility.\n\nIf you don’t have a clean fit from your own research, choose from the suggested defaults in the Appendix at the bottom of this page.",
+    "crumbs": [
+      "Capstone",
+      "Capstone — Reproducible HPC repo"
+    ]
+  },
+  {
+    "objectID": "capstone/project_guide.html#week-by-week-structure",
+    "href": "capstone/project_guide.html#week-by-week-structure",
+    "title": "Capstone — Reproducible HPC repo",
+    "section": "Week-by-week structure",
+    "text": "Week-by-week structure\n\nWeek 13 — Scope and set up\n\nReading: No new reading. Re-read Slurm Best Practices §11 (the pre/post-submission checklist).\nTasks:\n\nWrite a 1-page project proposal (PROPOSAL.md in your repo): the scientific question, the data, the method, expected resource needs, the deliverable.\nInitialize a GitHub repo (or local-only for now). Add a .gitignore covering Python noise + conda envs.\nWrite your environment.yml based on what you learned in Labs 5–6.\nSet up directory structure: code/, data/ (or pointers to /fs/project/.../data/), slurm/, logs/, results/.\n\nDeliverable: PROPOSAL.md, environment.yml, .gitignore, an empty repo with the directory skeleton.\n\n\n\nWeek 14 — Implement and run\n\nTasks:\n\nWrite the code that does the work — Python, R, or whatever fits.\nWrite Slurm scripts using the diagnostic.slurm template from Lab 10.\nSubmit a test run on a small subset first (Lab 9 / Lab 10 measurement habit).\nUse seff to right-size, then submit the full run.\nCapture the outputs.\n\nDeliverable: working code + Slurm scripts + outputs from a real run, committed to your repo.\n\n\n\nWeek 15 — Document and share\n\nTasks:\n\nWrite a thorough README.md (template below).\nOptionally: produce a conda-lock.yml for byte-exact reproducibility.\nPush to GitHub (public or course-private).\n(Stretch) Have a peer or your PI clone and re-run from scratch to verify reproducibility.\n\nDeliverable: the repo URL.",
+    "crumbs": [
+      "Capstone",
+      "Capstone — Reproducible HPC repo"
+    ]
+  },
+  {
+    "objectID": "capstone/project_guide.html#readme.md-template",
+    "href": "capstone/project_guide.html#readme.md-template",
+    "title": "Capstone — Reproducible HPC repo",
+    "section": "README.md template",
+    "text": "README.md template\n# &lt;Project Title&gt;\n\nOne-paragraph elevator pitch of what this repo does.\n\n## Setup\n\n```bash\nmamba env create -f environment.yml\nmamba activate myproject\n```\n\nFor byte-exact reproducibility:\n```bash\nconda-lock install --name myproject conda-lock.yml\n```\n\n## Data\n\nWhere the input data lives (`/fs/project/&lt;group&gt;/...` if it's too big to commit; a download script otherwise).\n\n## Run\n\n```bash\nsbatch slurm/main_run.slurm\n```\n\nExpected resources: `--cpus-per-task=N`, `--mem=NG`, `--time=HH:MM:SS`.\nExpected runtime: about N minutes on Unity.\n\n## Results\n\nWhere the outputs land. What figures / CSVs / models to expect.\n\n## Cluster notes\n\nAnything Unity- or OSC-specific worth knowing.",
+    "crumbs": [
+      "Capstone",
+      "Capstone — Reproducible HPC repo"
+    ]
+  },
+  {
+    "objectID": "capstone/project_guide.html#grading-rubric-for-selfpeer-assessment",
+    "href": "capstone/project_guide.html#grading-rubric-for-selfpeer-assessment",
+    "title": "Capstone — Reproducible HPC repo",
+    "section": "Grading rubric (for self/peer assessment)",
+    "text": "Grading rubric (for self/peer assessment)\n\n\n\n\n\n\n\nDimension\nWhat “great” looks like\n\n\n\n\nScientific question\nClearly stated; meaningful for your research\n\n\nReproducibility\nmamba env create + sbatch slurm/main_run.slurm should reproduce the full pipeline\n\n\nResource right-sizing\nseff shows &gt;70% CPU efficiency and &gt;70% memory efficiency on the main job\n\n\nDocumentation\nA new student in your lab could pick this up tomorrow\n\n\nUse of the course content\nAt least one of: tmux/livenode for the dev cycle, mamba env shared with collaborators, job array, GPU usage, etc.",
+    "crumbs": [
+      "Capstone",
+      "Capstone — Reproducible HPC repo"
+    ]
+  },
+  {
+    "objectID": "capstone/project_guide.html#suggested-capstone-defaults-if-your-own-research-doesnt-fit",
+    "href": "capstone/project_guide.html#suggested-capstone-defaults-if-your-own-research-doesnt-fit",
+    "title": "Capstone — Reproducible HPC repo",
+    "section": "Suggested capstone defaults (if your own research doesn’t fit)",
+    "text": "Suggested capstone defaults (if your own research doesn’t fit)\n\nSatellite imagery downscaling: take a small ArcticDEM tile, run a per-pixel transformation in a job array, produce a derived data product.\nHyperparameter sweep on a public dataset: train a small ML model on UCI or sklearn-built-in datasets across a sweep, find the best config.\nNumerical experiment: sweep a parameter of a small ODE / PDE / Monte Carlo solver across many values, plot the convergence behavior.\nText data pipeline: download a corpus, tokenize, count, produce a frequency analysis — across an array of categories.\nImage segmentation on a small dataset: train a U-Net or similar on a small image set (or fine-tune a pretrained model).\n\n(More suggestions will be added based on student/department interest. Email the course maintainers with proposals.)",
+    "crumbs": [
+      "Capstone",
+      "Capstone — Reproducible HPC repo"
+    ]
+  },
+  {
+    "objectID": "capstone/project_guide.html#submission",
+    "href": "capstone/project_guide.html#submission",
+    "title": "Capstone — Reproducible HPC repo",
+    "section": "Submission",
+    "text": "Submission\nSubmit your repo URL as the final deliverable. If the repo is private, give the course maintainers (or your PI) read access. We don’t need a write-up beyond your README.md and PROPOSAL.md — the repo IS the writeup.",
+    "crumbs": [
+      "Capstone",
+      "Capstone — Reproducible HPC repo"
+    ]
+  }
+]

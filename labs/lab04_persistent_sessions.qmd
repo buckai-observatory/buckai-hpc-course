@@ -1,0 +1,68 @@
+---
+title: "Lab 04 — Persistent sessions: tmux + livenode"
+---
+
+::: {.callout-note}
+**Status:** stub. The format below is the template for the lab; the prose still needs to be expanded.
+:::
+
+# Goal
+
+Stop losing your work when your laptop sleeps. Learn `tmux` well enough to detach from and re-attach to a long-running session on the cluster from any machine, anywhere — and add the `livenode` function that combines `tmux` with `sinteractive` for persistent compute-node sessions.
+
+---
+
+## Reading
+
+- [Handbook: Persistent Sessions: tmux, nohup, and livenode](http://buckai-observatory.org/buckai-hpc-handbook/hpc/persistent_sessions.html) — end-to-end.
+
+---
+
+## Learning objectives
+
+1. Use the four essential tmux operations: new session, detach (`Ctrl+b d`), list, attach.
+2. Add the `livenode()` function from the handbook to your `.bashrc` on Unity.
+3. Demonstrate that a process started inside a tmux/livenode session survives SSH disconnection.
+4. Explain when `nohup` is the right tool and when it isn't (the Slurm chain-of-death).
+
+---
+
+## Tasks (sketch)
+
+1. Start a tmux session `tmux new -s test1`. Run `sleep 600` inside.
+2. Detach with `Ctrl+b d`. Run `tmux ls`. Confirm `test1` is listed.
+3. **Disconnect SSH entirely** (close the terminal). Reconnect to Unity. Run `tmux ls`. Confirm `test1` is still there.
+4. Reattach: `tmux a -t test1`. The `sleep 600` should still be running.
+5. Add the `livenode()` function to your `.bashrc`. `source ~/.bashrc`.
+6. Run `livenode` — it should request a node and drop you into a tmux session on it.
+7. Start a long-running Python process (a simple `while True: print(time.time()); time.sleep(1)`).
+8. Detach, disconnect SSH, reconnect, `livenode` — verify the Python process is still printing.
+
+---
+
+## Deliverables
+
+1. `lab04/tmux_survives.txt` — a transcript or screenshot showing: SSH connect → `tmux ls` → previously-detached session is listed and reattachable.
+2. `lab04/livenode_demo.txt` — transcript showing your `livenode` function in action, including a process that survived a forced disconnect.
+3. `lab04/reflection.md` — 3–5 sentences explaining why `nohup` alone wouldn't have kept your process alive on a compute node (hint: the Slurm allocation lifecycle).
+
+---
+
+## Self-check
+
+- [ ] You can confidently detach from a tmux session and reattach later from a different terminal
+- [ ] Your `livenode` function is in your Unity `.bashrc` and works
+- [ ] You can explain in your own words why tmux + sinteractive beats `nohup` for keeping a Jupyter session alive
+
+---
+
+## Time estimate
+
+~1 hour.
+
+---
+
+## Extensions
+
+- Add `livegpu()` and `livecpu()` variants — see Handbook Persistent Sessions §3.4.
+- Configure `set -g mouse on` in `~/.tmux.conf` so scrolling works without entering copy mode.
