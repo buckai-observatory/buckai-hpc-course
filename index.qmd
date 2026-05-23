@@ -11,6 +11,12 @@ toc: false
 
 {{< include banner.qmd >}}
 
+::: {.callout-tip icon=false}
+### 👋 New to HPC? Not sure if this course is for you?
+
+**Read [Is this course for you?](is_this_for_me.qmd) first** — a plain-English explanation of what an HPC cluster is, who needs one (and who doesn't), and what Windows / Mac / Linux users each have to do to participate. Especially recommended if terms like "HPC", "Unity", "SSH", or "Slurm" don't yet mean anything to you.
+:::
+
 ## A 1-credit, self-guided practicum in real-world HPC
 
 This course is for grad students who want to **become comfortable running research code on a real HPC cluster** — but who don't have time for a full semester of system-administration theory. Each week takes about **1 hour** and produces a concrete artifact (a config file, a Slurm job log, a `seff` efficiency report, a screenshot, a reproducible repo).

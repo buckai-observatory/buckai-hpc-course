@@ -14,6 +14,8 @@ website:
     logo: images/BuckAI_logo_transp.png
     contents:
       - index.qmd
+      - text: "Is this for you?"
+        href: is_this_for_me.qmd
       - syllabus.qmd
       - section: "Labs"
         icon: "clipboard-check"

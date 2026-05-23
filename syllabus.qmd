@@ -10,7 +10,9 @@ A 1-credit-hour, self-guided, asynchronous practicum in real-world HPC, taught e
 
 ## 1. Course description
 
-Most grad students in the natural sciences will eventually need to run code on a shared compute cluster — but the journey from "I have an account" to "I can submit a reproducible, right-sized job that uses cluster resources responsibly" is rarely covered in any class. This practicum fills that gap.
+A growing subset of grad students in the natural sciences need to run code on a shared compute cluster at some point in their PhD — typically once their work involves deep learning, large datasets (satellite imagery, climate model output, video, genomics), parameter sweeps, or simulations that outgrow a laptop. **If you're not sure whether that includes you, read [Is this course for you?](is_this_for_me.qmd) first** — many PhDs complete fine without ever touching a cluster, and that's also a valid path.
+
+For students who *do* end up needing HPC, the journey from "I have an account" to "I can submit a reproducible, right-sized job that uses cluster resources responsibly" is rarely covered in any class. **This practicum fills that gap.**
 
 Over a semester, you will work through 12 weekly hands-on labs plus a 3-week capstone project, building up from your first SSH connection to a complete reproducible research repo running on Unity or OSC. Each lab is structured to take roughly **one hour of focused work** (though expect 30–90 minutes depending on prior background and how hard you get bitten by Slurm's queue gods).
 
