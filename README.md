@@ -14,7 +14,7 @@ Each lab takes roughly **one hour of focused work** and produces a verifiable ar
 
 ## Live site
 
-📖 **Rendered course site:** *coming soon at* `https://buckai-observatory.github.io/buckai-hpc-course/`
+📖 **Rendered course site:** <https://buckai-observatory.org/buckai-hpc-course/>
 
 📚 **Companion reference handbook:** <http://buckai-observatory.org/buckai-hpc-handbook/>
 
