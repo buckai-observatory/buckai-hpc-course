@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -414,11 +449,35 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#reading" id="toc-reading" class="nav-link" data-scroll-target="#reading">Reading</a></li>
   <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives">Learning objectives</a></li>
-  <li><a href="#tasks-sketch" id="toc-tasks-sketch" class="nav-link" data-scroll-target="#tasks-sketch">Tasks (sketch)</a></li>
+  <li><a href="#setup-prerequisites" id="toc-setup-prerequisites" class="nav-link" data-scroll-target="#setup-prerequisites">Setup / prerequisites</a></li>
+  <li><a href="#tasks" id="toc-tasks" class="nav-link" data-scroll-target="#tasks">Tasks</a>
+  <ul class="collapse">
+  <li><a href="#inspect-your-existing-startup-files-5-min" id="toc-inspect-your-existing-startup-files-5-min" class="nav-link" data-scroll-target="#inspect-your-existing-startup-files-5-min">1. Inspect your existing startup files (5 min)</a></li>
+  <li><a href="#discover-your-unix-groups-5-min" id="toc-discover-your-unix-groups-5-min" class="nav-link" data-scroll-target="#discover-your-unix-groups-5-min">2. Discover your Unix groups (5 min)</a></li>
+  <li><a href="#discover-your-slurm-partitions-5-min" id="toc-discover-your-slurm-partitions-5-min" class="nav-link" data-scroll-target="#discover-your-slurm-partitions-5-min">3. Discover your Slurm partitions (5 min)</a></li>
+  <li><a href="#add-umask-002-to-your-.bashrc-10-min" id="toc-add-umask-002-to-your-.bashrc-10-min" class="nav-link" data-scroll-target="#add-umask-002-to-your-.bashrc-10-min">4. Add <code>umask 002</code> to your <code>.bashrc</code> (10 min)</a></li>
+  <li><a href="#install-useful-aliases-15-min" id="toc-install-useful-aliases-15-min" class="nav-link" data-scroll-target="#install-useful-aliases-15-min">5. Install useful aliases (15 min)</a></li>
+  <li><a href="#add-a-shell-function-10-min" id="toc-add-a-shell-function-10-min" class="nav-link" data-scroll-target="#add-a-shell-function-10-min">6. Add a shell function (10 min)</a></li>
+  <li><a href="#verify-everything-survives-a-new-shell-5-min" id="toc-verify-everything-survives-a-new-shell-5-min" class="nav-link" data-scroll-target="#verify-everything-survives-a-new-shell-5-min">7. Verify everything survives a new shell (5 min)</a></li>
+  </ul></li>
   <li><a href="#deliverables" id="toc-deliverables" class="nav-link" data-scroll-target="#deliverables">Deliverables</a></li>
   <li><a href="#self-check" id="toc-self-check" class="nav-link" data-scroll-target="#self-check">Self-check</a></li>
+  <li><a href="#common-issues" id="toc-common-issues" class="nav-link" data-scroll-target="#common-issues">Common issues</a>
+  <ul class="collapse">
+  <li><a href="#i-added-an-alias-and-it-doesnt-work" id="toc-i-added-an-alias-and-it-doesnt-work" class="nav-link" data-scroll-target="#i-added-an-alias-and-it-doesnt-work">❌ I added an alias and it doesn’t work</a></li>
+  <li><a href="#permission-denied-opening-.bashrc-for-write" id="toc-permission-denied-opening-.bashrc-for-write" class="nav-link" data-scroll-target="#permission-denied-opening-.bashrc-for-write">❌ Permission denied opening <code>~/.bashrc</code> for write</a></li>
+  <li><a href="#getnode-says-invalid-partition-specified" id="toc-getnode-says-invalid-partition-specified" class="nav-link" data-scroll-target="#getnode-says-invalid-partition-specified">❌ <code>getnode</code> says “Invalid partition specified”</a></li>
+  <li><a href="#umask-002-is-set-but-files-are-still-created-as-644" id="toc-umask-002-is-set-but-files-are-still-created-as-644" class="nav-link" data-scroll-target="#umask-002-is-set-but-files-are-still-created-as-644">❌ <code>umask 002</code> is set but files are still created as <code>644</code></a></li>
+  <li><a href="#slinfo-isnt-recognized-when-called-from-a-script" id="toc-slinfo-isnt-recognized-when-called-from-a-script" class="nav-link" data-scroll-target="#slinfo-isnt-recognized-when-called-from-a-script">❌ <code>slinfo</code> isn’t recognized when called from a script</a></li>
+  </ul></li>
   <li><a href="#time-estimate" id="toc-time-estimate" class="nav-link" data-scroll-target="#time-estimate">Time estimate</a></li>
-  <li><a href="#extensions" id="toc-extensions" class="nav-link" data-scroll-target="#extensions">Extensions</a></li>
+  <li><a href="#extensions-optional" id="toc-extensions-optional" class="nav-link" data-scroll-target="#extensions-optional">Extensions (optional)</a>
+  <ul class="collapse">
+  <li><a href="#set-up-a-.secrets-file-for-api-keys" id="toc-set-up-a-.secrets-file-for-api-keys" class="nav-link" data-scroll-target="#set-up-a-.secrets-file-for-api-keys">Set up a <code>~/.secrets</code> file for API keys</a></li>
+  <li><a href="#customize-your-prompt" id="toc-customize-your-prompt" class="nav-link" data-scroll-target="#customize-your-prompt">Customize your prompt</a></li>
+  <li><a href="#make-a-lab-shared-.bashrc-snippets-file" id="toc-make-a-lab-shared-.bashrc-snippets-file" class="nav-link" data-scroll-target="#make-a-lab-shared-.bashrc-snippets-file">Make a lab-shared <code>.bashrc</code> snippets file</a></li>
+  </ul></li>
+  <li><a href="#whats-next" id="toc-whats-next" class="nav-link" data-scroll-target="#whats-next">What’s next?</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -446,82 +505,235 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Status:</strong> stub. The format below is the template for the lab; the prose still needs to be expanded.</p>
-</div>
-</div>
 <section id="goal" class="level1">
 <h1>Goal</h1>
-<p>Configure your <code>~/.bashrc</code> for productive, collaborative HPC work — aliases that save typing, <code>umask 002</code> so files you create are readable by your group, and a clear understanding of which Unix groups and Slurm partitions you belong to.</p>
+<p>Configure your <code>~/.bashrc</code> on Unity for productive, collaborative HPC work — install aliases that save typing, add <code>umask 002</code> so files you create can be read by your group, and develop a clear understanding of which Unix groups and Slurm partitions you actually belong to.</p>
+<p>By the end of this lab, typing <code>getnode</code> should request an interactive compute node, <code>runs</code> should show your Slurm queue, and <code>proj</code> should drop you into your lab project directory.</p>
 <hr>
 <section id="reading" class="level2">
 <h2 class="anchored" data-anchor-id="reading">Reading</h2>
 <ul>
-<li><a href="http://buckai-observatory.org/buckai-hpc-handbook/hpc/shell_environment.html">Handbook: Shell Environment</a> — sections 1–4 (startup files, aliases, groups &amp; partitions).</li>
+<li><strong><a href="http://buckai-observatory.org/buckai-hpc-handbook/hpc/shell_environment.html">Handbook: Shell Environment</a></strong> — sections 1–4 in detail (startup files, aliases, groups/partitions). Skim section 6 (<code>umask</code>); you’ll come back to it during the lab.</li>
 </ul>
+<p>Budget ~25 minutes for the reading.</p>
 <hr>
 </section>
 <section id="learning-objectives" class="level2">
 <h2 class="anchored" data-anchor-id="learning-objectives">Learning objectives</h2>
 <ol type="1">
-<li>Explain the difference between <code>.bash_profile</code> and <code>.bashrc</code> and verify yours are correctly chained.</li>
-<li>Find your own Unix groups (<code>groups</code>, <code>id</code>) and Slurm partitions (<code>sacctmgr show association user=$USER</code>).</li>
-<li>Add <code>umask 002</code> to your <code>.bashrc</code> and understand why it matters for shared lab directories.</li>
-<li>Install 5+ useful aliases tailored to your workflow.</li>
+<li>Explain the difference between <code>.bash_profile</code> and <code>.bashrc</code>, and verify yours are chained correctly.</li>
+<li>Find your own <strong>Unix groups</strong> (<code>groups</code>, <code>id</code>, <code>getent group</code>) and <strong>Slurm partitions</strong> (<code>sacctmgr show association</code>).</li>
+<li>Install <code>umask 002</code> and explain when it matters (and when it’s overkill).</li>
+<li>Add 5+ aliases tailored to your real workflow, plus at least one shell function.</li>
+<li>Reload <code>.bashrc</code> safely without breaking your shell.</li>
 </ol>
 <hr>
 </section>
-<section id="tasks-sketch" class="level2">
-<h2 class="anchored" data-anchor-id="tasks-sketch">Tasks (sketch)</h2>
-<ol type="1">
-<li>Inspect <code>~/.bash_profile</code> — does it source <code>.bashrc</code>? (On Unity it should by default.)</li>
-<li>Run <code>groups</code> and <code>id</code> — record what you see.</li>
-<li>Run <code>sacctmgr show association user=$USER format=Account,Partition</code> — note which partitions you can submit to.</li>
-<li>Add <code>umask 002</code> to your <code>.bashrc</code>.</li>
-<li>Add 5 useful aliases (suggestions: <code>getnode</code>, <code>runs</code>, <code>lst</code>, <code>proj</code>, <code>rpwd</code> — adapt to your real paths).</li>
-<li><code>source ~/.bashrc</code> to apply.</li>
-<li>Test each alias.</li>
-</ol>
+<section id="setup-prerequisites" class="level2">
+<h2 class="anchored" data-anchor-id="setup-prerequisites">Setup / prerequisites</h2>
+<ul>
+<li><strong>Lab 01 complete</strong> — <code>ssh unity</code> works.</li>
+<li><strong>Lab 02 complete</strong> — VS Code Remote-SSH is connected; you have an integrated terminal on Unity.</li>
+<li>An OSU/ASC account that has been added to at least one Unix group beyond just yourself (most students are, automatically — verify in Task 2).</li>
+</ul>
+<p>Work entirely in <strong>VS Code’s integrated terminal on Unity</strong>, not a local terminal — that way you can edit <code>~/.bashrc</code> in VS Code and re-source it in the terminal next door.</p>
 <hr>
+</section>
+<section id="tasks" class="level2">
+<h2 class="anchored" data-anchor-id="tasks">Tasks</h2>
+<section id="inspect-your-existing-startup-files-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="inspect-your-existing-startup-files-5-min">1. Inspect your existing startup files (5 min)</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> ~/.bash_profile</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> ~/.bashrc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>On Unity, your <code>~/.bash_profile</code> should contain something like:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get the aliases and functions</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">[</span> <span class="ot">-f</span> ~/.bashrc <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">.</span> ~/.bashrc</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>✅ <strong>Self-check:</strong> that block exists. If it doesn’t (rare on Unity, common on macOS), add it now — see <a href="http://buckai-observatory.org/buckai-hpc-handbook/hpc/shell_environment.html#startup-files-bash_profile-vs-bashrc">Handbook §2</a>.</p>
+</section>
+<section id="discover-your-unix-groups-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="discover-your-unix-groups-5-min">2. Discover your Unix groups (5 min)</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">groups</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Example output: yourname.##  somelab</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">id</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Example output: uid=12345(yourname.##) gid=12345(yourname.##) groups=12345(yourname.##),5678(somelab)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If you have access to a shared lab directory, see who else is in your group:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">getent</span> group somelab</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Example: somelab:x:5678:alice.1,bob.123,yourname.##</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Save the output of <code>groups</code> and <code>id</code> — they’re part of your deliverables.</p>
+</section>
+<section id="discover-your-slurm-partitions-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="discover-your-slurm-partitions-5-min">3. Discover your Slurm partitions (5 min)</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sacctmgr</span> show association user=<span class="va">$USER</span> format=Account,Partition</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">sinfo</span> <span class="at">-o</span> <span class="st">"%P %a %D"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The first command shows which partitions you’re authorized to submit to. The second shows every partition that exists on the cluster.</p>
+<p>For most students, you’ll have at least the <strong><code>batch</code></strong> partition (the free public one). If you also have a lab partition, you’ll see that listed.</p>
+<p>✅ <strong>Self-check:</strong> you can name at least one partition you can submit to. (For Labs 8 onwards, you’ll specify this as <code>#SBATCH --partition=...</code>.)</p>
+</section>
+<section id="add-umask-002-to-your-.bashrc-10-min" class="level3">
+<h3 class="anchored" data-anchor-id="add-umask-002-to-your-.bashrc-10-min">4. Add <code>umask 002</code> to your <code>.bashrc</code> (10 min)</h3>
+<p>If you’re working in a shared lab directory under <code>/fs/project/&lt;group&gt;/</code>, <code>umask 002</code> ensures files you create are group-readable and group-writable by default. Without it, your labmates have to chase down chmod-permission errors on every file you create.</p>
+<p>In VS Code, open <code>~/.bashrc</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># From the integrated terminal:</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">code</span> ~/.bashrc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Add this line near the top (anywhere works, but near the top is conventional):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Default permissions: group can read+write files I create.</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Critical for shared lab directories on Unity.</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">umask</span> 002</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Save the file. Then in the terminal:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ~/.bashrc</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">umask</span>          <span class="co"># confirm output is 0002</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>✅ <strong>Self-check:</strong> <code>umask</code> prints <code>0002</code>.</p>
+</section>
+<section id="install-useful-aliases-15-min" class="level3">
+<h3 class="anchored" data-anchor-id="install-useful-aliases-15-min">5. Install useful aliases (15 min)</h3>
+<p>Add at least <strong>5 aliases</strong> to your <code>.bashrc</code>. Pick ones that fit your real workflow. Here’s a sensible starter set — adapt the paths and partition names to your actual values (e.g.&nbsp;replace <code>&lt;group&gt;</code> with <code>batch</code> or your lab partition name):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ─── Slurm shortcuts ─────────────────────────────────────────</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Quick interactive compute node</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">alias</span> getnode=<span class="st">'sinteractive -p &lt;group&gt; --cpus-per-task=4 --mem=16G --time=04:00:00'</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co"># See your queue without typing your username every time</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="bu">alias</span> runs=<span class="st">'squeue -u $USER'</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co"># ─── Filesystem shortcuts ────────────────────────────────────</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Long listing sorted by modification time</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="bu">alias</span> lst=<span class="st">'ls -lhtr'</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Print the absolute, canonical path of the current directory.</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Useful because plain `pwd` can return symlinked paths that look right</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="co"># but cause trouble when fed to scripts.</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="bu">alias</span> rpwd=<span class="st">'realpath .'</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="co"># ─── Project jumps ───────────────────────────────────────────</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Jump to your lab's project directory (replace path with yours)</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="bu">alias</span> proj=<span class="st">'cd /fs/project/&lt;group&gt;/&lt;username&gt;/'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Save and source:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ~/.bashrc</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Test each alias:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">runs</span>              <span class="co"># should show your queue (likely empty)</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ex">lst</span>               <span class="co"># should show files sorted by date</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="ex">rpwd</span>              <span class="co"># should print an absolute path</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>✅ <strong>Self-check:</strong> each alias runs cleanly in a fresh VS Code terminal tab (open one to verify <code>.bashrc</code> is sourced automatically).</p>
+</section>
+<section id="add-a-shell-function-10-min" class="level3">
+<h3 class="anchored" data-anchor-id="add-a-shell-function-10-min">6. Add a shell function (10 min)</h3>
+<p>Aliases can’t take arguments — for that, use functions. Add this to <code>~/.bashrc</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Show the working directory of one of your Slurm jobs.</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Find a job ID with `runs` first, then:</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="co">#   slinfo 5067189</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">slinfo()</span> <span class="kw">{</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="ex">scontrol</span> show jobid <span class="at">-dd</span> <span class="st">"</span><span class="va">$1</span><span class="st">"</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="st">'WorkDir'</span> <span class="kw">|</span> <span class="fu">sed</span> <span class="st">'s/WorkDir=//'</span> <span class="kw">|</span> <span class="fu">sed</span> <span class="st">'s/[[:blank:]]//'</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="kw">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Source and test (once you have a real Slurm job ID — for now, just verify the function is defined):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ~/.bashrc</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="bu">type</span> slinfo                     <span class="co"># should print "slinfo is a function"</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="bu">declare</span> <span class="at">-f</span> <span class="va">slinfo</span>               <span class="co"># should print the function body</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You’ll get to use <code>slinfo</code> for real in Lab 08.</p>
+</section>
+<section id="verify-everything-survives-a-new-shell-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="verify-everything-survives-a-new-shell-5-min">7. Verify everything survives a new shell (5 min)</h3>
+<p>Open a <strong>fresh VS Code integrated terminal</strong> (the <code>+</code> button in the terminal panel). Run:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="bu">umask</span>                         <span class="co"># should be 0002</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="ex">runs</span>                          <span class="co"># should run (your alias works)</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="bu">type</span> proj                     <span class="co"># should show the alias definition</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="bu">type</span> slinfo                   <span class="co"># should show "slinfo is a function"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If anything is missing, your <code>.bashrc</code> wasn’t sourced — most likely your <code>.bash_profile</code> isn’t chaining to it (back to Task 1).</p>
+<hr>
+</section>
 </section>
 <section id="deliverables" class="level2">
 <h2 class="anchored" data-anchor-id="deliverables">Deliverables</h2>
+<p>Save the following to <code>lab03/</code> in your personal course-deliverables repo:</p>
 <ol type="1">
-<li><code>lab03/bashrc_diff.patch</code> — the diff between your <code>.bashrc</code> before/after this lab.</li>
-<li><code>lab03/groups_partitions.txt</code> — output of <code>groups</code>, <code>id</code>, and <code>sacctmgr show association user=$USER</code>.</li>
-<li><code>lab03/reflection.md</code> — 3–5 sentences explaining what <code>umask 002</code> does and why it matters for shared lab directories.</li>
+<li><p><strong><code>lab03/bashrc_additions.txt</code></strong> — paste just the lines you added to <code>~/.bashrc</code> (umask, aliases, slinfo). Redact <code>&lt;group&gt;</code>, <code>&lt;username&gt;</code>, and any real paths.</p></li>
+<li><p><strong><code>lab03/groups_partitions.txt</code></strong> — the output of:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"=== groups ==="</span> <span class="kw">;</span> <span class="fu">groups</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"=== id ==="</span> <span class="kw">;</span> <span class="fu">id</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"=== partitions ==="</span> <span class="kw">;</span> <span class="ex">sacctmgr</span> show association user=<span class="va">$USER</span> format=Account,Partition</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p><strong><code>lab03/reflection.md</code></strong> — 5–7 sentences answering:</p>
+<ul>
+<li>What’s the difference between an alias and a function, and why do you need both?</li>
+<li>What does <code>umask 002</code> actually do (in terms of file permission bits), and why is it good for shared lab directories?</li>
+<li>What partition will you use as the default <code>&lt;group&gt;</code> value in later labs?</li>
+</ul></li>
 </ol>
 <hr>
 </section>
 <section id="self-check" class="level2">
 <h2 class="anchored" data-anchor-id="self-check">Self-check</h2>
 <ul class="task-list">
-<li><label><input type="checkbox">Each new alias runs from a fresh shell (open a new VS Code terminal — they should be loaded automatically)</label></li>
-<li><label><input type="checkbox"><code>umask</code> in a fresh shell prints <code>0002</code></label></li>
-<li><label><input type="checkbox">You can name at least one Slurm partition you’re authorized to submit to</label></li>
+<li><label><input type="checkbox">A fresh VS Code terminal on Unity shows <code>umask</code> of <code>0002</code></label></li>
+<li><label><input type="checkbox">Your 5 aliases all work in that fresh terminal</label></li>
+<li><label><input type="checkbox">You can name at least one Slurm partition you can submit to</label></li>
+<li><label><input type="checkbox">You can name at least one Unix group you belong to beyond just yourself</label></li>
+<li><label><input type="checkbox">You understand the difference between <code>.bash_profile</code> and <code>.bashrc</code> enough to debug a “my alias doesn’t show up” problem</label></li>
 </ul>
 <hr>
+</section>
+<section id="common-issues" class="level2">
+<h2 class="anchored" data-anchor-id="common-issues">Common issues</h2>
+<section id="i-added-an-alias-and-it-doesnt-work" class="level3">
+<h3 class="anchored" data-anchor-id="i-added-an-alias-and-it-doesnt-work">❌ I added an alias and it doesn’t work</h3>
+<p>You need to re-source <code>.bashrc</code> or open a fresh shell. Editing the file doesn’t affect running shells. Run <code>source ~/.bashrc</code> or just open a new terminal.</p>
+</section>
+<section id="permission-denied-opening-.bashrc-for-write" class="level3">
+<h3 class="anchored" data-anchor-id="permission-denied-opening-.bashrc-for-write">❌ Permission denied opening <code>~/.bashrc</code> for write</h3>
+<p>Check permissions: <code>ls -l ~/.bashrc</code>. It should be <code>-rw-------</code> or <code>-rw-r--r--</code>. If it’s something weird, <code>chmod 600 ~/.bashrc</code> and try again.</p>
+</section>
+<section id="getnode-says-invalid-partition-specified" class="level3">
+<h3 class="anchored" data-anchor-id="getnode-says-invalid-partition-specified">❌ <code>getnode</code> says “Invalid partition specified”</h3>
+<p>You used <code>&lt;group&gt;</code> literally. Replace it with <code>batch</code> (or your actual lab partition name from Task 3).</p>
+</section>
+<section id="umask-002-is-set-but-files-are-still-created-as-644" class="level3">
+<h3 class="anchored" data-anchor-id="umask-002-is-set-but-files-are-still-created-as-644">❌ <code>umask 002</code> is set but files are still created as <code>644</code></h3>
+<p>Likely causes: - You’re in a directory whose group ownership doesn’t include <code>g+s</code> (the setgid bit), so new files inherit your <em>primary</em> group instead of the directory’s group. This is more of an issue for <strong>directories</strong> than for the <code>umask</code> itself. - A later line in <code>.bashrc</code> is overriding it (<code>umask 022</code>). Check by running <code>grep umask ~/.bashrc</code>.</p>
+</section>
+<section id="slinfo-isnt-recognized-when-called-from-a-script" class="level3">
+<h3 class="anchored" data-anchor-id="slinfo-isnt-recognized-when-called-from-a-script">❌ <code>slinfo</code> isn’t recognized when called from a script</h3>
+<p>Functions defined in <code>.bashrc</code> are only available in interactive shells, not in scripts started with <code>#!/bin/bash</code>. Use <code>export -f slinfo</code> after the function definition, or just call the underlying <code>scontrol</code> directly in scripts.</p>
+<hr>
+</section>
 </section>
 <section id="time-estimate" class="level2">
 <h2 class="anchored" data-anchor-id="time-estimate">Time estimate</h2>
-<p>~1 hour.</p>
+<ul>
+<li>Reading: ~25 min</li>
+<li>Tasks: ~50 min</li>
+<li>Deliverables: ~10 min</li>
+</ul>
+<p><strong>Total: ~1.5 hours</strong></p>
 <hr>
 </section>
-<section id="extensions" class="level2">
-<h2 class="anchored" data-anchor-id="extensions">Extensions</h2>
-<ul>
-<li>Add a function (not just an alias) — e.g.&nbsp;<code>slinfo()</code> from the handbook — that takes a Slurm job ID and returns its working directory.</li>
-<li>Set up a <code>~/.secrets</code> file (chmod 600) for any API keys, sourced from <code>.bashrc</code> but kept out of version control.</li>
-</ul>
+<section id="extensions-optional" class="level2">
+<h2 class="anchored" data-anchor-id="extensions-optional">Extensions (optional)</h2>
+<section id="set-up-a-.secrets-file-for-api-keys" class="level3">
+<h3 class="anchored" data-anchor-id="set-up-a-.secrets-file-for-api-keys">Set up a <code>~/.secrets</code> file for API keys</h3>
+<p>If you have an Anthropic API key, OpenAI token, AWS credentials, etc. that you don’t want sitting visible in <code>.bashrc</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># In ~/.bashrc, at the end:</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> <span class="ot">-f</span> ~/.secrets <span class="bu">]</span> <span class="kw">&amp;&amp;</span> <span class="bu">source</span> ~/.secrets</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co"># In ~/.secrets:</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> 600 ~/.secrets</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">'export ANTHROPIC_API_KEY="sk-ant-..."'</span> <span class="op">&gt;&gt;</span> ~/.secrets</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Now <code>.bashrc</code> can be committed somewhere (it doesn’t contain secrets), and <code>.secrets</code> stays out of git.</p>
+</section>
+<section id="customize-your-prompt" class="level3">
+<h3 class="anchored" data-anchor-id="customize-your-prompt">Customize your prompt</h3>
+<p>Add a <code>PS1</code> line to <code>.bashrc</code> that includes your current conda env and the cluster name:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">PS1</span><span class="op">=</span><span class="st">'\[\e[1;31m\]\h\[\e[0m\]:\w \$ '</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>(Many shell prompt customization frameworks like <a href="https://starship.rs/">Starship</a> work on Unity too.)</p>
+</section>
+<section id="make-a-lab-shared-.bashrc-snippets-file" class="level3">
+<h3 class="anchored" data-anchor-id="make-a-lab-shared-.bashrc-snippets-file">Make a lab-shared <code>.bashrc</code> snippets file</h3>
+<p>In <code>/fs/project/&lt;group&gt;/</code>, create a <code>bashrc_lab.sh</code> with aliases your whole lab finds useful. Each member sources it from their own <code>.bashrc</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> <span class="ot">-f</span> /fs/project/<span class="er">&lt;</span>group<span class="er">&gt;</span>/bashrc_lab.sh <span class="bu">]</span> <span class="kw">&amp;&amp;</span> <span class="bu">source</span> /fs/project/<span class="op">&lt;</span>group<span class="op">&gt;</span>/bashrc_lab.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<hr>
+</section>
+</section>
+<section id="whats-next" class="level2">
+<h2 class="anchored" data-anchor-id="whats-next">What’s next?</h2>
+<p>With a solid shell setup, <strong><a href="../labs/lab04_persistent_sessions.html">Lab 04 — Persistent sessions: tmux + livenode</a></strong> turns to making your sessions survive disconnects.</p>
 
 
 </section>

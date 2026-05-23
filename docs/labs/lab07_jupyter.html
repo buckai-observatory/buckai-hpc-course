@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -414,11 +449,38 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#reading" id="toc-reading" class="nav-link" data-scroll-target="#reading">Reading</a></li>
   <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives">Learning objectives</a></li>
-  <li><a href="#tasks-sketch" id="toc-tasks-sketch" class="nav-link" data-scroll-target="#tasks-sketch">Tasks (sketch)</a></li>
+  <li><a href="#setup-prerequisites" id="toc-setup-prerequisites" class="nav-link" data-scroll-target="#setup-prerequisites">Setup / prerequisites</a></li>
+  <li><a href="#tasks" id="toc-tasks" class="nav-link" data-scroll-target="#tasks">Tasks</a>
+  <ul class="collapse">
+  <li><a href="#launch-jupyter-via-unity-ondemand-10-min" id="toc-launch-jupyter-via-unity-ondemand-10-min" class="nav-link" data-scroll-target="#launch-jupyter-via-unity-ondemand-10-min">1. Launch Jupyter via Unity OnDemand (10 min)</a></li>
+  <li><a href="#use-the-lab-url-hack-to-upgrade-to-jupyterlab-5-min" id="toc-use-the-lab-url-hack-to-upgrade-to-jupyterlab-5-min" class="nav-link" data-scroll-target="#use-the-lab-url-hack-to-upgrade-to-jupyterlab-5-min">2. Use the <code>/lab</code> URL hack to upgrade to JupyterLab (5 min)</a></li>
+  <li><a href="#create-a-notebook-with-the-eslab-kernel-10-min" id="toc-create-a-notebook-with-the-eslab-kernel-10-min" class="nav-link" data-scroll-target="#create-a-notebook-with-the-eslab-kernel-10-min">3. Create a notebook with the <code>eslab</code> kernel (10 min)</a></li>
+  <li><a href="#end-the-ondemand-session-3-min" id="toc-end-the-ondemand-session-3-min" class="nav-link" data-scroll-target="#end-the-ondemand-session-3-min">4. End the OnDemand session (3 min)</a></li>
+  <li><a href="#now-do-the-headless-ssh-tunnel-approach-15-min" id="toc-now-do-the-headless-ssh-tunnel-approach-15-min" class="nav-link" data-scroll-target="#now-do-the-headless-ssh-tunnel-approach-15-min">5. Now do the headless / SSH-tunnel approach (15 min)</a></li>
+  <li><a href="#add-a-host-block-for-your-compute-node-5-min-one-time-per-node" id="toc-add-a-host-block-for-your-compute-node-5-min-one-time-per-node" class="nav-link" data-scroll-target="#add-a-host-block-for-your-compute-node-5-min-one-time-per-node">6. Add a Host block for your compute node (5 min — one-time per node)</a></li>
+  <li><a href="#open-the-ssh-tunnel-from-your-mac-5-min" id="toc-open-the-ssh-tunnel-from-your-mac-5-min" class="nav-link" data-scroll-target="#open-the-ssh-tunnel-from-your-mac-5-min">7. Open the SSH tunnel from your Mac (5 min)</a></li>
+  <li><a href="#open-the-notebook-in-your-browser-5-min" id="toc-open-the-notebook-in-your-browser-5-min" class="nav-link" data-scroll-target="#open-the-notebook-in-your-browser-5-min">8. Open the notebook in your browser (5 min)</a></li>
+  <li><a href="#clean-up-3-min" id="toc-clean-up-3-min" class="nav-link" data-scroll-target="#clean-up-3-min">9. Clean up (3 min)</a></li>
+  </ul></li>
   <li><a href="#deliverables" id="toc-deliverables" class="nav-link" data-scroll-target="#deliverables">Deliverables</a></li>
   <li><a href="#self-check" id="toc-self-check" class="nav-link" data-scroll-target="#self-check">Self-check</a></li>
+  <li><a href="#common-issues" id="toc-common-issues" class="nav-link" data-scroll-target="#common-issues">Common issues</a>
+  <ul class="collapse">
+  <li><a href="#ondemand-session-is-queued-waiting-for-resources" id="toc-ondemand-session-is-queued-waiting-for-resources" class="nav-link" data-scroll-target="#ondemand-session-is-queued-waiting-for-resources">❌ OnDemand “session is queued, waiting for resources”</a></li>
+  <li><a href="#the-lab-url-gives-a-404" id="toc-the-lab-url-gives-a-404" class="nav-link" data-scroll-target="#the-lab-url-gives-a-404">❌ The <code>/lab</code> URL gives a 404</a></li>
+  <li><a href="#python-eslab-kernel-doesnt-appear" id="toc-python-eslab-kernel-doesnt-appear" class="nav-link" data-scroll-target="#python-eslab-kernel-doesnt-appear">❌ “Python (eslab)” kernel doesn’t appear</a></li>
+  <li><a href="#browser-at-http127.0.0.19099-shows-site-cant-be-reached" id="toc-browser-at-http127.0.0.19099-shows-site-cant-be-reached" class="nav-link" data-scroll-target="#browser-at-http127.0.0.19099-shows-site-cant-be-reached">❌ Browser at <code>http://127.0.0.1:9099</code> shows “site can’t be reached”</a></li>
+  <li><a href="#jupyter-token-prompt-page-but-i-dont-have-the-token" id="toc-jupyter-token-prompt-page-but-i-dont-have-the-token" class="nav-link" data-scroll-target="#jupyter-token-prompt-page-but-i-dont-have-the-token">❌ Jupyter token-prompt page, but I don’t have the token</a></li>
+  <li><a href="#i-can-connect-but-jupyter-says-kernel-wont-start-for-python-eslab" id="toc-i-can-connect-but-jupyter-says-kernel-wont-start-for-python-eslab" class="nav-link" data-scroll-target="#i-can-connect-but-jupyter-says-kernel-wont-start-for-python-eslab">❌ I can connect, but Jupyter says “kernel won’t start” for Python (eslab)</a></li>
+  </ul></li>
   <li><a href="#time-estimate" id="toc-time-estimate" class="nav-link" data-scroll-target="#time-estimate">Time estimate</a></li>
-  <li><a href="#extensions" id="toc-extensions" class="nav-link" data-scroll-target="#extensions">Extensions</a></li>
+  <li><a href="#extensions-optional" id="toc-extensions-optional" class="nav-link" data-scroll-target="#extensions-optional">Extensions (optional)</a>
+  <ul class="collapse">
+  <li><a href="#set-up-mac-side-aliases-for-the-tunnel" id="toc-set-up-mac-side-aliases-for-the-tunnel" class="nav-link" data-scroll-target="#set-up-mac-side-aliases-for-the-tunnel">Set up Mac-side aliases for the tunnel</a></li>
+  <li><a href="#try-the-same-trick-with-tensorboard" id="toc-try-the-same-trick-with-tensorboard" class="nav-link" data-scroll-target="#try-the-same-trick-with-tensorboard">Try the same trick with TensorBoard</a></li>
+  <li><a href="#use-livenode-to-make-jupyter-survive-disconnects" id="toc-use-livenode-to-make-jupyter-survive-disconnects" class="nav-link" data-scroll-target="#use-livenode-to-make-jupyter-survive-disconnects">Use <code>livenode</code> to make Jupyter survive disconnects</a></li>
+  </ul></li>
+  <li><a href="#whats-next" id="toc-whats-next" class="nav-link" data-scroll-target="#whats-next">What’s next?</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -446,89 +508,268 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Status:</strong> stub. The format below is the template for the lab; the prose still needs to be expanded.</p>
-</div>
-</div>
 <section id="goal" class="level1">
 <h1>Goal</h1>
-<p>Run a Jupyter notebook <strong>on Unity</strong>, viewed in your laptop’s browser, two different ways: via Unity OnDemand (the easy path) and via SSH port forwarding (the flexible path with GPU access and your own custom env).</p>
+<p>Run a Jupyter notebook <strong>on Unity</strong> (so it has access to cluster data and compute resources) viewed in your laptop’s browser — two ways:</p>
+<ol type="1">
+<li><strong>OnDemand</strong> — Unity’s web portal that gives you a browser-based Jupyter session with zero setup.</li>
+<li><strong>The SSH tunnel</strong> — start Jupyter headlessly on a compute node and forward the connection through SSH to your laptop’s browser. More steps, but full control and GPU access.</li>
+</ol>
+<p>By the end you’ll have used both and developed an opinion about when to use which.</p>
 <hr>
 <section id="reading" class="level2">
 <h2 class="anchored" data-anchor-id="reading">Reading</h2>
 <ul>
-<li><a href="http://buckai-observatory.org/buckai-hpc-handbook/hpc/jupyter_and_tensorboard.html">Handbook: Running Jupyter and TensorBoard from Your Laptop</a> — end-to-end.</li>
+<li><strong><a href="http://buckai-observatory.org/buckai-hpc-handbook/hpc/jupyter_and_tensorboard.html">Handbook: Running Jupyter and TensorBoard from Your Laptop</a></strong> — end-to-end (~25 minutes).</li>
 </ul>
+<p>Pay particular attention to: - Section 1 (OnDemand), including the <strong><code>/notebook/...</code> → <code>/lab</code> URL hack</strong> to upgrade Jupyter Notebook into JupyterLab - Section 2 (the headless approach) - Section 4 (SSH port forwarding demystified — the <code>-L</code> flag explained)</p>
 <hr>
 </section>
 <section id="learning-objectives" class="level2">
 <h2 class="anchored" data-anchor-id="learning-objectives">Learning objectives</h2>
 <ol type="1">
-<li>Launch a Jupyter Notebook session via Unity OnDemand and use the <strong><code>/notebook/...</code> → <code>/lab</code> URL hack</strong> to upgrade to JupyterLab.</li>
-<li>Set up the headless approach: <code>sinteractive</code> → <code>jupyter notebook --no-browser</code> → <code>ssh -L 9099:127.0.0.1:8888 mynode</code>.</li>
-<li>Run a notebook against your <code>eslab</code> mamba environment (from Lab 5).</li>
-<li>Articulate when to use OnDemand vs.&nbsp;the SSH-tunnel approach.</li>
+<li>Launch a Jupyter session via Unity OnDemand and convert it to JupyterLab via the URL hack.</li>
+<li>Run a notebook against your <code>eslab</code> mamba env (registered as a kernel in Lab 5).</li>
+<li>Set up the headless Jupyter + SSH tunnel approach end-to-end.</li>
+<li>Articulate when OnDemand is the better choice and when the tunnel approach is.</li>
 </ol>
 <hr>
 </section>
-<section id="tasks-sketch" class="level2">
-<h2 class="anchored" data-anchor-id="tasks-sketch">Tasks (sketch)</h2>
-<ol type="1">
-<li>Visit <a href="https://ondemand.asc.ohio-state.edu">ondemand.asc.ohio-state.edu</a>. Log in.</li>
-<li><strong>Interactive Apps → Jupyter Notebook</strong>. Launch a session on <code>batch</code> for ~1 hour.</li>
-<li>Click “Connect to Jupyter”. Then edit the URL: replace <code>/notebook/.../tree</code> with <code>/lab</code> to enter JupyterLab.</li>
-<li>Create a new notebook with the <code>eslab</code> kernel. Load a small CSV from <code>/fs/project/&lt;group&gt;/</code> and make a plot.</li>
-<li>Now do the headless approach:
+<section id="setup-prerequisites" class="level2">
+<h2 class="anchored" data-anchor-id="setup-prerequisites">Setup / prerequisites</h2>
 <ul>
-<li>SSH to Unity, run <code>sinteractive -p &lt;group&gt; --cpus-per-task=2 --mem=8G --time=02:00:00</code></li>
-<li>Once allocated, <code>mamba activate eslab; jupyter notebook --no-browser --port=8888</code></li>
-<li>Note the token printed.</li>
-<li>From another Terminal on your Mac: <code>ssh -L 9099:127.0.0.1:8888 mynode</code> (replace <code>mynode</code> with your real node hostname)</li>
-<li>Open <code>http://127.0.0.1:9099</code> in your browser; paste the token.</li>
-</ul></li>
-<li>Run the same notebook in this second setup.</li>
-</ol>
+<li><strong>Labs 01–05 complete</strong> — SSH working, mamba <code>eslab</code> env exists, <code>eslab</code> registered as a Jupyter kernel</li>
+<li>(Recommended) <strong>Lab 04 complete</strong> — you can use <code>livenode</code> for the headless approach</li>
+<li>A browser on your Mac (Safari, Chrome, Firefox — any modern one)</li>
+</ul>
 <hr>
+</section>
+<section id="tasks" class="level2">
+<h2 class="anchored" data-anchor-id="tasks">Tasks</h2>
+<section id="launch-jupyter-via-unity-ondemand-10-min" class="level3">
+<h3 class="anchored" data-anchor-id="launch-jupyter-via-unity-ondemand-10-min">1. Launch Jupyter via Unity OnDemand (10 min)</h3>
+<ol type="1">
+<li>Open <a href="https://ondemand.asc.ohio-state.edu">https://ondemand.asc.ohio-state.edu</a> in your browser.</li>
+<li>Log in with your OSU credentials + one Duo push.</li>
+<li><strong>Interactive Apps → Jupyter Notebook</strong>.</li>
+<li>On the form:
+<ul>
+<li><strong>Partition:</strong> <code>batch</code> (or your lab partition)</li>
+<li><strong>Number of hours:</strong> 1</li>
+<li><strong>Number of cores:</strong> 2</li>
+<li><strong>Memory:</strong> 8 GB (or so)</li>
+<li><strong>Python version:</strong> accept the default — we’ll switch kernels inside Jupyter</li>
+</ul></li>
+<li>Click <strong>Launch</strong>.</li>
+</ol>
+<p>The session appears in <strong>My Interactive Sessions</strong> with a status. Wait until it’s “Running” (could be ~10s to a few minutes depending on queue).</p>
+<ol start="6" type="1">
+<li>Click <strong>Connect to Jupyter</strong>. A new tab opens with the Jupyter Notebook home page.</li>
+</ol>
+</section>
+<section id="use-the-lab-url-hack-to-upgrade-to-jupyterlab-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="use-the-lab-url-hack-to-upgrade-to-jupyterlab-5-min">2. Use the <code>/lab</code> URL hack to upgrade to JupyterLab (5 min)</h3>
+<p>The OnDemand form only offers “Jupyter Notebook,” but JupyterLab (the fancier interface with a file browser, table of contents, multi-pane layouts) runs in the same session. The trick:</p>
+<ol type="1">
+<li><p>Look at the URL in your browser. It should look something like:</p>
+<pre><code>https://ondemand.asc.ohio-state.edu/node/u500/12345/notebook/tree</code></pre></li>
+<li><p><strong>Replace <code>/notebook/...</code> with <code>/lab</code></strong>:</p>
+<pre><code>https://ondemand.asc.ohio-state.edu/node/u500/12345/lab</code></pre></li>
+<li><p>Press Enter. JupyterLab loads in the same browser tab.</p></li>
+</ol>
+<p>You can switch back and forth between <code>/notebook</code> and <code>/lab</code> freely — same kernel, same files, different UI.</p>
+</section>
+<section id="create-a-notebook-with-the-eslab-kernel-10-min" class="level3">
+<h3 class="anchored" data-anchor-id="create-a-notebook-with-the-eslab-kernel-10-min">3. Create a notebook with the <code>eslab</code> kernel (10 min)</h3>
+<p>In JupyterLab:</p>
+<ol type="1">
+<li><strong>File → New → Notebook</strong></li>
+<li><strong>Select Kernel:</strong> pick <strong>“Python (eslab)”</strong> from the list (registered in Lab 5).</li>
+<li>Rename the notebook to <code>lab07_ondemand.ipynb</code> (File → Rename Notebook).</li>
+</ol>
+<p>In the notebook, run cells like:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys, platform, socket</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Hostname:"</span>, socket.gethostname())</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Python:"</span>, sys.version.split()[<span class="dv">0</span>])</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Platform:"</span>, platform.platform())</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co"># A simple computation that uses your env</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">4</span> <span class="op">*</span> np.pi, <span class="dv">200</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> np.sin(x) <span class="op">*</span> np.exp(<span class="op">-</span>x <span class="op">/</span> <span class="dv">6</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">3</span>))</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>ax.plot(x, y)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"Damped sine — on a Unity compute node"</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>ax.grid(<span class="va">True</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The plot appears inline. <strong>Save the notebook</strong> (<code>Ctrl+S</code>). Take a screenshot for your deliverables.</p>
+</section>
+<section id="end-the-ondemand-session-3-min" class="level3">
+<h3 class="anchored" data-anchor-id="end-the-ondemand-session-3-min">4. End the OnDemand session (3 min)</h3>
+<p>Back at OnDemand → <strong>My Interactive Sessions</strong> → <strong>Delete</strong> next to your session (or wait for the timer to expire).</p>
+<hr>
+</section>
+<section id="now-do-the-headless-ssh-tunnel-approach-15-min" class="level3">
+<h3 class="anchored" data-anchor-id="now-do-the-headless-ssh-tunnel-approach-15-min">5. Now do the headless / SSH-tunnel approach (15 min)</h3>
+<p>From a VS Code integrated terminal on Unity (or any SSH session):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Option A: use the livenode pattern you set up in Lab 4</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">livenode</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Option B (manual): start a compute-node interactive session yourself</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="ex">sinteractive</span> <span class="at">-p</span> batch <span class="at">--cpus-per-task</span><span class="op">=</span>2 <span class="at">--mem</span><span class="op">=</span>8G <span class="at">--time</span><span class="op">=</span>02:00:00</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Once you’re on a compute node — <strong>note the hostname</strong> (e.g.&nbsp;<code>u500</code>) by running <code>hostname</code>. You’ll need it for the tunnel.</p>
+<p>Activate your env and start Jupyter:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mamba</span> activate eslab</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">jupyter</span> notebook <span class="at">--no-browser</span> <span class="at">--port</span><span class="op">=</span>8888</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Jupyter prints a startup message ending with something like:</p>
+<pre><code>Or copy and paste this URL:
+    http://localhost:8888/?token=abc123...long-hex-string</code></pre>
+<p><strong>Copy that whole URL (or just the token).</strong> You’ll paste it into your laptop’s browser in Task 7.</p>
+<p><strong>Leave this terminal running.</strong> Jupyter only lives as long as this process does.</p>
+</section>
+<section id="add-a-host-block-for-your-compute-node-5-min-one-time-per-node" class="level3">
+<h3 class="anchored" data-anchor-id="add-a-host-block-for-your-compute-node-5-min-one-time-per-node">6. Add a Host block for your compute node (5 min — one-time per node)</h3>
+<p>If you haven’t already, edit <code>~/.ssh/config</code> on your <strong>Mac</strong> (locally) and add a Host block for the compute node you got allocated. Replace <code>u500</code> with your actual node name:</p>
+<pre class="sshconfig"><code>Host u500
+    HostName u500.asc.ohio-state.edu
+    User yourname.##
+    IdentityFile ~/.ssh/buckai_key
+    IdentitiesOnly yes
+    HostKeyAlgorithms +ssh-rsa
+    PubkeyAcceptedAlgorithms +ssh-rsa
+    ProxyJump unity</code></pre>
+<p>You already have a generic <code>mynode</code> block from Lab 1 if you did the extension — adapt it to the actual node name.</p>
+</section>
+<section id="open-the-ssh-tunnel-from-your-mac-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="open-the-ssh-tunnel-from-your-mac-5-min">7. Open the SSH tunnel from your Mac (5 min)</h3>
+<p>In a <strong>new Terminal window on your Mac</strong> (NOT inside VS Code, NOT inside another tmux session — a fresh one):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> <span class="at">-L</span> 9099:127.0.0.1:8888 u500</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>(Replace <code>u500</code> with the actual node name from Task 5.)</p>
+<p>This:</p>
+<ul>
+<li>SSHes you onto <code>u500</code> (through the jumphost + unity chain set up in Lab 1)</li>
+<li>Forwards your laptop’s <code>localhost:9099</code> to <code>u500</code>’s <code>localhost:8888</code> (where Jupyter is listening)</li>
+</ul>
+<p>✅ <strong>Leave this terminal connected.</strong> The tunnel only exists while it’s alive.</p>
+</section>
+<section id="open-the-notebook-in-your-browser-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="open-the-notebook-in-your-browser-5-min">8. Open the notebook in your browser (5 min)</h3>
+<p>In your Mac browser, visit:</p>
+<pre><code>http://127.0.0.1:9099</code></pre>
+<p>(That’s port <strong>9099</strong>, your local port — not 8888.)</p>
+<p>You’ll see a Jupyter login page asking for a token. <strong>Paste the token from Task 5</strong> (the long hex string after <code>?token=</code> in the URL Jupyter printed).</p>
+<p>You’re now in JupyterLab/Notebook, served from a compute node via SSH tunnel.</p>
+<p>Create a notebook <code>lab07_tunnel.ipynb</code>. Select the <strong>Python (eslab)</strong> kernel. Run a similar set of cells as Task 3, but include something that proves you’re on a different node:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> socket</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Hostname:"</span>, socket.gethostname())</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Should match the node name you tunneled to (e.g., u500), not the OnDemand one</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="clean-up-3-min" class="level3">
+<h3 class="anchored" data-anchor-id="clean-up-3-min">9. Clean up (3 min)</h3>
+<p>When you’re done: 1. <strong>Save and close</strong> the notebook in the browser 2. In the terminal where Jupyter is running: <code>Ctrl+C</code> twice (or <code>q</code> then yes) to stop the server 3. <code>exit</code> the sinteractive session (or it’ll time out naturally) 4. Close the SSH tunnel terminal (<code>Ctrl+D</code> or <code>exit</code>)</p>
+<hr>
+</section>
 </section>
 <section id="deliverables" class="level2">
 <h2 class="anchored" data-anchor-id="deliverables">Deliverables</h2>
+<p>Save to <code>lab07/</code> in your personal repo:</p>
 <ol type="1">
-<li><code>lab07/ondemand_lab.png</code> — screenshot of JupyterLab (after the <code>/lab</code> switch) showing your <code>eslab</code> kernel selected.</li>
-<li><code>lab07/tunnel_lab.png</code> — screenshot of the same notebook running via the SSH-tunnel approach.</li>
-<li><code>lab07/notebook.ipynb</code> — the notebook itself, with at least one plot from real data.</li>
-<li><code>lab07/reflection.md</code> — 3–5 sentences comparing OnDemand vs SSH-tunnel: when would you use each, and what does each give up?</li>
+<li><p><strong><code>lab07/ondemand_lab.png</code></strong> — screenshot of your OnDemand JupyterLab session (after the <code>/lab</code> URL switch) showing the <strong>“Python (eslab)”</strong> kernel name and the damped-sine plot.</p></li>
+<li><p><strong><code>lab07/tunnel_lab.png</code></strong> — screenshot of the same notebook in your laptop’s browser served via the SSH tunnel, showing the URL <code>http://127.0.0.1:9099</code> and the cluster hostname output proving it’s on a compute node.</p></li>
+<li><p><strong><code>lab07/lab07_ondemand.ipynb</code></strong> and <strong><code>lab07/lab07_tunnel.ipynb</code></strong> — both notebooks.</p></li>
+<li><p><strong><code>lab07/reflection.md</code></strong> — 5–7 sentences:</p>
+<ul>
+<li>What does OnDemand make easier than the SSH-tunnel approach?</li>
+<li>What does the SSH-tunnel approach let you do that OnDemand can’t? (Hint: think about GPUs and custom envs.)</li>
+<li>Which would you use day-to-day for your research, and why?</li>
+</ul></li>
 </ol>
 <hr>
 </section>
 <section id="self-check" class="level2">
 <h2 class="anchored" data-anchor-id="self-check">Self-check</h2>
 <ul class="task-list">
-<li><label><input type="checkbox">You launched a JupyterLab (not just Notebook) session via OnDemand</label></li>
-<li><label><input type="checkbox">You completed the headless approach end-to-end and saw the same notebook content</label></li>
-<li><label><input type="checkbox">You can name at least one limitation of OnDemand (e.g.&nbsp;no GPU sessions for Jupyter)</label></li>
+<li><label><input type="checkbox">You did the <code>/notebook/...</code> → <code>/lab</code> URL hack successfully in OnDemand</label></li>
+<li><label><input type="checkbox">You ran cells against the <strong>Python (eslab)</strong> kernel (not the default OnDemand Python) in both setups</label></li>
+<li><label><input type="checkbox">You ran the SSH-tunnel approach end-to-end: <code>livenode/sinteractive</code> → <code>jupyter --no-browser</code> → <code>ssh -L</code> → browser</label></li>
+<li><label><input type="checkbox">You can name at least one thing OnDemand can’t do (e.g.&nbsp;give you a GPU for Jupyter)</label></li>
 </ul>
 <hr>
+</section>
+<section id="common-issues" class="level2">
+<h2 class="anchored" data-anchor-id="common-issues">Common issues</h2>
+<section id="ondemand-session-is-queued-waiting-for-resources" class="level3">
+<h3 class="anchored" data-anchor-id="ondemand-session-is-queued-waiting-for-resources">❌ OnDemand “session is queued, waiting for resources”</h3>
+<p>Normal during busy hours. Wait, or try <code>batch</code> instead of a lab partition if you have a choice (usually <code>batch</code> has more nodes available, so shorter waits for small sessions).</p>
+</section>
+<section id="the-lab-url-gives-a-404" class="level3">
+<h3 class="anchored" data-anchor-id="the-lab-url-gives-a-404">❌ The <code>/lab</code> URL gives a 404</h3>
+<p>Check the URL pattern carefully. The path before <code>/notebook</code> must be preserved. Format:</p>
+<pre><code>https://ondemand.asc.ohio-state.edu/node/&lt;node&gt;/&lt;port&gt;/lab</code></pre>
+</section>
+<section id="python-eslab-kernel-doesnt-appear" class="level3">
+<h3 class="anchored" data-anchor-id="python-eslab-kernel-doesnt-appear">❌ “Python (eslab)” kernel doesn’t appear</h3>
+<p>Lab 5’s <code>python -m ipykernel install --user --name eslab --display-name "Python (eslab)"</code> was skipped or failed. Run it again from a Unity terminal with <code>eslab</code> activated.</p>
+</section>
+<section id="browser-at-http127.0.0.19099-shows-site-cant-be-reached" class="level3">
+<h3 class="anchored" data-anchor-id="browser-at-http127.0.0.19099-shows-site-cant-be-reached">❌ Browser at <code>http://127.0.0.1:9099</code> shows “site can’t be reached”</h3>
+<p>The SSH tunnel isn’t open. Confirm the <code>ssh -L 9099:127.0.0.1:8888 u500</code> terminal is still running. If it died, restart it.</p>
+</section>
+<section id="jupyter-token-prompt-page-but-i-dont-have-the-token" class="level3">
+<h3 class="anchored" data-anchor-id="jupyter-token-prompt-page-but-i-dont-have-the-token">❌ Jupyter token-prompt page, but I don’t have the token</h3>
+<p>Run on the compute node:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">jupyter</span> notebook list</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>It prints the current server URL with the token included.</p>
+</section>
+<section id="i-can-connect-but-jupyter-says-kernel-wont-start-for-python-eslab" class="level3">
+<h3 class="anchored" data-anchor-id="i-can-connect-but-jupyter-says-kernel-wont-start-for-python-eslab">❌ I can connect, but Jupyter says “kernel won’t start” for Python (eslab)</h3>
+<p>The kernel spec points to a Python interpreter that doesn’t exist (maybe you renamed/removed the env). Re-register:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mamba</span> activate eslab</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> ipykernel install <span class="at">--user</span> <span class="at">--name</span> eslab <span class="at">--display-name</span> <span class="st">"Python (eslab)"</span> <span class="at">--force</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<hr>
+</section>
 </section>
 <section id="time-estimate" class="level2">
 <h2 class="anchored" data-anchor-id="time-estimate">Time estimate</h2>
-<p>~1.5 hours (more if OnDemand allocation takes a while in the queue).</p>
+<ul>
+<li>Reading: ~25 min</li>
+<li>Tasks (OnDemand path): ~25 min</li>
+<li>Tasks (SSH-tunnel path): ~30 min (more if queue is slow)</li>
+<li>Deliverables: ~15 min</li>
+</ul>
+<p><strong>Total: ~1.5–2 hours</strong></p>
 <hr>
 </section>
-<section id="extensions" class="level2">
-<h2 class="anchored" data-anchor-id="extensions">Extensions</h2>
-<ul>
-<li>Try TensorBoard the same way: start <code>tensorboard --logdir runs --port 6006</code> on Unity, tunnel with <code>ssh -L 16006:127.0.0.1:6006 unity</code>.</li>
-<li>Set up an alias <code>jup</code> on your Mac and an alias <code>jup</code> on Unity (the handbook pattern) so the workflow is two commands.</li>
-</ul>
+<section id="extensions-optional" class="level2">
+<h2 class="anchored" data-anchor-id="extensions-optional">Extensions (optional)</h2>
+<section id="set-up-mac-side-aliases-for-the-tunnel" class="level3">
+<h3 class="anchored" data-anchor-id="set-up-mac-side-aliases-for-the-tunnel">Set up Mac-side aliases for the tunnel</h3>
+<p>Add to your local <code>~/.bashrc</code> (or <code>~/.zshrc</code> on macOS):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="bu">alias</span> jup=<span class="st">'ssh -L 9099:127.0.0.1:8888 u500'</span>    <span class="co"># adjust node name</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Now opening the tunnel is just <code>jup</code> on your Mac. See <a href="http://buckai-observatory.org/buckai-hpc-handbook/hpc/jupyter_and_tensorboard.html#aliases-that-make-this-workflow-painless">Handbook §3</a>.</p>
+</section>
+<section id="try-the-same-trick-with-tensorboard" class="level3">
+<h3 class="anchored" data-anchor-id="try-the-same-trick-with-tensorboard">Try the same trick with TensorBoard</h3>
+<p>Start TensorBoard on Unity (it doesn’t need a compute node — login node is fine for reading TFEvents files):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> unity</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="ex">tensorboard</span> <span class="at">--logdir</span> /fs/project/<span class="op">&lt;</span>group<span class="op">&gt;</span>/runs <span class="at">--port</span> 6006</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Then from your Mac:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> <span class="at">-L</span> 16006:127.0.0.1:6006 unity</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Open <code>http://127.0.0.1:16006</code> in your browser.</p>
+</section>
+<section id="use-livenode-to-make-jupyter-survive-disconnects" class="level3">
+<h3 class="anchored" data-anchor-id="use-livenode-to-make-jupyter-survive-disconnects">Use <code>livenode</code> to make Jupyter survive disconnects</h3>
+<p>If you ran Jupyter inside a <code>livenode</code> tmux session (Lab 4), you can detach (<code>Ctrl+b d</code>), close your laptop, come back tomorrow, and reattach — Jupyter is still running with all your variables intact. Just re-open the SSH tunnel from your laptop and refresh the browser.</p>
+<hr>
+</section>
+</section>
+<section id="whats-next" class="level2">
+<h2 class="anchored" data-anchor-id="whats-next">What’s next?</h2>
+<p>With Jupyter under your belt, <strong><a href="../labs/lab08_first_slurm.html">Lab 08 — Your first Slurm batch job</a></strong> moves into unattended batch processing — the workhorse of real HPC research.</p>
 
 
 </section>

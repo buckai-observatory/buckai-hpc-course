@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -414,11 +449,34 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#reading" id="toc-reading" class="nav-link" data-scroll-target="#reading">Reading</a></li>
   <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives">Learning objectives</a></li>
-  <li><a href="#tasks-sketch" id="toc-tasks-sketch" class="nav-link" data-scroll-target="#tasks-sketch">Tasks (sketch)</a></li>
+  <li><a href="#setup-prerequisites" id="toc-setup-prerequisites" class="nav-link" data-scroll-target="#setup-prerequisites">Setup / prerequisites</a></li>
+  <li><a href="#tasks" id="toc-tasks" class="nav-link" data-scroll-target="#tasks">Tasks</a>
+  <ul class="collapse">
+  <li><a href="#set-up-the-lab-directory-and-starter-code-10-min" id="toc-set-up-the-lab-directory-and-starter-code-10-min" class="nav-link" data-scroll-target="#set-up-the-lab-directory-and-starter-code-10-min">1. Set up the lab directory and starter code (10 min)</a></li>
+  <li><a href="#round-1-submit-with-a-deliberate-over-ask-15-min" id="toc-round-1-submit-with-a-deliberate-over-ask-15-min" class="nav-link" data-scroll-target="#round-1-submit-with-a-deliberate-over-ask-15-min">2. Round 1 — submit with a deliberate over-ask (15 min)</a></li>
+  <li><a href="#diagnose-the-waste-5-min" id="toc-diagnose-the-waste-5-min" class="nav-link" data-scroll-target="#diagnose-the-waste-5-min">3. Diagnose the waste (5 min)</a></li>
+  <li><a href="#round-2-right-size-based-on-seff-10-min" id="toc-round-2-right-size-based-on-seff-10-min" class="nav-link" data-scroll-target="#round-2-right-size-based-on-seff-10-min">4. Round 2 — right-size based on <code>seff</code> (10 min)</a></li>
+  <li><a href="#compare-the-two-runs-10-min" id="toc-compare-the-two-runs-10-min" class="nav-link" data-scroll-target="#compare-the-two-runs-10-min">5. Compare the two runs (10 min)</a></li>
+  <li><a href="#reflect-5-min" id="toc-reflect-5-min" class="nav-link" data-scroll-target="#reflect-5-min">6. Reflect (5 min)</a></li>
+  </ul></li>
   <li><a href="#deliverables" id="toc-deliverables" class="nav-link" data-scroll-target="#deliverables">Deliverables</a></li>
   <li><a href="#self-check" id="toc-self-check" class="nav-link" data-scroll-target="#self-check">Self-check</a></li>
+  <li><a href="#common-issues" id="toc-common-issues" class="nav-link" data-scroll-target="#common-issues">Common issues</a>
+  <ul class="collapse">
+  <li><a href="#my-over-asked-job-actually-started-right-away-no-queue-wait" id="toc-my-over-asked-job-actually-started-right-away-no-queue-wait" class="nav-link" data-scroll-target="#my-over-asked-job-actually-started-right-away-no-queue-wait">❌ My over-asked job actually started right away (no queue wait)</a></li>
+  <li><a href="#my-right-sized-job-died-with-oom" id="toc-my-right-sized-job-died-with-oom" class="nav-link" data-scroll-target="#my-right-sized-job-died-with-oom">❌ My right-sized job died with <code>OOM</code></a></li>
+  <li><a href="#my-cpu-efficiency-on-the-over-asked-job-is-something-other-than-116-6.25" id="toc-my-cpu-efficiency-on-the-over-asked-job-is-something-other-than-116-6.25" class="nav-link" data-scroll-target="#my-cpu-efficiency-on-the-over-asked-job-is-something-other-than-116-6.25">❌ My <code>CPU Efficiency</code> on the over-asked job is something other than ~1/16 = 6.25%</a></li>
+  <li><a href="#my-job-pends-forever" id="toc-my-job-pends-forever" class="nav-link" data-scroll-target="#my-job-pends-forever">❌ My job pends forever</a></li>
+  <li><a href="#the-python-script-crashes-with-memoryerror" id="toc-the-python-script-crashes-with-memoryerror" class="nav-link" data-scroll-target="#the-python-script-crashes-with-memoryerror">❌ The Python script crashes with <code>MemoryError</code></a></li>
+  </ul></li>
   <li><a href="#time-estimate" id="toc-time-estimate" class="nav-link" data-scroll-target="#time-estimate">Time estimate</a></li>
-  <li><a href="#extensions" id="toc-extensions" class="nav-link" data-scroll-target="#extensions">Extensions</a></li>
+  <li><a href="#extensions-optional" id="toc-extensions-optional" class="nav-link" data-scroll-target="#extensions-optional">Extensions (optional)</a>
+  <ul class="collapse">
+  <li><a href="#submit-a-third-version-deliberately-under-asked" id="toc-submit-a-third-version-deliberately-under-asked" class="nav-link" data-scroll-target="#submit-a-third-version-deliberately-under-asked">Submit a third version — deliberately under-asked</a></li>
+  <li><a href="#submit-during-peak-vs.-off-peak-hours" id="toc-submit-during-peak-vs.-off-peak-hours" class="nav-link" data-scroll-target="#submit-during-peak-vs.-off-peak-hours">Submit during peak vs.&nbsp;off-peak hours</a></li>
+  <li><a href="#inspect-sinfo-to-see-the-actual-node-sizes" id="toc-inspect-sinfo-to-see-the-actual-node-sizes" class="nav-link" data-scroll-target="#inspect-sinfo-to-see-the-actual-node-sizes">Inspect <code>sinfo</code> to see the actual node sizes</a></li>
+  </ul></li>
+  <li><a href="#whats-next" id="toc-whats-next" class="nav-link" data-scroll-target="#whats-next">What’s next?</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -446,91 +504,314 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Status:</strong> stub. The format below is the template for the lab; the prose still needs to be expanded.</p>
-</div>
-</div>
 <section id="goal" class="level1">
 <h1>Goal</h1>
-<p>Experience first-hand why <strong>over-requesting Slurm resources is bad for your own job</strong> (and the cluster). Submit the same single-threaded scikit-learn job twice — first with a deliberate over-allocation, then right-sized based on <code>seff</code> — and compare queue wait time, runtime, and efficiency.</p>
-<p>This is the <strong>most important Slurm skill</strong> you will learn in this course.</p>
+<p>Experience first-hand why <strong>over-requesting Slurm resources hurts you</strong> (not just your labmates). You’ll take a single-threaded scikit-learn training job and submit it twice:</p>
+<ol type="1">
+<li>With a deliberately greedy resource request — almost a whole node.</li>
+<li>With a right-sized request based on what <code>seff</code> told you.</li>
+</ol>
+<p>Then compare queue wait time, runtime, and efficiency between the two. The numbers tell the story.</p>
+<p>This is <strong>the most important Slurm skill you’ll learn in this course</strong>.</p>
 <hr>
 <section id="reading" class="level2">
 <h2 class="anchored" data-anchor-id="reading">Reading</h2>
 <ul>
-<li><a href="http://buckai-observatory.org/buckai-hpc-handbook/slurm/slurm_best_practices.html">Handbook: Slurm Best Practices §1–4</a> — the backfill scheduler, the resource axes, the worked example.</li>
+<li><strong><a href="http://buckai-observatory.org/buckai-hpc-handbook/slurm/slurm_best_practices.html">Handbook: Slurm Best Practices §1–4</a></strong> — the backfill scheduler, the resource axes, and the worked scikit-learn example.</li>
 </ul>
+<p>Budget ~25 minutes for the reading. Pay particular attention to: - Section 1 (the backfill intuition — why your jobs run sooner when you ask for less) - Section 3 (the worked example — same setup as this lab) - Section 9 (post-mortem with <code>seff</code>)</p>
 <hr>
 </section>
 <section id="learning-objectives" class="level2">
 <h2 class="anchored" data-anchor-id="learning-objectives">Learning objectives</h2>
 <ol type="1">
-<li>Predict in advance which of two equivalent jobs will start sooner in the queue, given their <code>--time</code> and <code>--mem</code>.</li>
+<li>Predict, given two <code>#SBATCH</code> blocks, which job will start sooner in the queue.</li>
 <li>Read a <code>seff</code> efficiency report and identify whether CPU and memory were over- or under-requested.</li>
 <li>Convert a <code>seff</code> report into specific changes for the next submission.</li>
-<li>Articulate (in your own words) why “I’ll just grab the whole node so I’m safe” hurts both the cluster and yourself.</li>
+<li>Articulate (in writing) why “I’ll just grab the whole node so I’m safe” hurts both the cluster and yourself.</li>
 </ol>
 <hr>
 </section>
-<section id="tasks-sketch" class="level2">
-<h2 class="anchored" data-anchor-id="tasks-sketch">Tasks (sketch)</h2>
-<ol type="1">
-<li><p><strong>Provided code:</strong> <code>fit_rf.py</code> (we’ll provide this in <code>lab09/starter/</code>). It loads a CSV, trains a single-threaded scikit-learn RandomForestClassifier, saves the model. Expected: uses ~5 GB RAM, runs in ~3 minutes on 1 CPU.</p></li>
-<li><p><strong>Round 1 — the over-ask.</strong> Submit <code>fit_rf.slurm</code> with deliberately bad resource requests:</p>
-<pre><code>--cpus-per-task=16
---mem=64G
---time=12:00:00</code></pre>
-<p>Submit, wait for it to start, wait for it to finish. Note the queue wait time.</p></li>
-<li><p>Run <code>seff &lt;jobid&gt;</code>. Record CPU Efficiency and Memory Efficiency.</p></li>
-<li><p><strong>Round 2 — right-sized.</strong> Based on the <code>seff</code> output, write a new <code>fit_rf.slurm</code> with realistic resource requests. Submit; record queue wait time and <code>seff</code> again.</p></li>
-<li><p>Compare the two runs. Reflect on what changed.</p></li>
-</ol>
+<section id="setup-prerequisites" class="level2">
+<h2 class="anchored" data-anchor-id="setup-prerequisites">Setup / prerequisites</h2>
+<ul>
+<li><strong>Labs 01–08 complete</strong> — SSH working, <code>eslab</code> env exists, you’ve submitted a basic batch job and used <code>seff</code>.</li>
+</ul>
 <hr>
+</section>
+<section id="tasks" class="level2">
+<h2 class="anchored" data-anchor-id="tasks">Tasks</h2>
+<section id="set-up-the-lab-directory-and-starter-code-10-min" class="level3">
+<h3 class="anchored" data-anchor-id="set-up-the-lab-directory-and-starter-code-10-min">1. Set up the lab directory and starter code (10 min)</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/hpc_practicum</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> lab09 lab09/logs</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> lab09</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Save the following as <code>fit_rf.py</code>. It’s a single-threaded scikit-learn job that generates synthetic data, trains a RandomForestClassifier, saves the model, and reports peak memory along the way.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">fit_rf.py — single-threaded scikit-learn benchmark for Lab 09.</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">Generates a synthetic dataset, trains a RandomForestClassifier with n_jobs=1,</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">and reports memory usage at each phase.</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> psutil</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.datasets <span class="im">import</span> make_classification</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.ensemble <span class="im">import</span> RandomForestClassifier</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> joblib</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> memreport(label, t0):</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    rss_gb <span class="op">=</span> psutil.Process(os.getpid()).memory_info().rss <span class="op">/</span> <span class="fl">1e9</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"[</span><span class="sc">{</span>label<span class="sc">:20s}</span><span class="ss">] RSS: </span><span class="sc">{</span>rss_gb<span class="sc">:5.2f}</span><span class="ss"> GB  at t=</span><span class="sc">{</span>time<span class="sc">.</span>time()<span class="op">-</span>t0<span class="sc">:6.1f}</span><span class="ss">s"</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> main():</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    t0 <span class="op">=</span> time.time()</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Started at </span><span class="sc">{</span>time<span class="sc">.</span>strftime(<span class="st">'%Y-%m-</span><span class="sc">%d</span><span class="st"> %H:%M:%S'</span>)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Slurm CPUs allocated: </span><span class="sc">{</span>os<span class="sc">.</span>environ<span class="sc">.</span>get(<span class="st">'SLURM_CPUS_PER_TASK'</span>, <span class="st">'n/a'</span>)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Slurm mem allocated:  </span><span class="sc">{</span>os<span class="sc">.</span>environ<span class="sc">.</span>get(<span class="st">'SLURM_MEM_PER_NODE'</span>, <span class="st">'n/a'</span>)<span class="sc">}</span><span class="ss"> MB"</span>)</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    memreport(<span class="st">"Startup"</span>, t0)</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Generating synthetic dataset (500k samples, 200 features)..."</span>)</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    X, y <span class="op">=</span> make_classification(</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>        n_samples<span class="op">=</span><span class="dv">500_000</span>,</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>        n_features<span class="op">=</span><span class="dv">200</span>,</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>        n_informative<span class="op">=</span><span class="dv">50</span>,</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>        n_redundant<span class="op">=</span><span class="dv">20</span>,</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>        random_state<span class="op">=</span><span class="dv">42</span>,</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> pd.DataFrame(X)</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>    df[<span class="st">'y'</span>] <span class="op">=</span> y</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>    memreport(<span class="st">"After data load"</span>, t0)</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Training RandomForestClassifier (n_estimators=200, n_jobs=1)..."</span>)</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>    clf <span class="op">=</span> RandomForestClassifier(</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>        n_estimators<span class="op">=</span><span class="dv">200</span>,</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>        max_depth<span class="op">=</span><span class="dv">15</span>,</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>        n_jobs<span class="op">=</span><span class="dv">1</span>,            <span class="co"># SINGLE-THREADED on purpose</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>        random_state<span class="op">=</span><span class="dv">42</span>,</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>    clf.fit(X, y)</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>    memreport(<span class="st">"After fit"</span>, t0)</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Saving model..."</span>)</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>    joblib.dump(clf, <span class="st">"rf_model.joblib"</span>)</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>    memreport(<span class="st">"After save"</span>, t0)</span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Finished at </span><span class="sc">{</span>time<span class="sc">.</span>strftime(<span class="st">'%Y-%m-</span><span class="sc">%d</span><span class="st"> %H:%M:%S'</span>)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Total walltime: </span><span class="sc">{</span>time<span class="sc">.</span>time()<span class="op">-</span>t0<span class="sc">:.1f}</span><span class="ss">s"</span>)</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>    main()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This script will use roughly <strong>3–8 GB of memory</strong> at peak (the exact number varies per machine) and take <strong>2–5 minutes</strong> to run on a single CPU. We’ll measure exactly later.</p>
+</section>
+<section id="round-1-submit-with-a-deliberate-over-ask-15-min" class="level3">
+<h3 class="anchored" data-anchor-id="round-1-submit-with-a-deliberate-over-ask-15-min">2. Round 1 — submit with a deliberate over-ask (15 min)</h3>
+<p>Write <code>fit_rf_overasked.slurm</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --job-name=fit_rf_BIG</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --partition=batch</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --time=12:00:00                   # 12 hours — absurdly long for this job</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --cpus-per-task=16                # 16 CPUs — even though n_jobs=1</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --mem=64G                         # 64 GB — even though we'll use ~5</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --output=logs/%x-%j.out</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="at">-euo</span> pipefail</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Tell numerical libraries to respect Slurm's CPU allocation.</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># (We're asking for 16, even though this script only uses 1. This export is here</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co"># for completeness — it would matter for genuinely multi-threaded code.)</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">OMP_NUM_THREADS</span><span class="op">=</span><span class="va">$SLURM_CPUS_PER_TASK</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">MKL_NUM_THREADS</span><span class="op">=</span><span class="va">$SLURM_CPUS_PER_TASK</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"=== JOB INFO ==="</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Job: </span><span class="va">$SLURM_JOB_ID</span><span class="st"> (</span><span class="va">$SLURM_JOB_NAME</span><span class="st">) on </span><span class="va">$(</span><span class="fu">hostname</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"CPUs requested: </span><span class="va">$SLURM_CPUS_PER_TASK</span><span class="st">"</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Memory requested: </span><span class="va">$SLURM_MEM_PER_NODE</span><span class="st"> MB"</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Started: </span><span class="va">$(</span><span class="fu">date</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"================"</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ~/miniforge3/etc/profile.d/conda.sh</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="ex">mamba</span> activate eslab</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="ex">/usr/bin/time</span> <span class="at">-v</span> python fit_rf.py</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Finished: </span><span class="va">$(</span><span class="fu">date</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Now run 'seff </span><span class="va">$SLURM_JOB_ID</span><span class="st">' for the efficiency report."</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Submit and note the time:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">date</span>                                    <span class="co"># for queue-wait reference</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> fit_rf_overasked.slurm</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Submitted batch job 12345</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Watch it progress:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">squeue</span> <span class="at">-u</span> <span class="va">$USER</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Record:</strong> - When did it transition from <code>PD</code> → <code>R</code>? (Roughly the queue-wait time.) - When did it finish?</p>
+<p>When done, examine the log:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> logs/fit_rf_BIG-12345.out</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">seff</span> 12345</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Take note of: - <strong>CPU Efficiency</strong> percentage - <strong>Memory Efficiency</strong> percentage - Actual elapsed walltime - Peak RSS reported by <code>/usr/bin/time -v</code></p>
+</section>
+<section id="diagnose-the-waste-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="diagnose-the-waste-5-min">3. Diagnose the waste (5 min)</h3>
+<p>Look at the <code>seff</code> output. You’ll see something like:</p>
+<pre><code>Cores: 16
+CPU Utilized: 00:02:23                    # the work itself
+CPU Efficiency: 1.04% of 03:50:00 core-walltime
+Job Wall-clock time: 00:14:23             # includes queue, startup
+Memory Utilized: 4.81 GB
+Memory Efficiency: 7.5% of 64.00 GB</code></pre>
+<p>In plain English:</p>
+<ul>
+<li>You used <strong>1 CPU</strong> worth of compute, but reserved <strong>16 CPUs</strong>. → 15 CPUs were locked away from other users for nothing.</li>
+<li>You used <strong>~5 GB</strong>, but reserved <strong>64 GB</strong>. → 59 GB locked away.</li>
+<li>You asked for <strong>12 hours</strong>, used <strong>a few minutes</strong>. → That huge time request also pushed you down the priority list while you waited.</li>
+</ul>
+</section>
+<section id="round-2-right-size-based-on-seff-10-min" class="level3">
+<h3 class="anchored" data-anchor-id="round-2-right-size-based-on-seff-10-min">4. Round 2 — right-size based on <code>seff</code> (10 min)</h3>
+<p>Write <code>fit_rf_rightsized.slurm</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --job-name=fit_rf_RIGHT</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --partition=batch</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --time=00:15:00                   # 15 minutes — measured + safety margin</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --cpus-per-task=1                 # 1 CPU — the script is single-threaded</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --mem=8G                          # 8 GB — measured ~5 GB peak + headroom</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --output=logs/%x-%j.out</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="at">-euo</span> pipefail</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">OMP_NUM_THREADS</span><span class="op">=</span><span class="va">$SLURM_CPUS_PER_TASK</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">MKL_NUM_THREADS</span><span class="op">=</span><span class="va">$SLURM_CPUS_PER_TASK</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"=== JOB INFO ==="</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Job: </span><span class="va">$SLURM_JOB_ID</span><span class="st"> (</span><span class="va">$SLURM_JOB_NAME</span><span class="st">) on </span><span class="va">$(</span><span class="fu">hostname</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"CPUs requested: </span><span class="va">$SLURM_CPUS_PER_TASK</span><span class="st">"</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Memory requested: </span><span class="va">$SLURM_MEM_PER_NODE</span><span class="st"> MB"</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Started: </span><span class="va">$(</span><span class="fu">date</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"================"</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ~/miniforge3/etc/profile.d/conda.sh</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a><span class="ex">mamba</span> activate eslab</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a><span class="ex">/usr/bin/time</span> <span class="at">-v</span> python fit_rf.py</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Finished: </span><span class="va">$(</span><span class="fu">date</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Now run 'seff </span><span class="va">$SLURM_JOB_ID</span><span class="st">' for the efficiency report."</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Tune <code>--mem</code> to your actual measured peak + ~30% safety.</strong> If your overasked run hit <code>Memory Utilized: 4.81 GB</code>, request <code>--mem=8G</code>. If it hit 6.5 GB, request <code>--mem=10G</code>. Avoid the temptation to round down to the bare minimum — Slurm <code>OOM</code>-kills your job if it exceeds the cap by even a few MB.</p>
+<p>Submit:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">date</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> fit_rf_rightsized.slurm</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="ex">squeue</span> <span class="at">-u</span> <span class="va">$USER</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>When done:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">seff</span> <span class="op">&lt;</span>new_jobid<span class="op">&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> logs/fit_rf_RIGHT-<span class="op">&lt;</span>new_jobid<span class="op">&gt;</span>.out</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="compare-the-two-runs-10-min" class="level3">
+<h3 class="anchored" data-anchor-id="compare-the-two-runs-10-min">5. Compare the two runs (10 min)</h3>
+<p>Make a side-by-side comparison table in <code>lab09/comparison.md</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Metric                  <span class="pp">|</span> Over-asked   <span class="pp">|</span> Right-sized  <span class="pp">|</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="pp">|-------------------------|--------------|--------------|</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`--cpus-per-task`</span>       <span class="pp">|</span> 16           <span class="pp">|</span> 1            <span class="pp">|</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`--mem`</span>                 <span class="pp">|</span> 64G          <span class="pp">|</span> 8G           <span class="pp">|</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`--time`</span>                <span class="pp">|</span> 12<span class="sc">:00:</span>00     <span class="pp">|</span> 00<span class="sc">:15:</span>00     <span class="pp">|</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Queue wait time         <span class="pp">|</span> <span class="dt">&lt;</span><span class="kw">fill</span><span class="ot"> in</span><span class="dt">&gt;</span>    <span class="pp">|</span> <span class="dt">&lt;</span><span class="kw">fill</span><span class="ot"> in</span><span class="dt">&gt;</span>    <span class="pp">|</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Actual walltime         <span class="pp">|</span> <span class="dt">&lt;</span><span class="kw">fill</span><span class="ot"> in</span><span class="dt">&gt;</span>    <span class="pp">|</span> <span class="dt">&lt;</span><span class="kw">fill</span><span class="ot"> in</span><span class="dt">&gt;</span>    <span class="pp">|</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> CPU Efficiency (seff)   <span class="pp">|</span> ~1%          <span class="pp">|</span> <span class="dt">&lt;</span><span class="kw">fill</span><span class="ot"> in</span><span class="dt">&gt;</span>    <span class="pp">|</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Memory Efficiency (seff)<span class="pp">|</span> ~7%          <span class="pp">|</span> <span class="dt">&lt;</span><span class="kw">fill</span><span class="ot"> in</span><span class="dt">&gt;</span>    <span class="pp">|</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Was the work different? <span class="pp">|</span> No           <span class="pp">|</span> No           <span class="pp">|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The “Was the work different?” row is the punchline: <strong>identical work, dramatically different cluster impact</strong>.</p>
+</section>
+<section id="reflect-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="reflect-5-min">6. Reflect (5 min)</h3>
+<p>In <code>lab09/reflection.md</code>, answer:</p>
+<ul>
+<li>How did the queue wait times compare? Did the over-asked job <em>really</em> take longer to start? (For lightly-loaded clusters the difference may be small; for busy ones it’s dramatic — note what you observed.)</li>
+<li>The over-asked job locked up 15 unused CPUs and 59 GB of unused RAM for the duration. How many other small jobs from your labmates could that have run?</li>
+<li>Are there situations where it actually <em>would</em> make sense to ask for the whole node? (Hint: think about jobs that genuinely use that much. Or jobs where shared-node neighbors would interfere — those are rare though.)</li>
+</ul>
+<hr>
+</section>
 </section>
 <section id="deliverables" class="level2">
 <h2 class="anchored" data-anchor-id="deliverables">Deliverables</h2>
+<p>Save to <code>lab09/</code> in your personal repo:</p>
 <ol type="1">
-<li><code>lab09/fit_rf_overasked.slurm</code> and <code>lab09/seff_overasked.txt</code> — the bad version + its efficiency report.</li>
-<li><code>lab09/fit_rf_rightsized.slurm</code> and <code>lab09/seff_rightsized.txt</code> — the good version + its report.</li>
-<li><code>lab09/comparison.md</code> — a short side-by-side table: | | Over-asked | Right-sized | |—|—|—| | Requested cpus | 16 | 1 | | Requested mem | 64G | ? | | Queue wait | ?s | ?s | | Walltime | ?s | ?s | | CPU Efficiency | ?% | ?% | | Memory Efficiency | ?% | ?% |</li>
-<li><code>lab09/reflection.md</code> — 5–8 sentences answering:
-<ul>
-<li>What pattern did you see in queue wait times?</li>
-<li>Did the over-allocated job run <em>faster</em>? Why or why not?</li>
-<li>In what circumstances <em>would</em> over-allocating actually help?</li>
-</ul></li>
+<li><p><strong><code>lab09/fit_rf.py</code></strong> — the Python script.</p></li>
+<li><p><strong><code>lab09/fit_rf_overasked.slurm</code></strong> and <strong><code>lab09/seff_overasked.txt</code></strong> — the bad version’s script and <code>seff</code> output.</p></li>
+<li><p><strong><code>lab09/fit_rf_rightsized.slurm</code></strong> and <strong><code>lab09/seff_rightsized.txt</code></strong> — the good version’s script and <code>seff</code> output.</p></li>
+<li><p><strong><code>lab09/comparison.md</code></strong> — the side-by-side table from Task 5.</p></li>
+<li><p><strong><code>lab09/reflection.md</code></strong> — your reflection from Task 6.</p></li>
 </ol>
 <hr>
 </section>
 <section id="self-check" class="level2">
 <h2 class="anchored" data-anchor-id="self-check">Self-check</h2>
 <ul class="task-list">
-<li><label><input type="checkbox">Your right-sized job has Memory Efficiency &gt; 80% (or you can explain why not)</label></li>
-<li><label><input type="checkbox">You can predict, given two <code>#SBATCH</code> blocks, which will likely start sooner</label></li>
-<li><label><input type="checkbox">You understand that allocated resources are <em>reserved</em>, not measured</label></li>
+<li><label><input type="checkbox">Your right-sized job has <strong>Memory Efficiency &gt; 60%</strong> (or you can explain why it’s lower)</label></li>
+<li><label><input type="checkbox">Your right-sized job has <strong>CPU Efficiency &gt; 90%</strong> (since <code>n_jobs=1</code> and you asked for 1 CPU)</label></li>
+<li><label><input type="checkbox">You can predict, given two <code>#SBATCH</code> blocks, which will likely start sooner in queue</label></li>
+<li><label><input type="checkbox">You understand that Slurm reserves what you request — not what you use</label></li>
 </ul>
 <hr>
+</section>
+<section id="common-issues" class="level2">
+<h2 class="anchored" data-anchor-id="common-issues">Common issues</h2>
+<section id="my-over-asked-job-actually-started-right-away-no-queue-wait" class="level3">
+<h3 class="anchored" data-anchor-id="my-over-asked-job-actually-started-right-away-no-queue-wait">❌ My over-asked job actually started right away (no queue wait)</h3>
+<p>Cluster was lightly loaded when you submitted. The lesson is still real — it just doesn’t show up dramatically in <em>your</em> numbers this time. Try submitting both jobs during a busier time (mid-morning weekdays, often) to see the queue-wait effect more clearly.</p>
+</section>
+<section id="my-right-sized-job-died-with-oom" class="level3">
+<h3 class="anchored" data-anchor-id="my-right-sized-job-died-with-oom">❌ My right-sized job died with <code>OOM</code></h3>
+<p>You cut <code>--mem</code> too tight. Bump it up by 50% and resubmit. The point isn’t to find the absolute minimum — it’s to ask for something close to your actual usage plus a safety margin. Run #2 only failed because you didn’t leave enough headroom.</p>
+</section>
+<section id="my-cpu-efficiency-on-the-over-asked-job-is-something-other-than-116-6.25" class="level3">
+<h3 class="anchored" data-anchor-id="my-cpu-efficiency-on-the-over-asked-job-is-something-other-than-116-6.25">❌ My <code>CPU Efficiency</code> on the over-asked job is something other than ~1/16 = 6.25%</h3>
+<p>The number depends on how much the script <em>thought</em> it could use multiple CPUs. If, say, your numpy started using more threads than you intended, <code>seff</code> might show higher CPU utilization. The <code>OMP_NUM_THREADS</code> exports help control this — see <a href="http://buckai-observatory.org/buckai-hpc-handbook/slurm/slurm_best_practices.html#how-many-cpus-should-i-request">Handbook §5</a>.</p>
+</section>
+<section id="my-job-pends-forever" class="level3">
+<h3 class="anchored" data-anchor-id="my-job-pends-forever">❌ My job pends forever</h3>
+<p>You may have hit a usage quota (too many jobs already running, hit a fair-share limit). Run <code>squeue -u $USER</code> to see how many of your jobs are in flight, and <code>sshare -u $USER</code> to check your fair-share.</p>
+</section>
+<section id="the-python-script-crashes-with-memoryerror" class="level3">
+<h3 class="anchored" data-anchor-id="the-python-script-crashes-with-memoryerror">❌ The Python script crashes with <code>MemoryError</code></h3>
+<p>Either generate a smaller dataset (reduce <code>n_samples</code> from 500k to e.g.&nbsp;200k) or run on a node with more RAM. The <code>make_classification</code> data isn’t huge but it can spike during DataFrame conversion.</p>
+<hr>
+</section>
 </section>
 <section id="time-estimate" class="level2">
 <h2 class="anchored" data-anchor-id="time-estimate">Time estimate</h2>
-<p>~1.5 hours (allow time for queue waits — that’s the lesson).</p>
+<ul>
+<li>Reading: ~25 min</li>
+<li>Tasks: ~50 min (the queue waits and runtime are most of this)</li>
+<li>Deliverables: ~15 min</li>
+</ul>
+<p><strong>Total: ~1.5 hours</strong></p>
 <hr>
 </section>
-<section id="extensions" class="level2">
-<h2 class="anchored" data-anchor-id="extensions">Extensions</h2>
-<ul>
-<li>Submit a third version that’s deliberately <em>under</em>-asked (<code>--mem=1G</code>) and observe it fail with <code>OOM</code>. Compare to the right-sized version.</li>
-<li>Submit a job during peak hours vs.&nbsp;off-hours and compare queue waits.</li>
-</ul>
+<section id="extensions-optional" class="level2">
+<h2 class="anchored" data-anchor-id="extensions-optional">Extensions (optional)</h2>
+<section id="submit-a-third-version-deliberately-under-asked" class="level3">
+<h3 class="anchored" data-anchor-id="submit-a-third-version-deliberately-under-asked">Submit a third version — deliberately under-asked</h3>
+<p>Modify <code>fit_rf.slurm</code> to request <code>--mem=1G</code> and submit. Watch it die with <code>OOM</code> (state code).</p>
+<p>Inspect the log and compare to <code>seff</code>. This is the failure mode of being <em>too</em> aggressive on right-sizing — and why the “+30% safety margin” matters.</p>
+</section>
+<section id="submit-during-peak-vs.-off-peak-hours" class="level3">
+<h3 class="anchored" data-anchor-id="submit-during-peak-vs.-off-peak-hours">Submit during peak vs.&nbsp;off-peak hours</h3>
+<p>If you can swing it: submit both <code>fit_rf_overasked.slurm</code> and <code>fit_rf_rightsized.slurm</code> once at a peak time (Tuesday 10am-3pm during the semester) and once at an off-peak time (Friday 8pm, or Sunday morning). Document the queue-wait differences.</p>
+</section>
+<section id="inspect-sinfo-to-see-the-actual-node-sizes" class="level3">
+<h3 class="anchored" data-anchor-id="inspect-sinfo-to-see-the-actual-node-sizes">Inspect <code>sinfo</code> to see the actual node sizes</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sinfo</span> <span class="at">-o</span> <span class="st">"%N %P %c %m %f"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This shows the CPUs and memory per node on each partition. You can see exactly what fraction of a node your over-ask was locking up.</p>
+<hr>
+</section>
+</section>
+<section id="whats-next" class="level2">
+<h2 class="anchored" data-anchor-id="whats-next">What’s next?</h2>
+<p>You’ve now seen the consequences of over- and under-requesting. <strong><a href="../labs/lab10_diagnostics.html">Lab 10 — Measuring memory + the diagnostic wrapper</a></strong> teaches you how to measure what your code actually uses, so you stop guessing.</p>
 
 
 </section>

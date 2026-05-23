@@ -449,11 +449,37 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#reading" id="toc-reading" class="nav-link" data-scroll-target="#reading">Reading</a></li>
   <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives">Learning objectives</a></li>
-  <li><a href="#tasks-sketch" id="toc-tasks-sketch" class="nav-link" data-scroll-target="#tasks-sketch">Tasks (sketch)</a></li>
+  <li><a href="#setup-prerequisites" id="toc-setup-prerequisites" class="nav-link" data-scroll-target="#setup-prerequisites">Setup / prerequisites</a></li>
+  <li><a href="#tasks" id="toc-tasks" class="nav-link" data-scroll-target="#tasks">Tasks</a>
+  <ul class="collapse">
+  <li><a href="#set-up-a-project-directory-3-min" id="toc-set-up-a-project-directory-3-min" class="nav-link" data-scroll-target="#set-up-a-project-directory-3-min">1. Set up a project directory (3 min)</a></li>
+  <li><a href="#write-a-python-script-for-slurm-to-run-5-min" id="toc-write-a-python-script-for-slurm-to-run-5-min" class="nav-link" data-scroll-target="#write-a-python-script-for-slurm-to-run-5-min">2. Write a Python script for Slurm to run (5 min)</a></li>
+  <li><a href="#write-the-slurm-script-10-min" id="toc-write-the-slurm-script-10-min" class="nav-link" data-scroll-target="#write-the-slurm-script-10-min">3. Write the Slurm script (10 min)</a></li>
+  <li><a href="#submit-the-job-5-min" id="toc-submit-the-job-5-min" class="nav-link" data-scroll-target="#submit-the-job-5-min">4. Submit the job (5 min)</a></li>
+  <li><a href="#watch-a-job-from-start-to-finish-5-min" id="toc-watch-a-job-from-start-to-finish-5-min" class="nav-link" data-scroll-target="#watch-a-job-from-start-to-finish-5-min">5. Watch a job from start to finish (5 min)</a></li>
+  <li><a href="#use-seff-for-the-post-mortem-5-min" id="toc-use-seff-for-the-post-mortem-5-min" class="nav-link" data-scroll-target="#use-seff-for-the-post-mortem-5-min">6. Use <code>seff</code> for the post-mortem (5 min)</a></li>
+  <li><a href="#cancel-a-running-job-10-min" id="toc-cancel-a-running-job-10-min" class="nav-link" data-scroll-target="#cancel-a-running-job-10-min">7. Cancel a running job (10 min)</a></li>
+  <li><a href="#optional-set-up---mail-type-for-completion-emails-3-min" id="toc-optional-set-up---mail-type-for-completion-emails-3-min" class="nav-link" data-scroll-target="#optional-set-up---mail-type-for-completion-emails-3-min">8. (Optional) Set up <code>--mail-type</code> for completion emails (3 min)</a></li>
+  </ul></li>
   <li><a href="#deliverables" id="toc-deliverables" class="nav-link" data-scroll-target="#deliverables">Deliverables</a></li>
   <li><a href="#self-check" id="toc-self-check" class="nav-link" data-scroll-target="#self-check">Self-check</a></li>
+  <li><a href="#common-issues" id="toc-common-issues" class="nav-link" data-scroll-target="#common-issues">Common issues</a>
+  <ul class="collapse">
+  <li><a href="#submitted-batch-job-12345-but-no-output-file-appears" id="toc-submitted-batch-job-12345-but-no-output-file-appears" class="nav-link" data-scroll-target="#submitted-batch-job-12345-but-no-output-file-appears">❌ “Submitted batch job 12345” but no output file appears</a></li>
+  <li><a href="#the-job-ran-but-python-hello_slurm.py-failed-with-modulenotfounderror-no-module-named-numpy" id="toc-the-job-ran-but-python-hello_slurm.py-failed-with-modulenotfounderror-no-module-named-numpy" class="nav-link" data-scroll-target="#the-job-ran-but-python-hello_slurm.py-failed-with-modulenotfounderror-no-module-named-numpy">❌ The job ran but <code>python hello_slurm.py</code> failed with <code>ModuleNotFoundError: No module named 'numpy'</code></a></li>
+  <li><a href="#job-dies-with-state-oom-out-of-memory" id="toc-job-dies-with-state-oom-out-of-memory" class="nav-link" data-scroll-target="#job-dies-with-state-oom-out-of-memory">❌ Job dies with state <code>OOM</code> (out of memory)</a></li>
+  <li><a href="#job-dies-with-state-to-timed-out" id="toc-job-dies-with-state-to-timed-out" class="nav-link" data-scroll-target="#job-dies-with-state-to-timed-out">❌ Job dies with state <code>TO</code> (timed out)</a></li>
+  <li><a href="#squeue-shows-my-job-as-pd-for-a-long-time" id="toc-squeue-shows-my-job-as-pd-for-a-long-time" class="nav-link" data-scroll-target="#squeue-shows-my-job-as-pd-for-a-long-time">❌ <code>squeue</code> shows my job as <code>PD</code> for a long time</a></li>
+  <li><a href="#seff-says-job-not-found-in-db" id="toc-seff-says-job-not-found-in-db" class="nav-link" data-scroll-target="#seff-says-job-not-found-in-db">❌ <code>seff</code> says “Job not found in db”</a></li>
+  </ul></li>
   <li><a href="#time-estimate" id="toc-time-estimate" class="nav-link" data-scroll-target="#time-estimate">Time estimate</a></li>
-  <li><a href="#extensions" id="toc-extensions" class="nav-link" data-scroll-target="#extensions">Extensions</a></li>
+  <li><a href="#extensions-optional" id="toc-extensions-optional" class="nav-link" data-scroll-target="#extensions-optional">Extensions (optional)</a>
+  <ul class="collapse">
+  <li><a href="#add-the-diagnostic-vital-signs-block" id="toc-add-the-diagnostic-vital-signs-block" class="nav-link" data-scroll-target="#add-the-diagnostic-vital-signs-block">Add the diagnostic vital-signs block</a></li>
+  <li><a href="#try-sacct-for-richer-accounting-info" id="toc-try-sacct-for-richer-accounting-info" class="nav-link" data-scroll-target="#try-sacct-for-richer-accounting-info">Try <code>sacct</code> for richer accounting info</a></li>
+  <li><a href="#submit-a-job-that-depends-on-another" id="toc-submit-a-job-that-depends-on-another" class="nav-link" data-scroll-target="#submit-a-job-that-depends-on-another">Submit a job that depends on another</a></li>
+  </ul></li>
+  <li><a href="#whats-next" id="toc-whats-next" class="nav-link" data-scroll-target="#whats-next">What’s next?</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -481,78 +507,185 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Status:</strong> stub. The format below is the template for the lab; the prose still needs to be expanded.</p>
-</div>
-</div>
 <section id="goal" class="level1">
 <h1>Goal</h1>
-<p>Write your first <strong>unattended</strong> Slurm batch job — submit it with <code>sbatch</code>, monitor with <code>squeue</code>, find its output, cancel one, and use <code>seff</code> to read its post-mortem efficiency report.</p>
+<p>Write, submit, monitor, and post-mortem your first <strong>unattended</strong> Slurm batch job. By the end of this lab you’ll have run a short Python job under <code>sbatch</code>, found its output, cancelled a long-running one mid-flight, and used <code>seff</code> to inspect the job’s resource efficiency afterwards.</p>
+<p>This is the foundation for everything that follows. Every research run on the cluster will use the same handful of commands you learn here.</p>
 <hr>
 <section id="reading" class="level2">
 <h2 class="anchored" data-anchor-id="reading">Reading</h2>
 <ul>
-<li><a href="http://buckai-observatory.org/buckai-hpc-handbook/slurm/slurm_basics.html">Handbook: Slurm Basics</a> — end-to-end.</li>
+<li><strong><a href="http://buckai-observatory.org/buckai-hpc-handbook/slurm/slurm_basics.html">Handbook: Slurm Basics</a></strong> — end-to-end (~30 minutes).</li>
 </ul>
+<p>Pay particular attention to: - Section 2 (the three ways to use Slurm — <code>sbatch</code>, <code>sinteractive</code>, <code>srun</code>) - Section 3 (the annotated minimal script) - Section 5 (job states: <code>PD</code>, <code>R</code>, <code>CD</code>, <code>F</code>, <code>OOM</code>, <code>TO</code>) - Section 9 (common newcomer gotchas)</p>
 <hr>
 </section>
 <section id="learning-objectives" class="level2">
 <h2 class="anchored" data-anchor-id="learning-objectives">Learning objectives</h2>
 <ol type="1">
-<li>Write a minimal <code>myjob.slurm</code> script with the right <code>#SBATCH</code> directives.</li>
-<li>Submit with <code>sbatch</code>, monitor with <code>squeue -u $USER</code>, find output in <code>logs/</code>.</li>
-<li>Submit a longer job, then <strong>cancel it</strong> with <code>scancel</code>.</li>
-<li>Read <code>seff &lt;jobid&gt;</code> and explain what each line of the efficiency report means.</li>
+<li>Write a minimal <code>myjob.slurm</code> batch script with the right <code>#SBATCH</code> directives.</li>
+<li>Submit it with <code>sbatch</code>, monitor with <code>squeue -u $USER</code>, find its output in <code>logs/</code>.</li>
+<li>Submit a long-running job, then <strong>cancel it</strong> with <code>scancel</code>.</li>
+<li>Read <code>seff &lt;jobid&gt;</code> and explain each line of the efficiency report.</li>
 </ol>
 <hr>
 </section>
-<section id="tasks-sketch" class="level2">
-<h2 class="anchored" data-anchor-id="tasks-sketch">Tasks (sketch)</h2>
-<ol type="1">
-<li><p>Make sure <code>logs/</code> exists in your project directory: <code>mkdir -p ~/hpc_practicum/logs</code>.</p></li>
-<li><p>Write <code>~/hpc_practicum/myjob.slurm</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --job-name=lab08</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --partition=batch</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --time=00:05:00</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --cpus-per-task=1</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --mem=2G</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --output=logs/%x-%j.out</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ~/miniforge3/etc/profile.d/conda.sh</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="ex">mamba</span> activate eslab</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Hello from </span><span class="va">$(</span><span class="fu">hostname</span><span class="va">)</span><span class="st"> at </span><span class="va">$(</span><span class="fu">date</span><span class="va">)</span><span class="st">"</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-c</span> <span class="st">"import numpy; print(f'NumPy {numpy.__version__}')"</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="fu">sleep</span> 30</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Done at </span><span class="va">$(</span><span class="fu">date</span><span class="va">)</span><span class="st">"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
-<li><p><code>sbatch myjob.slurm</code> — note the job ID.</p></li>
-<li><p><code>squeue -u $USER</code> — watch it go from <code>PD</code> to <code>R</code> to <code>CD</code>.</p></li>
-<li><p><code>cat logs/lab08-&lt;jobid&gt;.out</code> — inspect output.</p></li>
-<li><p><code>seff &lt;jobid&gt;</code> — record CPU and Memory efficiency.</p></li>
-<li><p>Now submit one that takes longer (<code>sleep 600</code>), then <code>scancel &lt;jobid&gt;</code> while it’s still running. Confirm with <code>squeue</code>.</p></li>
-</ol>
+<section id="setup-prerequisites" class="level2">
+<h2 class="anchored" data-anchor-id="setup-prerequisites">Setup / prerequisites</h2>
+<ul>
+<li><strong>Labs 01–05 complete</strong> — SSH working, mamba <code>eslab</code> env available</li>
+<li>VS Code Remote-SSH connected to Unity (or any terminal session on Unity)</li>
+</ul>
 <hr>
+</section>
+<section id="tasks" class="level2">
+<h2 class="anchored" data-anchor-id="tasks">Tasks</h2>
+<section id="set-up-a-project-directory-3-min" class="level3">
+<h3 class="anchored" data-anchor-id="set-up-a-project-directory-3-min">1. Set up a project directory (3 min)</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> hpc_practicum/lab08</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> hpc_practicum/lab08</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> logs                      <span class="co"># CRITICAL — Slurm fails silently if logs/ doesn't exist</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="write-a-python-script-for-slurm-to-run-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="write-a-python-script-for-slurm-to-run-5-min">2. Write a Python script for Slurm to run (5 min)</h3>
+<p>Create <code>hello_slurm.py</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os, sys, socket, time</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"="</span> <span class="op">*</span> <span class="dv">50</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Python script starting"</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Host: </span><span class="sc">{</span>socket<span class="sc">.</span>gethostname()<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Python: </span><span class="sc">{</span>sys<span class="sc">.</span>version<span class="sc">.</span>split()[<span class="dv">0</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Slurm job ID: </span><span class="sc">{</span>os<span class="sc">.</span>environ<span class="sc">.</span>get(<span class="st">'SLURM_JOB_ID'</span>, <span class="st">'not running under Slurm'</span>)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Slurm CPUs:   </span><span class="sc">{</span>os<span class="sc">.</span>environ<span class="sc">.</span>get(<span class="st">'SLURM_CPUS_PER_TASK'</span>, <span class="st">'unknown'</span>)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Started at:   </span><span class="sc">{</span>time<span class="sc">.</span>strftime(<span class="st">'%Y-%m-</span><span class="sc">%d</span><span class="st"> %H:%M:%S'</span>)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"="</span> <span class="op">*</span> <span class="dv">50</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Do something that takes a few seconds and uses a bit of memory</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Doing some matrix math..."</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>A <span class="op">=</span> np.random.randn(<span class="dv">2000</span>, <span class="dv">2000</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>B <span class="op">=</span> np.random.randn(<span class="dv">2000</span>, <span class="dv">2000</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> A <span class="op">@</span> B</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Result shape: </span><span class="sc">{</span>C<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">, mean: </span><span class="sc">{</span>C<span class="sc">.</span>mean()<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Sleeping 20 seconds so you can watch it in `squeue`..."</span>)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>time.sleep(<span class="dv">20</span>)</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"="</span> <span class="op">*</span> <span class="dv">50</span>)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Finished at:  </span><span class="sc">{</span>time<span class="sc">.</span>strftime(<span class="st">'%Y-%m-</span><span class="sc">%d</span><span class="st"> %H:%M:%S'</span>)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"="</span> <span class="op">*</span> <span class="dv">50</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="write-the-slurm-script-10-min" class="level3">
+<h3 class="anchored" data-anchor-id="write-the-slurm-script-10-min">3. Write the Slurm script (10 min)</h3>
+<p>Create <code>myjob.slurm</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --job-name=lab08</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --partition=batch                 # use your lab partition if you have one</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --time=00:05:00                   # 5-minute walltime cap</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --cpus-per-task=1</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --mem=2G</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --output=logs/%x-%j.out           # %x=jobname, %j=jobid</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="at">-euo</span> pipefail</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Vital signs — useful in every job log</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Job:    </span><span class="va">$SLURM_JOB_ID</span><span class="st"> (</span><span class="va">$SLURM_JOB_NAME</span><span class="st">)"</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Host:   </span><span class="va">$(</span><span class="fu">hostname</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Start:  </span><span class="va">$(</span><span class="fu">date</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Activate the mamba env (necessary; Slurm doesn't inherit your interactive shell)</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ~/miniforge3/etc/profile.d/conda.sh</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="ex">mamba</span> activate eslab</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Run the work</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> hello_slurm.py</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"End:    </span><span class="va">$(</span><span class="fu">date</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Run 'seff </span><span class="va">$SLURM_JOB_ID</span><span class="st">' for an efficiency report."</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Read every line and make sure you understand it. The <code>source ~/miniforge3/...</code> + <code>mamba activate eslab</code> block is what makes your <code>eslab</code> env available — without it, the job’s <code>python</code> is the system Python, not the env’s.</p>
+</section>
+<section id="submit-the-job-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="submit-the-job-5-min">4. Submit the job (5 min)</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> myjob.slurm</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Submitted batch job 12345</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Note the job ID. Then immediately monitor:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">squeue</span> <span class="at">-u</span> <span class="va">$USER</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>What you should see, in rough sequence:</p>
+<ul>
+<li><strong><code>ST = PD</code></strong> with reason <code>(Resources)</code> or <code>(Priority)</code> — pending, waiting for scheduler</li>
+<li><strong><code>ST = R</code></strong> — running, with <code>TIME</code> ticking up</li>
+<li>(After ~30 seconds): gone from the queue — completed</li>
+</ul>
+<p>Once finished:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-la</span> logs/</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> logs/lab08-12345.out                  <span class="co"># use your real job ID</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You should see the output from your <code>echo</code> lines and the Python script.</p>
+</section>
+<section id="watch-a-job-from-start-to-finish-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="watch-a-job-from-start-to-finish-5-min">5. Watch a job from start to finish (5 min)</h3>
+<p>To see all three states in real time, in one terminal window:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">watch</span> <span class="at">-n</span> 1 squeue <span class="at">-u</span> <span class="va">$USER</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Submit a new job in another terminal:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> myjob.slurm</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Watch the state column transition <code>PD</code> → <code>R</code> → (gone). Press <code>Ctrl+C</code> to exit <code>watch</code>.</p>
+</section>
+<section id="use-seff-for-the-post-mortem-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="use-seff-for-the-post-mortem-5-min">6. Use <code>seff</code> for the post-mortem (5 min)</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">seff</span> 12345</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Output looks like:</p>
+<pre><code>Job ID: 12345
+Cluster: unity
+State: COMPLETED (exit code 0)
+Cores: 1
+CPU Utilized: 00:00:23
+CPU Efficiency: 95.83% of 00:00:24 core-walltime
+Job Wall-clock time: 00:00:24
+Memory Utilized: 142.21 MB
+Memory Efficiency: 6.95% of 2.00 GB</code></pre>
+<p>Two efficiency numbers:</p>
+<ul>
+<li><strong>CPU Efficiency</strong> close to 100% = you used all the CPUs you asked for. Lower = you over-asked.</li>
+<li><strong>Memory Efficiency</strong> close to 100% = you used all the memory you asked for. Much lower = you over-asked.</li>
+</ul>
+<p>In this case, memory efficiency is 6.95% — you asked for 2 GB and used 142 MB. For a real job you’d dial <code>--mem</code> down. (You’ll do exactly this in Lab 9.)</p>
+</section>
+<section id="cancel-a-running-job-10-min" class="level3">
+<h3 class="anchored" data-anchor-id="cancel-a-running-job-10-min">7. Cancel a running job (10 min)</h3>
+<p>Now intentionally submit a long job so you can cancel it. Edit <code>hello_slurm.py</code> to <code>time.sleep(600)</code> (10 minutes) instead of 20 seconds. Then:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> myjob.slurm</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Note the job ID</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="ex">squeue</span> <span class="at">-u</span> <span class="va">$USER</span>                          <span class="co"># confirm it's R (or PD, then will be R)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Wait for it to enter <code>R</code> state, then:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">scancel</span> <span class="op">&lt;</span>jobid<span class="op">&gt;</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">squeue</span> <span class="at">-u</span> <span class="va">$USER</span>                          <span class="co"># confirm it's gone (may briefly show CG = completing)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Look at the log to see how it was killed:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> logs/lab08-<span class="op">&lt;</span>jobid<span class="op">&gt;</span>.out</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You should see the start-of-job lines, then a partial output as the process was interrupted.</p>
+</section>
+<section id="optional-set-up---mail-type-for-completion-emails-3-min" class="level3">
+<h3 class="anchored" data-anchor-id="optional-set-up---mail-type-for-completion-emails-3-min">8. (Optional) Set up <code>--mail-type</code> for completion emails (3 min)</h3>
+<p>Add to <code>myjob.slurm</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --mail-type=</span><span class="re">END</span><span class="co">,FAIL</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --mail-user=yourname@osu.edu</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Submit again — when the job finishes (or fails) you’ll get an email. Useful for long-running jobs you don’t want to watch.</p>
+<hr>
+</section>
 </section>
 <section id="deliverables" class="level2">
 <h2 class="anchored" data-anchor-id="deliverables">Deliverables</h2>
+<p>Save to <code>lab08/</code> in your personal repo:</p>
 <ol type="1">
-<li><code>lab08/myjob.slurm</code> — your batch script.</li>
-<li><code>lab08/output.log</code> — copy of the output log from your first successful job.</li>
-<li><code>lab08/seff.txt</code> — output of <code>seff &lt;jobid&gt;</code>.</li>
-<li><code>lab08/reflection.md</code> — 3–5 sentences:
+<li><p><strong><code>lab08/hello_slurm.py</code></strong> — the Python script (with <code>time.sleep(20)</code> version, not the 600).</p></li>
+<li><p><strong><code>lab08/myjob.slurm</code></strong> — your batch script. <strong>Redact</strong> any real OSU email if you added <code>--mail-user</code>.</p></li>
+<li><p><strong><code>lab08/job_log.txt</code></strong> — the contents of <code>logs/lab08-&lt;jobid&gt;.out</code> from a successful run.</p></li>
+<li><p><strong><code>lab08/seff.txt</code></strong> — the output of <code>seff &lt;jobid&gt;</code> for that successful run.</p></li>
+<li><p><strong><code>lab08/cancelled_log.txt</code></strong> — the partial log from your <code>scancel</code>ed job in Task 7.</p></li>
+<li><p><strong><code>lab08/reflection.md</code></strong> — 5–7 sentences answering:</p>
 <ul>
-<li>What <code>seff</code> numbers do you see? Are they good or bad?</li>
-<li>What might you change about <code>--cpus-per-task</code> or <code>--mem</code> next time?</li>
+<li>Looking at your <code>seff</code> output, was your <code>--mem=2G</code> request right-sized? What would you change?</li>
+<li>What’s the difference between <code>--time</code> (walltime) and <code>seff</code>’s “CPU Utilized” time?</li>
+<li>If <code>squeue</code> shows your job as <code>PD</code> with reason <code>(Resources)</code>, what does that mean — and what could you change to start it sooner?</li>
 </ul></li>
 </ol>
 <hr>
@@ -560,23 +693,75 @@ Note
 <section id="self-check" class="level2">
 <h2 class="anchored" data-anchor-id="self-check">Self-check</h2>
 <ul class="task-list">
-<li><label><input type="checkbox">You submitted, monitored, and saw output from a Slurm job</label></li>
-<li><label><input type="checkbox">You can name the four most common Slurm job states (<code>PD</code>, <code>R</code>, <code>CD</code>, <code>F</code>)</label></li>
-<li><label><input type="checkbox">You can read <code>seff</code>’s CPU Efficiency and Memory Efficiency numbers</label></li>
+<li><label><input type="checkbox">You submitted, watched, and saw the output of a Slurm job</label></li>
+<li><label><input type="checkbox">You can name the meanings of <code>PD</code>, <code>R</code>, <code>CG</code>, <code>CD</code>, <code>F</code>, <code>OOM</code>, <code>TO</code></label></li>
+<li><label><input type="checkbox">You can interpret <code>seff</code>’s two efficiency numbers</label></li>
+<li><label><input type="checkbox">You’re comfortable with <code>scancel &lt;jobid&gt;</code> to kill a job</label></li>
 </ul>
 <hr>
+</section>
+<section id="common-issues" class="level2">
+<h2 class="anchored" data-anchor-id="common-issues">Common issues</h2>
+<section id="submitted-batch-job-12345-but-no-output-file-appears" class="level3">
+<h3 class="anchored" data-anchor-id="submitted-batch-job-12345-but-no-output-file-appears">❌ “Submitted batch job 12345” but no output file appears</h3>
+<p>Most likely cause: <code>logs/</code> doesn’t exist, so <code>--output=logs/%x-%j.out</code> couldn’t write. Run <code>mkdir -p logs</code> and resubmit. (Slurm fails silently on this — there’s no error in <code>squeue</code>.)</p>
+</section>
+<section id="the-job-ran-but-python-hello_slurm.py-failed-with-modulenotfounderror-no-module-named-numpy" class="level3">
+<h3 class="anchored" data-anchor-id="the-job-ran-but-python-hello_slurm.py-failed-with-modulenotfounderror-no-module-named-numpy">❌ The job ran but <code>python hello_slurm.py</code> failed with <code>ModuleNotFoundError: No module named 'numpy'</code></h3>
+<p>The mamba env isn’t being activated correctly. Check your script: 1. Is the <code>source ~/miniforge3/etc/profile.d/conda.sh</code> line present? 2. Is <code>mamba activate eslab</code> after it? 3. Is <code>eslab</code> the env you actually want?</p>
+</section>
+<section id="job-dies-with-state-oom-out-of-memory" class="level3">
+<h3 class="anchored" data-anchor-id="job-dies-with-state-oom-out-of-memory">❌ Job dies with state <code>OOM</code> (out of memory)</h3>
+<p>You asked for less memory than the job actually needs. Bump <code>--mem=</code> (e.g.&nbsp;from <code>2G</code> to <code>8G</code> for this lab — but really, <a href="../labs/lab10_diagnostics.html">Lab 10</a> will teach you how to measure rather than guess).</p>
+</section>
+<section id="job-dies-with-state-to-timed-out" class="level3">
+<h3 class="anchored" data-anchor-id="job-dies-with-state-to-timed-out">❌ Job dies with state <code>TO</code> (timed out)</h3>
+<p>You asked for less walltime than the job needs. Bump <code>--time=</code>. For this lab, <code>--time=00:05:00</code> should be plenty.</p>
+</section>
+<section id="squeue-shows-my-job-as-pd-for-a-long-time" class="level3">
+<h3 class="anchored" data-anchor-id="squeue-shows-my-job-as-pd-for-a-long-time">❌ <code>squeue</code> shows my job as <code>PD</code> for a long time</h3>
+<p>The cluster is busy. Read the <strong><code>NODELIST(REASON)</code></strong> column: - <code>(Resources)</code> — waiting for someone else to finish so resources free up - <code>(Priority)</code> — there are higher-priority jobs ahead of you - <code>(QOSMaxJobsPerUserLimit)</code> — you have too many jobs in flight - <code>(AssocGrpJobsLimit)</code> — your account hit a limit</p>
+<p>Most often the answer is “be patient.” Sometimes the answer is “reduce your request so the job fits in more gaps” — that’s the lesson of Lab 9.</p>
+</section>
+<section id="seff-says-job-not-found-in-db" class="level3">
+<h3 class="anchored" data-anchor-id="seff-says-job-not-found-in-db">❌ <code>seff</code> says “Job not found in db”</h3>
+<p>The job is too recent (accounting hasn’t caught up yet — wait a minute) or too old (Slurm purged it). For currently-running jobs, use <code>sstat -j &lt;jobid&gt;</code> instead.</p>
+<hr>
+</section>
 </section>
 <section id="time-estimate" class="level2">
 <h2 class="anchored" data-anchor-id="time-estimate">Time estimate</h2>
-<p>~1 hour, though wait time in the queue is variable.</p>
+<ul>
+<li>Reading: ~30 min</li>
+<li>Tasks: ~45 min (including waiting for jobs to schedule)</li>
+<li>Deliverables: ~10 min</li>
+</ul>
+<p><strong>Total: ~1.5 hours</strong></p>
 <hr>
 </section>
-<section id="extensions" class="level2">
-<h2 class="anchored" data-anchor-id="extensions">Extensions</h2>
-<ul>
-<li>Add <code>--mail-type=END,FAIL</code> and <code>--mail-user=yourname@osu.edu</code> and confirm you get an email when the job finishes.</li>
-<li>Try a job that intentionally fails (e.g.&nbsp;<code>exit 1</code> at the end) — confirm Slurm reports it as <code>FAILED</code>.</li>
-</ul>
+<section id="extensions-optional" class="level2">
+<h2 class="anchored" data-anchor-id="extensions-optional">Extensions (optional)</h2>
+<section id="add-the-diagnostic-vital-signs-block" class="level3">
+<h3 class="anchored" data-anchor-id="add-the-diagnostic-vital-signs-block">Add the diagnostic vital-signs block</h3>
+<p>Take the longer “vital signs” block from <a href="http://buckai-observatory.org/buckai-hpc-handbook/slurm/slurm_best_practices.html#the-diagnostics-wrapper-every-batch-script-should-have">Handbook Best Practices §8</a> and add it to your <code>myjob.slurm</code>. This logs every Slurm env var at the top of every output file — invaluable when you have dozens of past jobs and need to figure out which one used which resources.</p>
+</section>
+<section id="try-sacct-for-richer-accounting-info" class="level3">
+<h3 class="anchored" data-anchor-id="try-sacct-for-richer-accounting-info">Try <code>sacct</code> for richer accounting info</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sacct</span> <span class="at">-j</span> 12345 <span class="at">--format</span><span class="op">=</span>JobID,JobName,State,Elapsed,MaxRSS,ReqMem,CPUTime</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This is what <code>seff</code> is built on top of. Useful for batch-querying many jobs at once.</p>
+</section>
+<section id="submit-a-job-that-depends-on-another" class="level3">
+<h3 class="anchored" data-anchor-id="submit-a-job-that-depends-on-another">Submit a job that depends on another</h3>
+<p>Submit job A, get its ID, then submit job B that won’t start until A finishes successfully:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> myjob.slurm                 <span class="co"># job 12345</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--dependency</span><span class="op">=</span>afterok:12345 followup.slurm</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Useful for multi-stage pipelines (preprocess → train → analyze).</p>
+<hr>
+</section>
+</section>
+<section id="whats-next" class="level2">
+<h2 class="anchored" data-anchor-id="whats-next">What’s next?</h2>
+<p>With basic batch submission under your belt, <strong><a href="../labs/lab09_right_sizing.html">Lab 09 — Right-sizing: the headline lab</a></strong> drives home the most important Slurm skill: asking for the resources you actually need.</p>
 
 
 </section>

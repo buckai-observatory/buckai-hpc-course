@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -414,11 +449,34 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#reading" id="toc-reading" class="nav-link" data-scroll-target="#reading">Reading</a></li>
   <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives">Learning objectives</a></li>
-  <li><a href="#tasks-sketch" id="toc-tasks-sketch" class="nav-link" data-scroll-target="#tasks-sketch">Tasks (sketch)</a></li>
+  <li><a href="#setup-prerequisites" id="toc-setup-prerequisites" class="nav-link" data-scroll-target="#setup-prerequisites">Setup / prerequisites</a></li>
+  <li><a href="#tasks" id="toc-tasks" class="nav-link" data-scroll-target="#tasks">Tasks</a>
+  <ul class="collapse">
+  <li><a href="#set-up-the-lab-directory-3-min" id="toc-set-up-the-lab-directory-3-min" class="nav-link" data-scroll-target="#set-up-the-lab-directory-3-min">1. Set up the lab directory (3 min)</a></li>
+  <li><a href="#write-a-memory-instrumented-python-script-15-min" id="toc-write-a-memory-instrumented-python-script-15-min" class="nav-link" data-scroll-target="#write-a-memory-instrumented-python-script-15-min">2. Write a memory-instrumented Python script (15 min)</a></li>
+  <li><a href="#run-it-interactively-first-10-min" id="toc-run-it-interactively-first-10-min" class="nav-link" data-scroll-target="#run-it-interactively-first-10-min">3. Run it interactively first (10 min)</a></li>
+  <li><a href="#build-your-diagnostic.slurm-template-15-min" id="toc-build-your-diagnostic.slurm-template-15-min" class="nav-link" data-scroll-target="#build-your-diagnostic.slurm-template-15-min">4. Build your <code>diagnostic.slurm</code> template (15 min)</a></li>
+  <li><a href="#use-the-template-for-a-real-submission-10-min" id="toc-use-the-template-for-a-real-submission-10-min" class="nav-link" data-scroll-target="#use-the-template-for-a-real-submission-10-min">5. Use the template for a real submission (10 min)</a></li>
+  <li><a href="#optional-add-real-time-gpu-tracking-5-min-skip-if-you-dont-have-gpu-access" id="toc-optional-add-real-time-gpu-tracking-5-min-skip-if-you-dont-have-gpu-access" class="nav-link" data-scroll-target="#optional-add-real-time-gpu-tracking-5-min-skip-if-you-dont-have-gpu-access">6. (Optional) Add real-time GPU tracking (5 min — skip if you don’t have GPU access)</a></li>
+  </ul></li>
   <li><a href="#deliverables" id="toc-deliverables" class="nav-link" data-scroll-target="#deliverables">Deliverables</a></li>
   <li><a href="#self-check" id="toc-self-check" class="nav-link" data-scroll-target="#self-check">Self-check</a></li>
+  <li><a href="#common-issues" id="toc-common-issues" class="nav-link" data-scroll-target="#common-issues">Common issues</a>
+  <ul class="collapse">
+  <li><a href="#usrbintime--v-not-found-only-the-bash-builtin" id="toc-usrbintime--v-not-found-only-the-bash-builtin" class="nav-link" data-scroll-target="#usrbintime--v-not-found-only-the-bash-builtin">❌ <code>/usr/bin/time -v</code> not found — only the bash builtin</a></li>
+  <li><a href="#psutil-not-installed" id="toc-psutil-not-installed" class="nav-link" data-scroll-target="#psutil-not-installed">❌ <code>psutil</code> not installed</a></li>
+  <li><a href="#the-usrbintime--v-output-goes-to-stderr-and-mixes-with-my-python-output" id="toc-the-usrbintime--v-output-goes-to-stderr-and-mixes-with-my-python-output" class="nav-link" data-scroll-target="#the-usrbintime--v-output-goes-to-stderr-and-mixes-with-my-python-output">❌ The <code>/usr/bin/time -v</code> output goes to stderr and mixes with my Python output</a></li>
+  <li><a href="#psutil-peak-rss-is-much-smaller-than-usrbintime--v-peak-rss" id="toc-psutil-peak-rss-is-much-smaller-than-usrbintime--v-peak-rss" class="nav-link" data-scroll-target="#psutil-peak-rss-is-much-smaller-than-usrbintime--v-peak-rss">❌ <code>psutil</code> peak RSS is much smaller than <code>/usr/bin/time -v</code> peak RSS</a></li>
+  <li><a href="#memory-efficiency-from-seff-is-99-but-the-job-didnt-oom" id="toc-memory-efficiency-from-seff-is-99-but-the-job-didnt-oom" class="nav-link" data-scroll-target="#memory-efficiency-from-seff-is-99-but-the-job-didnt-oom">❌ Memory Efficiency from <code>seff</code> is 99% but the job didn’t OOM</a></li>
+  </ul></li>
   <li><a href="#time-estimate" id="toc-time-estimate" class="nav-link" data-scroll-target="#time-estimate">Time estimate</a></li>
-  <li><a href="#extensions" id="toc-extensions" class="nav-link" data-scroll-target="#extensions">Extensions</a></li>
+  <li><a href="#extensions-optional" id="toc-extensions-optional" class="nav-link" data-scroll-target="#extensions-optional">Extensions (optional)</a>
+  <ul class="collapse">
+  <li><a href="#sample-psutil-periodically-in-a-background-thread" id="toc-sample-psutil-periodically-in-a-background-thread" class="nav-link" data-scroll-target="#sample-psutil-periodically-in-a-background-thread">Sample <code>psutil</code> periodically in a background thread</a></li>
+  <li><a href="#try-memray-for-fancier-profiling" id="toc-try-memray-for-fancier-profiling" class="nav-link" data-scroll-target="#try-memray-for-fancier-profiling">Try <code>memray</code> for fancier profiling</a></li>
+  <li><a href="#use-sstat-for-live-tracking-during-a-running-job" id="toc-use-sstat-for-live-tracking-during-a-running-job" class="nav-link" data-scroll-target="#use-sstat-for-live-tracking-during-a-running-job">Use <code>sstat</code> for live tracking during a running job</a></li>
+  </ul></li>
+  <li><a href="#whats-next" id="toc-whats-next" class="nav-link" data-scroll-target="#whats-next">What’s next?</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -446,81 +504,337 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Status:</strong> stub. The format below is the template for the lab; the prose still needs to be expanded.</p>
-</div>
-</div>
 <section id="goal" class="level1">
 <h1>Goal</h1>
-<p>Instrument a Python script so you can <strong>measure its actual memory and CPU use</strong> instead of guessing, and build a reusable Slurm batch-script template (<code>diagnostic.slurm</code>) that captures these measurements for every future job.</p>
+<p>Stop guessing how much memory and CPU your code needs — <strong>measure it</strong>. By the end of this lab you’ll have:</p>
+<ul>
+<li>A Python script instrumented with <code>psutil</code> so it self-reports memory at every phase</li>
+<li>A Slurm script wrapped in <code>/usr/bin/time -v</code> that reports peak resident memory</li>
+<li>A personal <strong><code>diagnostic.slurm</code> template</strong> you’ll reuse for every batch job for the rest of your research career</li>
+</ul>
+<p>This lab puts a measurement loop around what you did in Lab 09 — instead of guessing-then-correcting, you’ll measure once and right-size on the first try.</p>
 <hr>
 <section id="reading" class="level2">
 <h2 class="anchored" data-anchor-id="reading">Reading</h2>
 <ul>
-<li><a href="http://buckai-observatory.org/buckai-hpc-handbook/slurm/slurm_best_practices.html#how-much-memory-does-my-code-actually-use">Handbook: Slurm Best Practices §5–9</a> — measurement techniques, the diagnostic wrapper, and the seff post-mortem loop.</li>
+<li><strong><a href="http://buckai-observatory.org/buckai-hpc-handbook/slurm/slurm_best_practices.html#how-much-memory-does-my-code-actually-use">Handbook: Slurm Best Practices §5–9</a></strong> — the five measurement techniques, the diagnostic wrapper template, and the <code>seff</code> post-mortem loop.</li>
 </ul>
+<p>Budget ~25 minutes for the reading.</p>
 <hr>
 </section>
 <section id="learning-objectives" class="level2">
 <h2 class="anchored" data-anchor-id="learning-objectives">Learning objectives</h2>
 <ol type="1">
-<li>Wrap a Python invocation in <code>/usr/bin/time -v</code> and find the peak resident set size in the output.</li>
-<li>Instrument Python code with <code>psutil</code> to log memory usage at specific moments.</li>
-<li>Build a <code>diagnostic.slurm</code> template that includes vital-signs logging, thread-count exports, and <code>/usr/bin/time -v</code>.</li>
-<li>Use the resulting log to right-size future submissions.</li>
+<li>Find the <strong>“Maximum resident set size”</strong> line in <code>/usr/bin/time -v</code> output and convert it to GB.</li>
+<li>Instrument Python code with <code>psutil</code> to log memory usage at specific phases.</li>
+<li>Build a reusable <code>diagnostic.slurm</code> template that includes vital-signs logging, thread-count exports, and a <code>/usr/bin/time</code> wrapper.</li>
+<li>Use the resulting log to right-size future submissions on the first try.</li>
 </ol>
 <hr>
 </section>
-<section id="tasks-sketch" class="level2">
-<h2 class="anchored" data-anchor-id="tasks-sketch">Tasks (sketch)</h2>
-<ol type="1">
-<li><strong>Provided code:</strong> <code>mem_intensive.py</code> — a script with three phases (load data, do something, write output) of distinctly different memory footprints.</li>
-<li>Add <code>psutil</code> checkpoints between each phase: print RSS in GB.</li>
-<li>Submit as a Slurm job wrapped in <code>/usr/bin/time -v</code>. Inspect the log: at what phase was memory peak?</li>
-<li>Save the handbook’s diagnostic wrapper as <code>~/templates/diagnostic.slurm</code>.</li>
-<li>Use <code>diagnostic.slurm</code> to re-run <code>mem_intensive.py</code>. Compare the log to the previous one — note the additional information.</li>
-</ol>
+<section id="setup-prerequisites" class="level2">
+<h2 class="anchored" data-anchor-id="setup-prerequisites">Setup / prerequisites</h2>
+<ul>
+<li><strong>Labs 01–09 complete.</strong> In particular, <code>eslab</code> env has <code>psutil</code> installed (it was in the Lab 5 install list).</li>
+</ul>
 <hr>
+</section>
+<section id="tasks" class="level2">
+<h2 class="anchored" data-anchor-id="tasks">Tasks</h2>
+<section id="set-up-the-lab-directory-3-min" class="level3">
+<h3 class="anchored" data-anchor-id="set-up-the-lab-directory-3-min">1. Set up the lab directory (3 min)</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/hpc_practicum</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> lab10 lab10/logs ~/templates</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> lab10</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The <code>~/templates/</code> directory will hold your reusable <code>diagnostic.slurm</code> — a template you’ll copy for new projects from now on.</p>
+</section>
+<section id="write-a-memory-instrumented-python-script-15-min" class="level3">
+<h3 class="anchored" data-anchor-id="write-a-memory-instrumented-python-script-15-min">2. Write a memory-instrumented Python script (15 min)</h3>
+<p>Save as <code>mem_intensive.py</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">mem_intensive.py — a script with three phases of distinctly different memory footprints.</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">Phase 1: load data (medium memory)</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">Phase 2: do something memory-hungry (peak memory)</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">Phase 3: write output (back to small memory)</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> psutil</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> memreport(label, t0):</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Print current RSS for the running process."""</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    rss_gb <span class="op">=</span> psutil.Process(os.getpid()).memory_info().rss <span class="op">/</span> <span class="fl">1e9</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    elapsed <span class="op">=</span> time.time() <span class="op">-</span> t0</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"[</span><span class="sc">{</span>label<span class="sc">:25s}</span><span class="ss">]  RSS: </span><span class="sc">{</span>rss_gb<span class="sc">:6.2f}</span><span class="ss"> GB   at t=</span><span class="sc">{</span>elapsed<span class="sc">:6.1f}</span><span class="ss">s"</span>, flush<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> main():</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    t0 <span class="op">=</span> time.time()</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Started at </span><span class="sc">{</span>time<span class="sc">.</span>strftime(<span class="st">'%Y-%m-</span><span class="sc">%d</span><span class="st"> %H:%M:%S'</span>)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    memreport(<span class="st">"startup"</span>, t0)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ─── Phase 1: load some "data" ────────────────────────────</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Phase 1: allocating a few moderately large arrays..."</span>)</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    A <span class="op">=</span> np.random.randn(<span class="dv">5_000_000</span>, <span class="dv">32</span>).astype(np.float32)       <span class="co"># ~640 MB</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    B <span class="op">=</span> np.random.randn(<span class="dv">5_000_000</span>, <span class="dv">32</span>).astype(np.float32)       <span class="co"># ~640 MB</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    memreport(<span class="st">"after Phase 1 load"</span>, t0)</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ─── Phase 2: deliberately memory-hungry ──────────────────</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Phase 2: computing a large pairwise distance-like matrix..."</span>)</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>    <span class="co"># This intentionally creates a much larger temp array</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    chunk <span class="op">=</span> <span class="dv">5000</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    distances <span class="op">=</span> np.empty((chunk, chunk), dtype<span class="op">=</span>np.float32)</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">0</span>, chunk):</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>        diff <span class="op">=</span> A[i:i<span class="op">+</span><span class="dv">1</span>, :] <span class="op">-</span> B[:chunk, :]                       <span class="co"># (chunk, 32)</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>        distances[i, :] <span class="op">=</span> np.linalg.norm(diff, axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> i <span class="op">==</span> chunk <span class="op">//</span> <span class="dv">4</span>:</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>            memreport(<span class="st">"Phase 2 mid"</span>, t0)</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    memreport(<span class="st">"after Phase 2 compute"</span>, t0)</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ─── Phase 3: write output (release big arrays) ───────────</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Phase 3: writing output, releasing memory..."</span>)</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>    np.save(<span class="st">"distances.npy"</span>, distances)</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>    <span class="kw">del</span> A, B, distances</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>    <span class="im">import</span> gc</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>    gc.collect()</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>    memreport(<span class="st">"after Phase 3 cleanup"</span>, t0)</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Finished at </span><span class="sc">{</span>time<span class="sc">.</span>strftime(<span class="st">'%Y-%m-</span><span class="sc">%d</span><span class="st"> %H:%M:%S'</span>)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Total walltime: </span><span class="sc">{</span>time<span class="sc">.</span>time()<span class="op">-</span>t0<span class="sc">:.1f}</span><span class="ss">s"</span>)</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>    main()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This script’s memory profile is intentionally asymmetric: Phase 2 is the peak. <strong>Most real research scripts have a similar profile — a peak somewhere in the middle, not at the end.</strong> That’s why a single <code>mamba list</code> after the script finishes doesn’t tell you the peak.</p>
+</section>
+<section id="run-it-interactively-first-10-min" class="level3">
+<h3 class="anchored" data-anchor-id="run-it-interactively-first-10-min">3. Run it interactively first (10 min)</h3>
+<p>Use an <code>sinteractive</code> (or <code>livenode</code>) session for this — you don’t want to be debugging on a login node, but you also don’t need a batch job yet.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># In a livenode or sinteractive session:</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">sinteractive</span> <span class="at">-p</span> batch <span class="at">--cpus-per-task</span><span class="op">=</span>2 <span class="at">--mem</span><span class="op">=</span>8G <span class="at">--time</span><span class="op">=</span>01:00:00</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">mamba</span> activate eslab</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/hpc_practicum/lab10</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> mem_intensive.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Read the output. Note:</p>
+<ul>
+<li>Approximate peak RSS (it’s the highest of the <code>[after Phase 2 compute]</code> or <code>[Phase 2 mid]</code> readouts)</li>
+<li>Total walltime</li>
+</ul>
+<p>Now run it again wrapped in <code>/usr/bin/time -v</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">/usr/bin/time</span> <span class="at">-v</span> python mem_intensive.py <span class="dv">2</span><span class="op">&gt;</span> time_output.txt</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> time_output.txt <span class="kw">|</span> <span class="fu">head</span> <span class="at">-25</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Scroll to find the line that says <strong>“Maximum resident set size (kbytes):”</strong>. Convert to GB:</p>
+<pre><code>Maximum resident set size (kbytes): 1234567
+→ 1234567 / 1024 / 1024 ≈ 1.18 GB</code></pre>
+<p>This should roughly match the peak RSS you saw from the <code>psutil</code> checkpoints.</p>
+</section>
+<section id="build-your-diagnostic.slurm-template-15-min" class="level3">
+<h3 class="anchored" data-anchor-id="build-your-diagnostic.slurm-template-15-min">4. Build your <code>diagnostic.slurm</code> template (15 min)</h3>
+<p>Save as <code>~/templates/diagnostic.slurm</code> (a reusable template you’ll copy for future projects). This is your “every batch script” wrapper:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --job-name=CHANGE_ME</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --partition=batch</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --time=CHANGE_ME                  # e.g. 02:00:00</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --cpus-per-task=CHANGE_ME         # e.g. 1, 4, 8</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --mem=CHANGE_ME                   # e.g. 8G, 32G — measured + ~30% headroom</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --output=logs/%x-%j.out</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --mail-type=</span><span class="re">END</span><span class="co">,FAIL</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --mail-user=CHANGE_ME@osu.edu</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="at">-euo</span> pipefail</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="co"># ───────────────────────────────────────────────────────────</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Tell numerical libraries how many threads they may use.</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Without this, NumPy/BLAS/MKL grab every CPU on the node.</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="co"># ───────────────────────────────────────────────────────────</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">OMP_NUM_THREADS</span><span class="op">=</span><span class="va">${SLURM_CPUS_PER_TASK</span><span class="op">:-</span>1<span class="va">}</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">MKL_NUM_THREADS</span><span class="op">=</span><span class="va">${SLURM_CPUS_PER_TASK</span><span class="op">:-</span>1<span class="va">}</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">OPENBLAS_NUM_THREADS</span><span class="op">=</span><span class="va">${SLURM_CPUS_PER_TASK</span><span class="op">:-</span>1<span class="va">}</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">NUMEXPR_NUM_THREADS</span><span class="op">=</span><span class="va">${SLURM_CPUS_PER_TASK</span><span class="op">:-</span>1<span class="va">}</span></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a><span class="co"># ───────────────────────────────────────────────────────────</span></span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Vital signs — recorded at the top of every job's log.</span></span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a><span class="co"># ───────────────────────────────────────────────────────────</span></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"==================== JOB INFO ===================="</span></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Job ID:        </span><span class="va">$SLURM_JOB_ID</span><span class="st">"</span></span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Job name:      </span><span class="va">$SLURM_JOB_NAME</span><span class="st">"</span></span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Partition:     </span><span class="va">$SLURM_JOB_PARTITION</span><span class="st">"</span></span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Node:          </span><span class="va">$(</span><span class="fu">hostname</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"CPUs:          </span><span class="va">$SLURM_CPUS_PER_TASK</span><span class="st">"</span></span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Memory (MB):   </span><span class="va">${SLURM_MEM_PER_NODE</span><span class="op">:-</span><span class="va">${SLURM_MEM_PER_CPU</span><span class="op">:-</span>unset<span class="va">}}</span><span class="st">"</span></span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"GPUs:          </span><span class="va">${SLURM_GPUS</span><span class="op">:-</span><span class="va">${SLURM_JOB_GPUS</span><span class="op">:-</span>none<span class="va">}}</span><span class="st">"</span></span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Working dir:   </span><span class="va">$(</span><span class="bu">pwd</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Started:       </span><span class="va">$(</span><span class="fu">date</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"=================================================="</span></span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a><span class="co"># ───────────────────────────────────────────────────────────</span></span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a><span class="co"># Environment activation</span></span>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a><span class="co"># ───────────────────────────────────────────────────────────</span></span>
+<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ~/miniforge3/etc/profile.d/conda.sh</span>
+<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a><span class="ex">mamba</span> activate eslab</span>
+<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Python:        </span><span class="va">$(</span><span class="fu">which</span> python<span class="va">)</span><span class="st">"</span></span>
+<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-c</span> <span class="st">"import sys; print(f'Python version: {sys.version.split()[0]}')"</span></span>
+<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a><span class="co"># ───────────────────────────────────────────────────────────</span></span>
+<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a><span class="co"># (Optional) GPU usage logger in the background</span></span>
+<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a><span class="co"># ───────────────────────────────────────────────────────────</span></span>
+<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">command</span> <span class="at">-v</span> nvidia-smi <span class="op">&amp;&gt;</span> /dev/null<span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a>    <span class="kw">(</span></span>
+<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a>      <span class="cf">while</span> <span class="fu">sleep</span> 30<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a>        <span class="bu">echo</span> <span class="st">"--- </span><span class="va">$(</span><span class="fu">date</span> <span class="st">'+%H:%M:%S'</span><span class="va">)</span><span class="st"> ---"</span></span>
+<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>        <span class="ex">nvidia-smi</span> <span class="at">--query-gpu</span><span class="op">=</span>utilization.gpu,memory.used,memory.total <span class="at">--format</span><span class="op">=</span>csv,noheader</span>
+<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a>      <span class="cf">done</span></span>
+<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a>    <span class="kw">)</span> <span class="op">&gt;</span> <span class="st">"logs/gpu-</span><span class="va">${SLURM_JOB_ID}</span><span class="st">.log"</span> <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span> <span class="kw">&amp;</span></span>
+<span id="cb6-56"><a href="#cb6-56" aria-hidden="true" tabindex="-1"></a>    <span class="va">GPU_LOGGER_PID</span><span class="op">=</span><span class="va">$!</span></span>
+<span id="cb6-57"><a href="#cb6-57" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span>
+<span id="cb6-58"><a href="#cb6-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-59"><a href="#cb6-59" aria-hidden="true" tabindex="-1"></a><span class="co"># ───────────────────────────────────────────────────────────</span></span>
+<span id="cb6-60"><a href="#cb6-60" aria-hidden="true" tabindex="-1"></a><span class="co"># ACTUAL WORK — replace this line for each new project.</span></span>
+<span id="cb6-61"><a href="#cb6-61" aria-hidden="true" tabindex="-1"></a><span class="co"># /usr/bin/time -v captures the peak RSS for right-sizing later.</span></span>
+<span id="cb6-62"><a href="#cb6-62" aria-hidden="true" tabindex="-1"></a><span class="co"># ───────────────────────────────────────────────────────────</span></span>
+<span id="cb6-63"><a href="#cb6-63" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"===================== WORK ======================="</span></span>
+<span id="cb6-64"><a href="#cb6-64" aria-hidden="true" tabindex="-1"></a><span class="ex">/usr/bin/time</span> <span class="at">-v</span> python mem_intensive.py</span>
+<span id="cb6-65"><a href="#cb6-65" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"=================================================="</span></span>
+<span id="cb6-66"><a href="#cb6-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-67"><a href="#cb6-67" aria-hidden="true" tabindex="-1"></a><span class="co"># Clean up background logger</span></span>
+<span id="cb6-68"><a href="#cb6-68" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="bu">[</span> <span class="ot">-n</span> <span class="st">"</span><span class="va">${GPU_LOGGER_PID</span><span class="op">:-</span><span class="va">}</span><span class="st">"</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb6-69"><a href="#cb6-69" aria-hidden="true" tabindex="-1"></a>    <span class="bu">kill</span> <span class="va">$GPU_LOGGER_PID</span> <span class="dv">2</span><span class="op">&gt;</span>/dev/null <span class="kw">||</span> <span class="fu">true</span></span>
+<span id="cb6-70"><a href="#cb6-70" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span>
+<span id="cb6-71"><a href="#cb6-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-72"><a href="#cb6-72" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Finished:      </span><span class="va">$(</span><span class="fu">date</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb6-73"><a href="#cb6-73" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">""</span></span>
+<span id="cb6-74"><a href="#cb6-74" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Run 'seff </span><span class="va">$SLURM_JOB_ID</span><span class="st">' after the job's epilog completes"</span></span>
+<span id="cb6-75"><a href="#cb6-75" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"for a one-page efficiency report (CPU% and Memory%)."</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This is your <strong>drop-in template</strong>. For each new project, copy it to that project’s directory and replace the four <code>CHANGE_ME</code> placeholders + the <code>python</code> line at the bottom.</p>
+</section>
+<section id="use-the-template-for-a-real-submission-10-min" class="level3">
+<h3 class="anchored" data-anchor-id="use-the-template-for-a-real-submission-10-min">5. Use the template for a real submission (10 min)</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> ~/templates/diagnostic.slurm ~/hpc_practicum/lab10/mem.slurm</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/hpc_practicum/lab10</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Edit <code>mem.slurm</code>: - <code>--job-name=lab10_mem</code> - <code>--time=00:30:00</code> (more than enough for this script) - <code>--cpus-per-task=1</code> (the script is mostly single-threaded NumPy) - <code>--mem=4G</code> (your interactive measurement said peak ~1 GB; safety margin to 4G) - <code>--mail-user=yourname@osu.edu</code></p>
+<p>Submit:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> mem.slurm</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>When it finishes, examine the log:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> logs/lab10_mem-<span class="op">&lt;</span>jobid<span class="op">&gt;</span>.out <span class="kw">|</span> <span class="fu">head</span> <span class="at">-40</span>            <span class="co"># vital-signs block</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-A</span> 30 <span class="st">"Command being timed"</span> logs/lab10_mem-<span class="op">&lt;</span>jobid<span class="op">&gt;</span>.out <span class="kw">|</span> <span class="fu">head</span> <span class="at">-35</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="ex">seff</span> <span class="op">&lt;</span>jobid<span class="op">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In the <code>/usr/bin/time -v</code> output, find: - <strong>Maximum resident set size (kbytes):</strong> — convert to GB - <strong>Elapsed (wall clock) time</strong> — actual runtime</p>
+<p>In <code>seff</code>: - <strong>Memory Efficiency</strong> — should be reasonable (&gt;25%, ideally &gt;50%) if you chose <code>--mem=4G</code> correctly</p>
+</section>
+<section id="optional-add-real-time-gpu-tracking-5-min-skip-if-you-dont-have-gpu-access" class="level3">
+<h3 class="anchored" data-anchor-id="optional-add-real-time-gpu-tracking-5-min-skip-if-you-dont-have-gpu-access">6. (Optional) Add real-time GPU tracking (5 min — skip if you don’t have GPU access)</h3>
+<p>The template already includes the GPU-usage logger (Section 4). If you ran a GPU job, you’d find <code>logs/gpu-&lt;jobid&gt;.log</code> with <code>nvidia-smi</code> samples every 30 seconds. You’ll use this in Lab 12.</p>
+<hr>
+</section>
 </section>
 <section id="deliverables" class="level2">
 <h2 class="anchored" data-anchor-id="deliverables">Deliverables</h2>
+<p>Save to <code>lab10/</code> in your personal repo:</p>
 <ol type="1">
-<li><code>lab10/mem_intensive_instrumented.py</code> — your annotated version with <code>psutil</code> checkpoints.</li>
-<li><code>lab10/diagnostic.slurm</code> — your personal batch template.</li>
-<li><code>lab10/job_log.txt</code> — the full Slurm output log, showing both <code>psutil</code> checkpoints and <code>/usr/bin/time -v</code> summary.</li>
-<li><code>lab10/right_sized.md</code> — based on what you observed, what <code>--mem</code> and <code>--cpus-per-task</code> would you use for this job?</li>
+<li><p><strong><code>lab10/mem_intensive.py</code></strong> — the instrumented script from Task 2.</p></li>
+<li><p><strong><code>lab10/diagnostic.slurm</code></strong> — a copy of your template (the one in <code>~/templates/diagnostic.slurm</code>). Redact any real email if you have <code>--mail-user</code>.</p></li>
+<li><p><strong><code>lab10/mem.slurm</code></strong> — the project-specific version you used in Task 5.</p></li>
+<li><p><strong><code>lab10/job_log.txt</code></strong> — the full log from your real Slurm submission. Should include:</p>
+<ul>
+<li>Vital-signs block at the top</li>
+<li>All four <code>psutil</code> checkpoints</li>
+<li>The <code>/usr/bin/time -v</code> output block (with peak RSS in kbytes)</li>
+</ul></li>
+<li><p><strong><code>lab10/right_sized.md</code></strong> — a short writeup:</p>
+<ul>
+<li>What was the peak RSS reported by <code>/usr/bin/time -v</code>? (Convert to GB.)</li>
+<li>What was Memory Efficiency from <code>seff</code>?</li>
+<li>If you ran this 100 times in production, what <code>--mem</code> would you settle on, and why?</li>
+</ul></li>
 </ol>
 <hr>
 </section>
 <section id="self-check" class="level2">
 <h2 class="anchored" data-anchor-id="self-check">Self-check</h2>
 <ul class="task-list">
-<li><label><input type="checkbox">You can find “Maximum resident set size” in <code>/usr/bin/time -v</code> output and convert it to GB</label></li>
-<li><label><input type="checkbox">Your <code>diagnostic.slurm</code> includes thread-count env exports (<code>OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK</code>, etc.)</label></li>
-<li><label><input type="checkbox">You used your template for a real job and got useful diagnostic output</label></li>
+<li><label><input type="checkbox">You can find “Maximum resident set size” in <code>/usr/bin/time -v</code> output and convert kbytes to GB without help</label></li>
+<li><label><input type="checkbox">Your <code>diagnostic.slurm</code> template exports <code>OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK</code> etc.</label></li>
+<li><label><input type="checkbox">You used the template for a real job and got useful diagnostic output</label></li>
+<li><label><input type="checkbox">Your <code>psutil</code> checkpoints’ peak roughly agrees with <code>/usr/bin/time -v</code>’s peak RSS</label></li>
 </ul>
 <hr>
+</section>
+<section id="common-issues" class="level2">
+<h2 class="anchored" data-anchor-id="common-issues">Common issues</h2>
+<section id="usrbintime--v-not-found-only-the-bash-builtin" class="level3">
+<h3 class="anchored" data-anchor-id="usrbintime--v-not-found-only-the-bash-builtin">❌ <code>/usr/bin/time -v</code> not found — only the bash builtin</h3>
+<p>On Unity it should be there as <code>/usr/bin/time</code>. If not, install via:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mamba</span> install <span class="at">-n</span> eslab time</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>…or use the explicit path <code>/usr/bin/time -v</code> (don’t use the bash builtin <code>time</code>, which doesn’t have <code>-v</code>).</p>
+</section>
+<section id="psutil-not-installed" class="level3">
+<h3 class="anchored" data-anchor-id="psutil-not-installed">❌ <code>psutil</code> not installed</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mamba</span> activate eslab</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ex">mamba</span> install psutil</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If you skipped <code>psutil</code> in Lab 5, add it now.</p>
+</section>
+<section id="the-usrbintime--v-output-goes-to-stderr-and-mixes-with-my-python-output" class="level3">
+<h3 class="anchored" data-anchor-id="the-usrbintime--v-output-goes-to-stderr-and-mixes-with-my-python-output">❌ The <code>/usr/bin/time -v</code> output goes to stderr and mixes with my Python output</h3>
+<p>That’s normal — <code>/usr/bin/time -v</code> writes to stderr. Slurm captures both stdout and stderr into your <code>--output=</code> file, so it all ends up in the log. To split them in a more advanced setup, use <code>--output=</code> and <code>--error=</code> to separate files.</p>
+</section>
+<section id="psutil-peak-rss-is-much-smaller-than-usrbintime--v-peak-rss" class="level3">
+<h3 class="anchored" data-anchor-id="psutil-peak-rss-is-much-smaller-than-usrbintime--v-peak-rss">❌ <code>psutil</code> peak RSS is much smaller than <code>/usr/bin/time -v</code> peak RSS</h3>
+<p>That can happen if your code allocates and quickly releases memory between the psutil checkpoints. <code>/usr/bin/time -v</code> captures the all-time peak; <code>psutil</code> only captures what was alive when you called it. To improve, add more checkpoints, or sample <code>psutil</code> periodically in a background thread.</p>
+</section>
+<section id="memory-efficiency-from-seff-is-99-but-the-job-didnt-oom" class="level3">
+<h3 class="anchored" data-anchor-id="memory-efficiency-from-seff-is-99-but-the-job-didnt-oom">❌ Memory Efficiency from <code>seff</code> is 99% but the job didn’t OOM</h3>
+<p>Slurm rounds reservations to discrete sizes. If you asked for 4G but the actual node-side reservation was 4096 MiB and your peak was 4080 MiB, you’re at 99% — fine, no kill. If you’d asked for 5G you’d be at ~80% — pick the level you want.</p>
+<hr>
+</section>
 </section>
 <section id="time-estimate" class="level2">
 <h2 class="anchored" data-anchor-id="time-estimate">Time estimate</h2>
-<p>~1 hour.</p>
+<ul>
+<li>Reading: ~25 min</li>
+<li>Tasks: ~50 min (mostly running things and reading their output)</li>
+<li>Deliverables: ~15 min</li>
+</ul>
+<p><strong>Total: ~1.5 hours</strong></p>
 <hr>
 </section>
-<section id="extensions" class="level2">
-<h2 class="anchored" data-anchor-id="extensions">Extensions</h2>
-<ul>
-<li>Add a background <code>nvidia-smi</code> logger to <code>diagnostic.slurm</code> (Handbook §8) for future GPU jobs.</li>
-<li>Extend the <code>psutil</code> instrumentation to track CPU% and disk I/O.</li>
-</ul>
+<section id="extensions-optional" class="level2">
+<h2 class="anchored" data-anchor-id="extensions-optional">Extensions (optional)</h2>
+<section id="sample-psutil-periodically-in-a-background-thread" class="level3">
+<h3 class="anchored" data-anchor-id="sample-psutil-periodically-in-a-background-thread">Sample <code>psutil</code> periodically in a background thread</h3>
+<p>For better continuous tracking, set up a sampler:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> threading, time, psutil, os</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> memlog(interval<span class="op">=</span><span class="dv">5</span>):</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    proc <span class="op">=</span> psutil.Process(os.getpid())</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="va">True</span>:</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>        rss_gb <span class="op">=</span> proc.memory_info().rss <span class="op">/</span> <span class="fl">1e9</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"[bg-sampler]  RSS: </span><span class="sc">{</span>rss_gb<span class="sc">:.2f}</span><span class="ss"> GB  at </span><span class="sc">{</span>time<span class="sc">.</span>strftime(<span class="st">'%H:%M:%S'</span>)<span class="sc">}</span><span class="ss">"</span>, flush<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>        time.sleep(interval)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>threading.Thread(target<span class="op">=</span>memlog, daemon<span class="op">=</span><span class="va">True</span>).start()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This logs memory every 5 seconds throughout the run, without needing to scatter manual checkpoints.</p>
+</section>
+<section id="try-memray-for-fancier-profiling" class="level3">
+<h3 class="anchored" data-anchor-id="try-memray-for-fancier-profiling">Try <code>memray</code> for fancier profiling</h3>
+<p><a href="https://bloomberg.github.io/memray/"><code>memray</code></a> is a more powerful memory profiler. Install with <code>mamba install -c conda-forge memray</code>, then:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">memray</span> run <span class="at">--output</span> mem.bin python mem_intensive.py</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">memray</span> flamegraph mem.bin</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Produces an HTML flamegraph showing where memory accumulates by call site.</p>
+</section>
+<section id="use-sstat-for-live-tracking-during-a-running-job" class="level3">
+<h3 class="anchored" data-anchor-id="use-sstat-for-live-tracking-during-a-running-job">Use <code>sstat</code> for live tracking during a running job</h3>
+<p>While a Slurm job is in <code>R</code> state:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sstat</span> <span class="at">-j</span> <span class="op">&lt;</span>jobid<span class="op">&gt;</span> --format=JobID,MaxRSS,AveRSS,MaxVMSize</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Returns the current max-resident-set-size live. Useful for catching a job that’s about to OOM before it dies.</p>
+<hr>
+</section>
+</section>
+<section id="whats-next" class="level2">
+<h2 class="anchored" data-anchor-id="whats-next">What’s next?</h2>
+<p>You can now measure resources. <strong><a href="../labs/lab11_job_arrays.html">Lab 11 — Job arrays for many independent tasks</a></strong> scales the same techniques to processing many input files in parallel via a single submission.</p>
 
 
 </section>

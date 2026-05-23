@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -414,11 +449,34 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#reading" id="toc-reading" class="nav-link" data-scroll-target="#reading">Reading</a></li>
   <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives">Learning objectives</a></li>
-  <li><a href="#tasks-sketch" id="toc-tasks-sketch" class="nav-link" data-scroll-target="#tasks-sketch">Tasks (sketch)</a></li>
+  <li><a href="#setup-prerequisites" id="toc-setup-prerequisites" class="nav-link" data-scroll-target="#setup-prerequisites">Setup / prerequisites</a></li>
+  <li><a href="#tasks" id="toc-tasks" class="nav-link" data-scroll-target="#tasks">Tasks</a>
+  <ul class="collapse">
+  <li><a href="#set-up-the-lab-directory-and-create-input-data-10-min" id="toc-set-up-the-lab-directory-and-create-input-data-10-min" class="nav-link" data-scroll-target="#set-up-the-lab-directory-and-create-input-data-10-min">1. Set up the lab directory and create input data (10 min)</a></li>
+  <li><a href="#write-the-per-file-processing-script-10-min" id="toc-write-the-per-file-processing-script-10-min" class="nav-link" data-scroll-target="#write-the-per-file-processing-script-10-min">2. Write the per-file processing script (10 min)</a></li>
+  <li><a href="#write-the-slurm-array-script-15-min" id="toc-write-the-slurm-array-script-15-min" class="nav-link" data-scroll-target="#write-the-slurm-array-script-15-min">3. Write the Slurm array script (15 min)</a></li>
+  <li><a href="#submit-and-monitor-15-min" id="toc-submit-and-monitor-15-min" class="nav-link" data-scroll-target="#submit-and-monitor-15-min">4. Submit and monitor (15 min)</a></li>
+  <li><a href="#aggregate-the-results-5-min" id="toc-aggregate-the-results-5-min" class="nav-link" data-scroll-target="#aggregate-the-results-5-min">5. Aggregate the results (5 min)</a></li>
+  <li><a href="#inspect-efficiency-for-one-task-3-min" id="toc-inspect-efficiency-for-one-task-3-min" class="nav-link" data-scroll-target="#inspect-efficiency-for-one-task-3-min">6. Inspect efficiency for one task (3 min)</a></li>
+  </ul></li>
   <li><a href="#deliverables" id="toc-deliverables" class="nav-link" data-scroll-target="#deliverables">Deliverables</a></li>
   <li><a href="#self-check" id="toc-self-check" class="nav-link" data-scroll-target="#self-check">Self-check</a></li>
+  <li><a href="#common-issues" id="toc-common-issues" class="nav-link" data-scroll-target="#common-issues">Common issues</a>
+  <ul class="collapse">
+  <li><a href="#some-output-files-are-missing" id="toc-some-output-files-are-missing" class="nav-link" data-scroll-target="#some-output-files-are-missing">❌ Some output files are missing</a></li>
+  <li><a href="#all-20-tasks-ran-simultaneously-no-concurrency-cap-honored" id="toc-all-20-tasks-ran-simultaneously-no-concurrency-cap-honored" class="nav-link" data-scroll-target="#all-20-tasks-ran-simultaneously-no-concurrency-cap-honored">❌ All 20 tasks ran simultaneously (no concurrency cap honored)</a></li>
+  <li><a href="#maximum-array-size-exceeded" id="toc-maximum-array-size-exceeded" class="nav-link" data-scroll-target="#maximum-array-size-exceeded">❌ “Maximum array size exceeded”</a></li>
+  <li><a href="#squeue-is-unreadable-with-many-array-tasks" id="toc-squeue-is-unreadable-with-many-array-tasks" class="nav-link" data-scroll-target="#squeue-is-unreadable-with-many-array-tasks">❌ <code>squeue</code> is unreadable with many array tasks</a></li>
+  <li><a href="#one-task-fails-and-i-want-to-rerun-just-it" id="toc-one-task-fails-and-i-want-to-rerun-just-it" class="nav-link" data-scroll-target="#one-task-fails-and-i-want-to-rerun-just-it">❌ One task fails and I want to rerun just it</a></li>
+  </ul></li>
   <li><a href="#time-estimate" id="toc-time-estimate" class="nav-link" data-scroll-target="#time-estimate">Time estimate</a></li>
-  <li><a href="#extensions" id="toc-extensions" class="nav-link" data-scroll-target="#extensions">Extensions</a></li>
+  <li><a href="#extensions-optional" id="toc-extensions-optional" class="nav-link" data-scroll-target="#extensions-optional">Extensions (optional)</a>
+  <ul class="collapse">
+  <li><a href="#add-a-follow-up-job-that-aggregates-after-the-array-completes" id="toc-add-a-follow-up-job-that-aggregates-after-the-array-completes" class="nav-link" data-scroll-target="#add-a-follow-up-job-that-aggregates-after-the-array-completes">Add a “follow-up” job that aggregates after the array completes</a></li>
+  <li><a href="#compute-the-speedup" id="toc-compute-the-speedup" class="nav-link" data-scroll-target="#compute-the-speedup">Compute the speedup</a></li>
+  <li><a href="#use-srun-inside-an-array-task" id="toc-use-srun-inside-an-array-task" class="nav-link" data-scroll-target="#use-srun-inside-an-array-task">Use <code>srun</code> <em>inside</em> an array task</a></li>
+  </ul></li>
+  <li><a href="#whats-next" id="toc-whats-next" class="nav-link" data-scroll-target="#whats-next">What’s next?</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -446,83 +504,309 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Status:</strong> stub. The format below is the template for the lab; the prose still needs to be expanded.</p>
-</div>
-</div>
 <section id="goal" class="level1">
 <h1>Goal</h1>
-<p>Process <strong>many similar inputs</strong> in parallel with a single Slurm submission using a <strong>job array</strong>, instead of writing a loop that submits one job per file (which is bad-citizen behavior on the cluster).</p>
+<p>Process <strong>many similar inputs</strong> in parallel through a single Slurm submission, using a <strong>job array</strong> — instead of writing a bash loop that submits 20 separate jobs (which is bad-citizen behavior on the cluster, and a hassle to debug).</p>
+<p>By the end of this lab you’ll have processed 20 input files in parallel from one <code>sbatch</code> call, with a sensible concurrent-tasks cap so you don’t monopolize a queue.</p>
 <hr>
 <section id="reading" class="level2">
 <h2 class="anchored" data-anchor-id="reading">Reading</h2>
 <ul>
-<li><a href="http://buckai-observatory.org/buckai-hpc-handbook/slurm/slurm_cpu_templates.html#job-arrays-many-similar-tasks">Handbook: CPU Templates §4</a> — the job-array template and its explanation.</li>
+<li><strong><a href="http://buckai-observatory.org/buckai-hpc-handbook/slurm/slurm_cpu_templates.html#job-arrays-many-similar-tasks">Handbook: CPU Templates §4 — Job Arrays — Many Similar Tasks</a></strong> — the template and explanation.</li>
 </ul>
+<p>Budget ~15 minutes for the reading.</p>
 <hr>
 </section>
 <section id="learning-objectives" class="level2">
 <h2 class="anchored" data-anchor-id="learning-objectives">Learning objectives</h2>
 <ol type="1">
-<li>Write a Slurm array job with <code>--array=0-N</code> and an index-into-files pattern.</li>
-<li>Use the <code>%A_%a</code> output naming scheme to keep array logs distinguishable.</li>
-<li>Cap the number of concurrent tasks with <code>%K</code> syntax (<code>--array=0-99%20</code>) — and explain why this matters on a shared cluster.</li>
-<li>Confirm completion across all array tasks at once.</li>
+<li>Write a Slurm array job using <code>--array=A-B</code> and the <code>$SLURM_ARRAY_TASK_ID</code> variable.</li>
+<li>Use the <code>%A_%a</code> output-file naming so each task gets its own log.</li>
+<li>Cap the number of concurrent tasks with <code>--array=A-B%K</code> and explain why this matters.</li>
+<li>Aggregate results across many array tasks into one summary.</li>
 </ol>
 <hr>
 </section>
-<section id="tasks-sketch" class="level2">
-<h2 class="anchored" data-anchor-id="tasks-sketch">Tasks (sketch)</h2>
-<ol type="1">
-<li><strong>Provided:</strong> a directory <code>~/lab11_data/</code> with 20 CSV files of varying sizes.</li>
-<li>Write <code>process_one.py</code> that takes one filename as argument and produces one output file (e.g.&nbsp;summary statistics).</li>
-<li>Write <code>process_array.slurm</code> using a job-array pattern: map <code>$SLURM_ARRAY_TASK_ID</code> → one of the 20 files, run <code>process_one.py</code> on it.</li>
-<li>Use <code>--array=0-19%5</code> to cap concurrent tasks at 5.</li>
-<li>Submit, watch <code>squeue -u $USER</code> show many tasks (<code>12345_0</code>, <code>12345_1</code>, …).</li>
-<li>Verify all 20 output files exist.</li>
-</ol>
+<section id="setup-prerequisites" class="level2">
+<h2 class="anchored" data-anchor-id="setup-prerequisites">Setup / prerequisites</h2>
+<ul>
+<li><strong>Labs 01–10 complete.</strong> In particular, you should have the <code>diagnostic.slurm</code> template from Lab 10 — we’ll start from that.</li>
+</ul>
 <hr>
+</section>
+<section id="tasks" class="level2">
+<h2 class="anchored" data-anchor-id="tasks">Tasks</h2>
+<section id="set-up-the-lab-directory-and-create-input-data-10-min" class="level3">
+<h3 class="anchored" data-anchor-id="set-up-the-lab-directory-and-create-input-data-10-min">1. Set up the lab directory and create input data (10 min)</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/hpc_practicum</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> lab11/<span class="dt">{inputs</span><span class="op">,</span><span class="dt">outputs</span><span class="op">,</span><span class="dt">logs}</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> lab11</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Create 20 fake input CSV files to process. Save as <code>make_inputs.py</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""Generate 20 fake input CSVs of varying size."""</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>os.makedirs(<span class="st">"inputs"</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">42</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">20</span>):</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    n_rows <span class="op">=</span> rng.integers(low<span class="op">=</span><span class="dv">5_000</span>, high<span class="op">=</span><span class="dv">50_000</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>        <span class="st">"x"</span>: rng.normal(loc<span class="op">=</span>i, scale<span class="op">=</span><span class="fl">2.0</span>, size<span class="op">=</span>n_rows),</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">"y"</span>: rng.normal(loc<span class="op">=</span><span class="dv">0</span>, scale<span class="op">=</span><span class="fl">1.0</span>, size<span class="op">=</span>n_rows),</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">"category"</span>: rng.choice([<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>], size<span class="op">=</span>n_rows),</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    df.to_csv(<span class="ss">f"inputs/input_</span><span class="sc">{</span>i<span class="sc">:02d}</span><span class="ss">.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"input_</span><span class="sc">{</span>i<span class="sc">:02d}</span><span class="ss">.csv: </span><span class="sc">{</span>n_rows<span class="sc">}</span><span class="ss"> rows"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Run it:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mamba</span> activate eslab</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> make_inputs.py</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> inputs/ <span class="kw">|</span> <span class="fu">head</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You should see <code>input_00.csv</code> through <code>input_19.csv</code>.</p>
+</section>
+<section id="write-the-per-file-processing-script-10-min" class="level3">
+<h3 class="anchored" data-anchor-id="write-the-per-file-processing-script-10-min">2. Write the per-file processing script (10 min)</h3>
+<p>Save as <code>process_one.py</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">process_one.py — process one input file. Run as: python process_one.py inputs/input_XX.csv</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys, os, time</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> main(input_path):</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    t0 <span class="op">=</span> time.time()</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    name <span class="op">=</span> os.path.basename(input_path).replace(<span class="st">".csv"</span>, <span class="st">""</span>)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"[</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">] starting at </span><span class="sc">{</span>time<span class="sc">.</span>strftime(<span class="st">'%H:%M:%S'</span>)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> pd.read_csv(input_path)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"[</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">] loaded </span><span class="sc">{</span><span class="bu">len</span>(df)<span class="sc">}</span><span class="ss"> rows"</span>)</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    summary <span class="op">=</span> df.groupby(<span class="st">"category"</span>).agg(</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>        x_mean<span class="op">=</span>(<span class="st">"x"</span>, <span class="st">"mean"</span>),</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>        x_std<span class="op">=</span>(<span class="st">"x"</span>, <span class="st">"std"</span>),</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>        y_mean<span class="op">=</span>(<span class="st">"y"</span>, <span class="st">"mean"</span>),</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>        y_std<span class="op">=</span>(<span class="st">"y"</span>, <span class="st">"std"</span>),</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>        n<span class="op">=</span>(<span class="st">"x"</span>, <span class="st">"size"</span>),</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    ).reset_index()</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    out_path <span class="op">=</span> <span class="ss">f"outputs/</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">_summary.csv"</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>    summary.to_csv(out_path, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"[</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">] wrote </span><span class="sc">{</span>out_path<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"[</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">] finished in </span><span class="sc">{</span>time<span class="sc">.</span>time()<span class="op">-</span>t0<span class="sc">:.2f}</span><span class="ss">s"</span>)</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(sys.argv) <span class="op">!=</span> <span class="dv">2</span>:</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>        sys.exit(<span class="st">"Usage: python process_one.py &lt;input.csv&gt;"</span>)</span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>    main(sys.argv[<span class="dv">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Test it on one file before scaling up:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> process_one.py inputs/input_00.csv</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> outputs/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You should see <code>outputs/input_00_summary.csv</code> with 3 rows (one per category).</p>
+</section>
+<section id="write-the-slurm-array-script-15-min" class="level3">
+<h3 class="anchored" data-anchor-id="write-the-slurm-array-script-15-min">3. Write the Slurm array script (15 min)</h3>
+<p>Save as <code>process_array.slurm</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --job-name=lab11_array</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --partition=batch</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --time=00:10:00                   # per task</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --cpus-per-task=1</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --mem=2G</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --output=logs/%x-%A_%a.out        # %A=array master, %a=task index</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --array=0-19%5                    # 20 tasks (IDs 0..19), max 5 running at once</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="at">-euo</span> pipefail</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">OMP_NUM_THREADS</span><span class="op">=</span><span class="va">$SLURM_CPUS_PER_TASK</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">MKL_NUM_THREADS</span><span class="op">=</span><span class="va">$SLURM_CPUS_PER_TASK</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"=== ARRAY TASK INFO ==="</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Array master: </span><span class="va">$SLURM_ARRAY_JOB_ID</span><span class="st">"</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"This task:    </span><span class="va">$SLURM_ARRAY_TASK_ID</span><span class="st"> of </span><span class="va">$SLURM_ARRAY_TASK_COUNT</span><span class="st">"</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Node:         </span><span class="va">$(</span><span class="fu">hostname</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Start:        </span><span class="va">$(</span><span class="fu">date</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"======================="</span></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ~/miniforge3/etc/profile.d/conda.sh</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a><span class="ex">mamba</span> activate eslab</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Map the array index to one of our 20 input files.</span></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a><span class="co"># `printf` zero-pads to two digits (00, 01, ..., 19).</span></span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a><span class="va">INPUT_FILE</span><span class="op">=</span><span class="va">$(</span><span class="bu">printf</span> <span class="st">"inputs/input_%02d.csv"</span> <span class="va">$SLURM_ARRAY_TASK_ID)</span></span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Processing:   </span><span class="va">$INPUT_FILE</span><span class="st">"</span></span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a><span class="ex">/usr/bin/time</span> <span class="at">-v</span> python process_one.py <span class="st">"</span><span class="va">$INPUT_FILE</span><span class="st">"</span></span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"End:          </span><span class="va">$(</span><span class="fu">date</span><span class="va">)</span><span class="st">"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A few things worth understanding before you submit:</p>
+<ul>
+<li><strong><code>--array=0-19</code></strong> runs 20 tasks total, with <code>$SLURM_ARRAY_TASK_ID</code> set to 0, 1, 2, …, 19 inside each.</li>
+<li><strong><code>%5</code></strong> caps concurrency at 5: at any moment, only 5 of the 20 tasks are running. The other 15 are queued. This is <strong>critical</strong> behavior — without it, you’d potentially try to run all 20 simultaneously, which:
+<ul>
+<li>Is rude on a busy cluster (you grab 20 slots; everyone else waits)</li>
+<li>Can hit per-user job limits and fail</li>
+<li>Doesn’t actually speed up your work much if each task only uses 1 CPU anyway</li>
+</ul></li>
+<li><strong><code>--output=logs/%x-%A_%a.out</code></strong> produces one log file per task: <code>logs/lab11_array-12345_0.out</code>, <code>_1</code>, …, <code>_19</code>. Without this, all tasks would clobber the same log file.</li>
+</ul>
+</section>
+<section id="submit-and-monitor-15-min" class="level3">
+<h3 class="anchored" data-anchor-id="submit-and-monitor-15-min">4. Submit and monitor (15 min)</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> process_array.slurm</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Submitted batch job 12345</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Watch the queue:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">squeue</span> <span class="at">-u</span> <span class="va">$USER</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You should see entries like:</p>
+<pre><code>JOBID         PARTITION  NAME          USER         ST  TIME  ...
+12345_[5-19]  batch      lab11_array   yourname.##  PD  0:00
+12345_0       batch      lab11_array   yourname.##  R   0:23
+12345_1       batch      lab11_array   yourname.##  R   0:23
+12345_2       batch      lab11_array   yourname.##  R   0:23
+12345_3       batch      lab11_array   yourname.##  R   0:23
+12345_4       batch      lab11_array   yourname.##  R   0:23</code></pre>
+<p>5 running, 15 pending. As the running ones finish, the next 5 enter <code>R</code> state. Wait until all 20 are done.</p>
+<p>Check the output:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> outputs/             <span class="co"># should see 20 *_summary.csv files</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> logs/                <span class="co"># should see 20 *.out files</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="aggregate-the-results-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="aggregate-the-results-5-min">5. Aggregate the results (5 min)</h3>
+<p>Save as <code>aggregate.py</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""Concatenate all per-input summaries into one CSV."""</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> glob, pandas <span class="im">as</span> pd</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>paths <span class="op">=</span> <span class="bu">sorted</span>(glob.glob(<span class="st">"outputs/input_*_summary.csv"</span>))</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Found </span><span class="sc">{</span><span class="bu">len</span>(paths)<span class="sc">}</span><span class="ss"> summary files"</span>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>dfs <span class="op">=</span> []</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> p <span class="kw">in</span> paths:</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> pd.read_csv(p)</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    df[<span class="st">"source_file"</span>] <span class="op">=</span> p.replace(<span class="st">"outputs/"</span>, <span class="st">""</span>).replace(<span class="st">"_summary.csv"</span>, <span class="st">""</span>)</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    dfs.append(df)</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>combined <span class="op">=</span> pd.concat(dfs, ignore_index<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>combined.to_csv(<span class="st">"outputs/combined_summary.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Wrote outputs/combined_summary.csv with </span><span class="sc">{</span><span class="bu">len</span>(combined)<span class="sc">}</span><span class="ss"> rows"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> aggregate.py</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> outputs/combined_summary.csv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="inspect-efficiency-for-one-task-3-min" class="level3">
+<h3 class="anchored" data-anchor-id="inspect-efficiency-for-one-task-3-min">6. Inspect efficiency for one task (3 min)</h3>
+<p><code>seff</code> works on individual array tasks too:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">seff</span> 12345_0</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Should show CPU Efficiency near 100% (since each task is single-threaded and you asked for 1 CPU) and Memory Efficiency dependent on how much your input file used.</p>
+<p>For the whole array:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sacct</span> <span class="at">-j</span> 12345 <span class="at">--format</span><span class="op">=</span>JobID,State,Elapsed,MaxRSS,CPUTime <span class="kw">|</span> <span class="fu">head</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This shows one line per array task — useful for spotting outliers.</p>
+<hr>
+</section>
 </section>
 <section id="deliverables" class="level2">
 <h2 class="anchored" data-anchor-id="deliverables">Deliverables</h2>
+<p>Save to <code>lab11/</code> in your personal repo:</p>
 <ol type="1">
-<li><code>lab11/process_one.py</code> — the per-file processing script.</li>
-<li><code>lab11/process_array.slurm</code> — the array submission script.</li>
-<li><code>lab11/output_listing.txt</code> — <code>ls -la</code> of the output directory showing 20 files.</li>
-<li><code>lab11/seff_one_task.txt</code> — <code>seff 12345_0</code> (or any one task’s efficiency).</li>
-<li><code>lab11/reflection.md</code> — 3–5 sentences: why is the concurrent cap (<code>%K</code>) important? What goes wrong without it?</li>
+<li><strong><code>lab11/make_inputs.py</code></strong> — the input generator.</li>
+<li><strong><code>lab11/process_one.py</code></strong> — the per-file script.</li>
+<li><strong><code>lab11/process_array.slurm</code></strong> — the array submission script.</li>
+<li><strong><code>lab11/aggregate.py</code></strong> — the post-processing aggregator.</li>
+<li><strong><code>lab11/output_listing.txt</code></strong> — <code>ls -la outputs/</code> showing all 20 summary files + the combined CSV.</li>
+<li><strong><code>lab11/seff_one_task.txt</code></strong> — <code>seff 12345_0</code> output.</li>
+<li><strong><code>lab11/reflection.md</code></strong> — 5–7 sentences:
+<ul>
+<li>Why is <code>%5</code> (the concurrency cap) important — what would go wrong without it?</li>
+<li>How is this approach more cluster-friendly than a bash loop submitting 20 separate jobs?</li>
+<li>For a real-world version of this — say, processing 1000 satellite images — what would change?</li>
+</ul></li>
 </ol>
 <hr>
 </section>
 <section id="self-check" class="level2">
 <h2 class="anchored" data-anchor-id="self-check">Self-check</h2>
 <ul class="task-list">
-<li><label><input type="checkbox">All 20 outputs were produced</label></li>
-<li><label><input type="checkbox">Each task wrote to its own log file (<code>logs/process_array-12345_0.out</code>, <code>_1</code>, etc.)</label></li>
-<li><label><input type="checkbox">You can name two scenarios where job arrays are the right choice over a bash loop submitting jobs</label></li>
+<li><label><input type="checkbox">All 20 summary files (<code>outputs/input_*_summary.csv</code>) exist</label></li>
+<li><label><input type="checkbox">All 20 per-task logs (<code>logs/lab11_array-12345_*.out</code>) exist</label></li>
+<li><label><input type="checkbox">Your <code>process_array.slurm</code> uses <code>--array=0-19%K</code> for some sensible <code>K</code></label></li>
+<li><label><input type="checkbox">You can <code>seff</code> an individual array task and a whole array</label></li>
 </ul>
 <hr>
+</section>
+<section id="common-issues" class="level2">
+<h2 class="anchored" data-anchor-id="common-issues">Common issues</h2>
+<section id="some-output-files-are-missing" class="level3">
+<h3 class="anchored" data-anchor-id="some-output-files-are-missing">❌ Some output files are missing</h3>
+<p>Check the corresponding log file (<code>logs/lab11_array-12345_&lt;index&gt;.out</code>). Most likely the input file didn’t exist for that index (check your zero-padding), or the Python script crashed. Fix and resubmit just that task with:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--array</span><span class="op">=&lt;</span>missing_index<span class="op">&gt;</span> process_array.slurm</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="all-20-tasks-ran-simultaneously-no-concurrency-cap-honored" class="level3">
+<h3 class="anchored" data-anchor-id="all-20-tasks-ran-simultaneously-no-concurrency-cap-honored">❌ All 20 tasks ran simultaneously (no concurrency cap honored)</h3>
+<p>Check the <code>--array=0-19%5</code> line — make sure the <code>%5</code> is there. The cap is a per-array setting; without it you can have all tasks running at once.</p>
+</section>
+<section id="maximum-array-size-exceeded" class="level3">
+<h3 class="anchored" data-anchor-id="maximum-array-size-exceeded">❌ “Maximum array size exceeded”</h3>
+<p>Clusters often cap the array size (e.g.&nbsp;<code>--array=0-9999</code> may be too many). Run <code>scontrol show config | grep -i array</code> to see your cluster’s <code>MaxArraySize</code>. For &gt;1000 tasks, use multiple smaller submissions or move to a different parallelism strategy.</p>
+</section>
+<section id="squeue-is-unreadable-with-many-array-tasks" class="level3">
+<h3 class="anchored" data-anchor-id="squeue-is-unreadable-with-many-array-tasks">❌ <code>squeue</code> is unreadable with many array tasks</h3>
+<p>Use:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">squeue</span> <span class="at">-u</span> <span class="va">$USER</span> <span class="at">--array</span>      <span class="co"># shows array tasks rolled up</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="ex">squeue</span> <span class="at">-u</span> <span class="va">$USER</span> <span class="at">-t</span> R         <span class="co"># only running tasks</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="one-task-fails-and-i-want-to-rerun-just-it" class="level3">
+<h3 class="anchored" data-anchor-id="one-task-fails-and-i-want-to-rerun-just-it">❌ One task fails and I want to rerun just it</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--array</span><span class="op">=</span>7 process_array.slurm</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>submits only task index 7. Slurm gives it a fresh new array-master ID.</p>
+<hr>
+</section>
 </section>
 <section id="time-estimate" class="level2">
 <h2 class="anchored" data-anchor-id="time-estimate">Time estimate</h2>
-<p>~1 hour.</p>
+<ul>
+<li>Reading: ~15 min</li>
+<li>Tasks: ~60 min (a chunk of which is waiting for the array to finish — could be faster or slower depending on cluster load)</li>
+<li>Deliverables: ~10 min</li>
+</ul>
+<p><strong>Total: ~1.5 hours</strong></p>
 <hr>
 </section>
-<section id="extensions" class="level2">
-<h2 class="anchored" data-anchor-id="extensions">Extensions</h2>
-<ul>
-<li>Add <strong>dependent jobs</strong>: a follow-up “aggregate” job that runs only after all 20 array tasks succeed, using <code>--dependency=afterok:12345</code>.</li>
-<li>Try <code>srun</code> inside the array script to launch the processing in a sub-allocation — useful when each task itself needs multiple CPUs.</li>
-</ul>
+<section id="extensions-optional" class="level2">
+<h2 class="anchored" data-anchor-id="extensions-optional">Extensions (optional)</h2>
+<section id="add-a-follow-up-job-that-aggregates-after-the-array-completes" class="level3">
+<h3 class="anchored" data-anchor-id="add-a-follow-up-job-that-aggregates-after-the-array-completes">Add a “follow-up” job that aggregates after the array completes</h3>
+<p>Slurm <code>--dependency</code> lets you chain jobs. Save <code>aggregate.slurm</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --job-name=lab11_aggregate</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --partition=batch</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --time=00:05:00</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --mem=2G</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="co">#SBATCH --output=logs/%x-%j.out</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ~/miniforge3/etc/profile.d/conda.sh</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="ex">mamba</span> activate eslab</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> aggregate.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Submit it to wait for the array:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="va">ARRAY_ID</span><span class="op">=</span><span class="va">$(</span><span class="ex">sbatch</span> <span class="at">--parsable</span> process_array.slurm<span class="va">)</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="ex">sbatch</span> <span class="at">--dependency</span><span class="op">=</span>afterok:<span class="va">$ARRAY_ID</span> aggregate.slurm</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Now <code>aggregate.slurm</code> starts automatically when all 20 array tasks succeed.</p>
+</section>
+<section id="compute-the-speedup" class="level3">
+<h3 class="anchored" data-anchor-id="compute-the-speedup">Compute the speedup</h3>
+<p>Without the array (one job per file, run sequentially), how long would 20 separate jobs take? Compare to your actual end-to-end array runtime. Note that 20 jobs at 5 concurrent ≈ 4× speedup over serial.</p>
+</section>
+<section id="use-srun-inside-an-array-task" class="level3">
+<h3 class="anchored" data-anchor-id="use-srun-inside-an-array-task">Use <code>srun</code> <em>inside</em> an array task</h3>
+<p>If each array task itself needs multiple CPUs (e.g.&nbsp;processing a single big image with parallel code), use <code>srun</code> inside:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">srun</span> python process_one.py <span class="st">"</span><span class="va">$INPUT_FILE</span><span class="st">"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This launches the Python process as a Slurm “step” — useful for nested parallelism.</p>
+<hr>
+</section>
+</section>
+<section id="whats-next" class="level2">
+<h2 class="anchored" data-anchor-id="whats-next">What’s next?</h2>
+<p>You’ve now scaled to many tasks. <strong><a href="../labs/lab12_gpu_or_sweep.html">Lab 12 — GPU jobs (or alternative: hyperparameter sweep)</a></strong> moves into GPU work (if you have access) or applies the array pattern to a hyperparameter sweep.</p>
 
 
 </section>

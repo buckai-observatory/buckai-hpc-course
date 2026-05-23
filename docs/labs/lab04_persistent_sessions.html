@@ -20,6 +20,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -414,11 +449,37 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#reading" id="toc-reading" class="nav-link" data-scroll-target="#reading">Reading</a></li>
   <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives">Learning objectives</a></li>
-  <li><a href="#tasks-sketch" id="toc-tasks-sketch" class="nav-link" data-scroll-target="#tasks-sketch">Tasks (sketch)</a></li>
+  <li><a href="#setup-prerequisites" id="toc-setup-prerequisites" class="nav-link" data-scroll-target="#setup-prerequisites">Setup / prerequisites</a></li>
+  <li><a href="#tasks" id="toc-tasks" class="nav-link" data-scroll-target="#tasks">Tasks</a>
+  <ul class="collapse">
+  <li><a href="#tmux-basics-your-first-session-10-min" id="toc-tmux-basics-your-first-session-10-min" class="nav-link" data-scroll-target="#tmux-basics-your-first-session-10-min">1. tmux basics — your first session (10 min)</a></li>
+  <li><a href="#detach-5-min" id="toc-detach-5-min" class="nav-link" data-scroll-target="#detach-5-min">2. Detach (5 min)</a></li>
+  <li><a href="#force-a-real-disconnect-5-min" id="toc-force-a-real-disconnect-5-min" class="nav-link" data-scroll-target="#force-a-real-disconnect-5-min">3. Force a real disconnect (5 min)</a></li>
+  <li><a href="#reattach-5-min" id="toc-reattach-5-min" class="nav-link" data-scroll-target="#reattach-5-min">4. Reattach (5 min)</a></li>
+  <li><a href="#install-the-livenode-function-10-min" id="toc-install-the-livenode-function-10-min" class="nav-link" data-scroll-target="#install-the-livenode-function-10-min">5. Install the <code>livenode()</code> function (10 min)</a></li>
+  <li><a href="#use-livenode-end-to-end-10-min" id="toc-use-livenode-end-to-end-10-min" class="nav-link" data-scroll-target="#use-livenode-end-to-end-10-min">6. Use <code>livenode</code> end-to-end (10 min)</a></li>
+  <li><a href="#reconnect-to-the-running-livenode-session-5-min" id="toc-reconnect-to-the-running-livenode-session-5-min" class="nav-link" data-scroll-target="#reconnect-to-the-running-livenode-session-5-min">7. Reconnect to the running livenode session (5 min)</a></li>
+  <li><a href="#compare-to-nohup-10-min-conceptual" id="toc-compare-to-nohup-10-min-conceptual" class="nav-link" data-scroll-target="#compare-to-nohup-10-min-conceptual">8. Compare to <code>nohup</code> (10 min — conceptual)</a></li>
+  <li><a href="#clean-up-3-min" id="toc-clean-up-3-min" class="nav-link" data-scroll-target="#clean-up-3-min">9. Clean up (3 min)</a></li>
+  </ul></li>
   <li><a href="#deliverables" id="toc-deliverables" class="nav-link" data-scroll-target="#deliverables">Deliverables</a></li>
   <li><a href="#self-check" id="toc-self-check" class="nav-link" data-scroll-target="#self-check">Self-check</a></li>
+  <li><a href="#common-issues" id="toc-common-issues" class="nav-link" data-scroll-target="#common-issues">Common issues</a>
+  <ul class="collapse">
+  <li><a href="#tmux-ls-says-no-server-running-on-tmptmux-." id="toc-tmux-ls-says-no-server-running-on-tmptmux-." class="nav-link" data-scroll-target="#tmux-ls-says-no-server-running-on-tmptmux-.">❌ <code>tmux ls</code> says “no server running on /tmp/tmux-….”</a></li>
+  <li><a href="#livenode-says-no-such-session-immediately-after-creation" id="toc-livenode-says-no-such-session-immediately-after-creation" class="nav-link" data-scroll-target="#livenode-says-no-such-session-immediately-after-creation">❌ <code>livenode</code> says “no such session” immediately after creation</a></li>
+  <li><a href="#mouse-scrolling-doesnt-work-inside-tmux" id="toc-mouse-scrolling-doesnt-work-inside-tmux" class="nav-link" data-scroll-target="#mouse-scrolling-doesnt-work-inside-tmux">❌ Mouse scrolling doesn’t work inside tmux</a></li>
+  <li><a href="#i-cant-tell-whether-my-session-was-killed-or-just-detached" id="toc-i-cant-tell-whether-my-session-was-killed-or-just-detached" class="nav-link" data-scroll-target="#i-cant-tell-whether-my-session-was-killed-or-just-detached">❌ I can’t tell whether my session was killed or just detached</a></li>
+  <li><a href="#my-livenode-works-but-the-slurm-allocation-goes-pending-forever" id="toc-my-livenode-works-but-the-slurm-allocation-goes-pending-forever" class="nav-link" data-scroll-target="#my-livenode-works-but-the-slurm-allocation-goes-pending-forever">❌ My <code>livenode</code> works but the Slurm allocation goes pending forever</a></li>
+  </ul></li>
   <li><a href="#time-estimate" id="toc-time-estimate" class="nav-link" data-scroll-target="#time-estimate">Time estimate</a></li>
-  <li><a href="#extensions" id="toc-extensions" class="nav-link" data-scroll-target="#extensions">Extensions</a></li>
+  <li><a href="#extensions-optional" id="toc-extensions-optional" class="nav-link" data-scroll-target="#extensions-optional">Extensions (optional)</a>
+  <ul class="collapse">
+  <li><a href="#add-livegpu-and-livecpu-variants" id="toc-add-livegpu-and-livecpu-variants" class="nav-link" data-scroll-target="#add-livegpu-and-livecpu-variants">Add <code>livegpu()</code> and <code>livecpu()</code> variants</a></li>
+  <li><a href="#learn-tmux-windows-and-panes" id="toc-learn-tmux-windows-and-panes" class="nav-link" data-scroll-target="#learn-tmux-windows-and-panes">Learn tmux windows and panes</a></li>
+  <li><a href="#configure-tmux-scrollback-length" id="toc-configure-tmux-scrollback-length" class="nav-link" data-scroll-target="#configure-tmux-scrollback-length">Configure tmux scrollback length</a></li>
+  </ul></li>
+  <li><a href="#whats-next" id="toc-whats-next" class="nav-link" data-scroll-target="#whats-next">What’s next?</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -446,83 +507,244 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Status:</strong> stub. The format below is the template for the lab; the prose still needs to be expanded.</p>
-</div>
-</div>
 <section id="goal" class="level1">
 <h1>Goal</h1>
-<p>Stop losing your work when your laptop sleeps. Learn <code>tmux</code> well enough to detach from and re-attach to a long-running session on the cluster from any machine, anywhere — and add the <code>livenode</code> function that combines <code>tmux</code> with <code>sinteractive</code> for persistent compute-node sessions.</p>
+<p>Stop losing your work to network blips, laptop sleeps, and coffee-shop WiFi. Learn <code>tmux</code> well enough to detach from and re-attach to a long-running session on the cluster <strong>from any machine, anywhere</strong>, and install the <code>livenode()</code> function that combines <code>tmux</code> with <code>sinteractive</code> for persistent compute-node sessions you can reconnect to days later.</p>
+<p>This is the workflow that makes long-running Claude Code sessions, multi-hour exploratory analyses, and overnight notebook runs robust.</p>
 <hr>
 <section id="reading" class="level2">
 <h2 class="anchored" data-anchor-id="reading">Reading</h2>
 <ul>
-<li><a href="http://buckai-observatory.org/buckai-hpc-handbook/hpc/persistent_sessions.html">Handbook: Persistent Sessions: tmux, nohup, and livenode</a> — end-to-end.</li>
+<li><strong><a href="http://buckai-observatory.org/buckai-hpc-handbook/hpc/persistent_sessions.html">Handbook: Persistent Sessions: tmux, nohup, and livenode</a></strong> — read end-to-end (~20 minutes).</li>
 </ul>
+<p>Pay particular attention to Section 3 (the <code>livenode</code> pattern) and Section 6.2 (the <code>tmux</code> vs.&nbsp;<code>nohup</code> Slurm chain-of-death — this is non-obvious and worth understanding now rather than discovering it the hard way).</p>
 <hr>
 </section>
 <section id="learning-objectives" class="level2">
 <h2 class="anchored" data-anchor-id="learning-objectives">Learning objectives</h2>
 <ol type="1">
-<li>Use the four essential tmux operations: new session, detach (<code>Ctrl+b d</code>), list, attach.</li>
-<li>Add the <code>livenode()</code> function from the handbook to your <code>.bashrc</code> on Unity.</li>
-<li>Demonstrate that a process started inside a tmux/livenode session survives SSH disconnection.</li>
-<li>Explain when <code>nohup</code> is the right tool and when it isn’t (the Slurm chain-of-death).</li>
+<li>Use the four essential <code>tmux</code> operations confidently: new session, detach (<code>Ctrl+b d</code>), list, attach.</li>
+<li>Install the <code>livenode()</code> function from the handbook into your Unity <code>.bashrc</code>.</li>
+<li>Demonstrate empirically that a process started inside a tmux session <strong>survives SSH disconnection</strong> and can be reattached from a different machine.</li>
+<li>Explain (in writing) why <code>nohup</code> alone wouldn’t keep a Jupyter session alive on a compute node — the Slurm allocation chain-of-death.</li>
 </ol>
 <hr>
 </section>
-<section id="tasks-sketch" class="level2">
-<h2 class="anchored" data-anchor-id="tasks-sketch">Tasks (sketch)</h2>
-<ol type="1">
-<li>Start a tmux session <code>tmux new -s test1</code>. Run <code>sleep 600</code> inside.</li>
-<li>Detach with <code>Ctrl+b d</code>. Run <code>tmux ls</code>. Confirm <code>test1</code> is listed.</li>
-<li><strong>Disconnect SSH entirely</strong> (close the terminal). Reconnect to Unity. Run <code>tmux ls</code>. Confirm <code>test1</code> is still there.</li>
-<li>Reattach: <code>tmux a -t test1</code>. The <code>sleep 600</code> should still be running.</li>
-<li>Add the <code>livenode()</code> function to your <code>.bashrc</code>. <code>source ~/.bashrc</code>.</li>
-<li>Run <code>livenode</code> — it should request a node and drop you into a tmux session on it.</li>
-<li>Start a long-running Python process (a simple <code>while True: print(time.time()); time.sleep(1)</code>).</li>
-<li>Detach, disconnect SSH, reconnect, <code>livenode</code> — verify the Python process is still printing.</li>
-</ol>
+<section id="setup-prerequisites" class="level2">
+<h2 class="anchored" data-anchor-id="setup-prerequisites">Setup / prerequisites</h2>
+<ul>
+<li><strong>Labs 01–03 complete</strong> — SSH config + multiplexing working, <code>.bashrc</code> configured.</li>
+<li><code>tmux</code> available on Unity. Verify with <code>which tmux</code> — it should print a path. If not, <code>module load tmux</code> or check with cluster admins.</li>
+</ul>
 <hr>
+</section>
+<section id="tasks" class="level2">
+<h2 class="anchored" data-anchor-id="tasks">Tasks</h2>
+<section id="tmux-basics-your-first-session-10-min" class="level3">
+<h3 class="anchored" data-anchor-id="tmux-basics-your-first-session-10-min">1. tmux basics — your first session (10 min)</h3>
+<p>SSH to Unity (via VS Code’s integrated terminal or a regular Terminal). Then:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">tmux</span> new <span class="at">-s</span> test1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You’re now inside a tmux session named <code>test1</code>. The prompt may look slightly different, and you should see a green status bar at the bottom of the terminal.</p>
+<p>Inside the session, start something long-running so you can prove it survives:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Started at </span><span class="va">$(</span><span class="fu">date</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">(</span> <span class="cf">while</span> <span class="fu">true</span><span class="kw">;</span> <span class="cf">do</span> <span class="bu">echo</span> <span class="st">"tick </span><span class="va">$(</span><span class="fu">date</span><span class="va">)</span><span class="st">"</span><span class="kw">;</span> <span class="fu">sleep</span> 10<span class="kw">;</span> <span class="cf">done</span> <span class="kw">)</span> <span class="kw">|</span> <span class="fu">tee</span> tmux_log.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>(The <code>tee</code> pipes output both to your terminal and to a log file. Useful evidence later.)</p>
+</section>
+<section id="detach-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="detach-5-min">2. Detach (5 min)</h3>
+<p>While inside the session, press <strong><code>Ctrl+b</code></strong> then release, then press <strong><code>d</code></strong> (for “detach”).</p>
+<p>You should see:</p>
+<pre><code>[detached (from session test1)]</code></pre>
+<p>You’re back at the regular Unity prompt. <strong>The <code>tick</code> loop is still running inside the detached session.</strong></p>
+<p>Verify:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">tmux</span> ls</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># test1: 1 windows (created Thu ...) [193x42]</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> tmux_log.txt</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Should show ticks accumulating</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="force-a-real-disconnect-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="force-a-real-disconnect-5-min">3. Force a real disconnect (5 min)</h3>
+<p>Now do something that <em>would have killed</em> a non-tmux process:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">exit</span>                <span class="co"># quit your SSH session entirely</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Your terminal disconnects. Wait 30 seconds (so the <code>tick</code> loop accumulates more entries while you’re disconnected).</p>
+<p>Then SSH back in:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> unity</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">tmux</span> ls</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># test1 should still be there</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> ~/tmux_log.txt</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Should show ticks that happened DURING your disconnection</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>✅ <strong>Self-check:</strong> the <code>tmux_log.txt</code> contains ticks from while you were disconnected. The process kept running.</p>
+</section>
+<section id="reattach-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="reattach-5-min">4. Reattach (5 min)</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">tmux</span> attach <span class="at">-t</span> test1</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># or: tmux a -t test1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You’re back inside the session, watching the ticks roll by. Press <code>Ctrl+c</code> to stop the <code>while</code> loop, then <code>exit</code> to end the session.</p>
+</section>
+<section id="install-the-livenode-function-10-min" class="level3">
+<h3 class="anchored" data-anchor-id="install-the-livenode-function-10-min">5. Install the <code>livenode()</code> function (10 min)</h3>
+<p>Edit <code>~/.bashrc</code> (via VS Code or <code>nano</code>) and append:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Wrapper for a persistent interactive compute-node session.</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Usage: livenode               # uses default session name "jbm_node"</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">#        livenode mywork        # named session</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># If a session by that name exists, reattach to it.</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Otherwise, create a new tmux session that requests a compute node.</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">livenode()</span> <span class="kw">{</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">local</span> <span class="va">session</span><span class="op">=</span><span class="st">"</span><span class="va">${1</span><span class="op">:-</span>jbm_node<span class="va">}</span><span class="st">"</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="ex">tmux</span> has-session <span class="at">-t</span> <span class="st">"</span><span class="va">$session</span><span class="st">"</span> <span class="dv">2</span><span class="op">&gt;</span>/dev/null<span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>        <span class="ex">tmux</span> attach <span class="at">-t</span> <span class="st">"</span><span class="va">$session</span><span class="st">"</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>        <span class="ex">tmux</span> new-session <span class="at">-s</span> <span class="st">"</span><span class="va">$session</span><span class="st">"</span> <span class="st">"sinteractive -p batch --cpus-per-task=2 --mem=8G --time=04:00:00; bash"</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">fi</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="kw">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Adjust the <code>sinteractive</code> parameters to your real needs and partition. Save the file and reload:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> ~/.bashrc</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">type</span> livenode      <span class="co"># should show the function body</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="use-livenode-end-to-end-10-min" class="level3">
+<h3 class="anchored" data-anchor-id="use-livenode-end-to-end-10-min">6. Use <code>livenode</code> end-to-end (10 min)</h3>
+<p>Run it:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">livenode</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>What should happen:</p>
+<ol type="1">
+<li>tmux launches a new session named <code>jbm_node</code></li>
+<li>Inside the session, <code>sinteractive</code> requests a compute node</li>
+<li>After a wait (could be seconds, could be minutes depending on queue), you land on a compute node — check with <code>hostname</code></li>
+</ol>
+<p>Once on the compute node, start something Python-flavored:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># (your env from Lab 5 isn't installed yet — that's OK; use system python for this test)</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-c</span> <span class="st">"</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="st">import time, datetime</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="st">while True:</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="st">    print(f'still alive: {datetime.datetime.now()}', flush=True)</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="st">    time.sleep(10)</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="st">"</span> <span class="kw">|</span> <span class="fu">tee</span> livenode_log.txt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Detach: <code>Ctrl+b</code> then <code>d</code>. SSH disconnect: <code>exit</code>.</p>
+</section>
+<section id="reconnect-to-the-running-livenode-session-5-min" class="level3">
+<h3 class="anchored" data-anchor-id="reconnect-to-the-running-livenode-session-5-min">7. Reconnect to the running livenode session (5 min)</h3>
+<p>After at least 60 seconds away:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> unity</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">livenode</span>             <span class="co"># since session exists, this reattaches</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You should land back inside the tmux session, on the same compute node, watching the Python loop still print. The log file should show entries from while you were away.</p>
+<p>✅ <strong>Self-check:</strong> <code>livenode_log.txt</code> has entries spanning your disconnect.</p>
+</section>
+<section id="compare-to-nohup-10-min-conceptual" class="level3">
+<h3 class="anchored" data-anchor-id="compare-to-nohup-10-min-conceptual">8. Compare to <code>nohup</code> (10 min — conceptual)</h3>
+<p>Re-read <a href="http://buckai-observatory.org/buckai-hpc-handbook/hpc/jupyter_and_tensorboard.html#what-about-nohup">Handbook §6.2</a>. Make sure you can answer: <strong>why wouldn’t <code>nohup python script.py &amp;</code> work as a replacement for <code>livenode</code> if I want my script to keep running on a compute node?</strong></p>
+<p>Write your answer in <code>lab04/reflection.md</code> (see deliverables below).</p>
+</section>
+<section id="clean-up-3-min" class="level3">
+<h3 class="anchored" data-anchor-id="clean-up-3-min">9. Clean up (3 min)</h3>
+<p>When you’re done with the session:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Inside the tmux session:</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="bu">exit</span>              <span class="co"># ends the inner shell</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co"># tmux auto-kills the session when its last window's process exits</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Or, from outside:</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="ex">tmux</span> kill-session <span class="at">-t</span> jbm_node</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<hr>
+</section>
 </section>
 <section id="deliverables" class="level2">
 <h2 class="anchored" data-anchor-id="deliverables">Deliverables</h2>
+<p>Save to <code>lab04/</code> in your personal repo:</p>
 <ol type="1">
-<li><code>lab04/tmux_survives.txt</code> — a transcript or screenshot showing: SSH connect → <code>tmux ls</code> → previously-detached session is listed and reattachable.</li>
-<li><code>lab04/livenode_demo.txt</code> — transcript showing your <code>livenode</code> function in action, including a process that survived a forced disconnect.</li>
-<li><code>lab04/reflection.md</code> — 3–5 sentences explaining why <code>nohup</code> alone wouldn’t have kept your process alive on a compute node (hint: the Slurm allocation lifecycle).</li>
+<li><p><strong><code>lab04/tmux_log.txt</code></strong> — the log file from Tasks 1–4 showing ticks that happened during your disconnect period.</p></li>
+<li><p><strong><code>lab04/livenode_log.txt</code></strong> — the Python loop log from Tasks 6–7, with entries spanning your disconnect.</p></li>
+<li><p><strong><code>lab04/livenode_function.sh</code></strong> — copy of just the <code>livenode()</code> function you added to <code>.bashrc</code>. Redact partition / lab-specific values.</p></li>
+<li><p><strong><code>lab04/reflection.md</code></strong> — 5–7 sentences answering:</p>
+<ul>
+<li>Why does tmux preserve your session when SSH disconnects? (What is tmux doing that a normal shell isn’t?)</li>
+<li>On a compute node, why does <code>nohup python script.py &amp;</code> <em>also</em> fail to survive disconnect — even though <code>nohup</code> is supposed to ignore <code>SIGHUP</code>?</li>
+<li>What’s one type of work where <code>nohup</code> is actually the right tool, even on Unity?</li>
+</ul></li>
 </ol>
 <hr>
 </section>
 <section id="self-check" class="level2">
 <h2 class="anchored" data-anchor-id="self-check">Self-check</h2>
 <ul class="task-list">
-<li><label><input type="checkbox">You can confidently detach from a tmux session and reattach later from a different terminal</label></li>
-<li><label><input type="checkbox">Your <code>livenode</code> function is in your Unity <code>.bashrc</code> and works</label></li>
-<li><label><input type="checkbox">You can explain in your own words why tmux + sinteractive beats <code>nohup</code> for keeping a Jupyter session alive</label></li>
+<li><label><input type="checkbox">You can confidently use <code>tmux new</code>, <code>Ctrl+b d</code>, <code>tmux ls</code>, <code>tmux a -t NAME</code> without consulting the handbook</label></li>
+<li><label><input type="checkbox"><code>livenode</code> is installed in your <code>~/.bashrc</code> and works</label></li>
+<li><label><input type="checkbox">You proved (with logs) that a process survived an SSH disconnect inside a tmux/livenode session</label></li>
+<li><label><input type="checkbox">You can articulate the Slurm allocation chain-of-death in one or two sentences</label></li>
 </ul>
 <hr>
+</section>
+<section id="common-issues" class="level2">
+<h2 class="anchored" data-anchor-id="common-issues">Common issues</h2>
+<section id="tmux-ls-says-no-server-running-on-tmptmux-." class="level3">
+<h3 class="anchored" data-anchor-id="tmux-ls-says-no-server-running-on-tmptmux-.">❌ <code>tmux ls</code> says “no server running on /tmp/tmux-….”</h3>
+<p>You haven’t started any tmux session yet, or your last one ended cleanly. That message just means “nothing to list.” Start one with <code>tmux new -s NAME</code>.</p>
+</section>
+<section id="livenode-says-no-such-session-immediately-after-creation" class="level3">
+<h3 class="anchored" data-anchor-id="livenode-says-no-such-session-immediately-after-creation">❌ <code>livenode</code> says “no such session” immediately after creation</h3>
+<p>This means the inner shell exited the tmux session before tmux could verify it. Usually because: - <code>sinteractive</code> failed (e.g.&nbsp;bad partition name) and the <code>; bash</code> fallback didn’t catch it - You typed <code>exit</code> inside the session - Re-check the partition name in your <code>livenode</code> function</p>
+</section>
+<section id="mouse-scrolling-doesnt-work-inside-tmux" class="level3">
+<h3 class="anchored" data-anchor-id="mouse-scrolling-doesnt-work-inside-tmux">❌ Mouse scrolling doesn’t work inside tmux</h3>
+<p>By default, scrolling in your terminal doesn’t see tmux’s internal scrollback. Two options: - <strong>Enter copy mode:</strong> <code>Ctrl+b</code> then <code>[</code>, then use arrow keys / PgUp; press <code>q</code> to exit - <strong>Permanent fix:</strong> add to <code>~/.tmux.conf</code>: <code>set -g mouse on</code> then <code>tmux kill-server</code> once and restart your sessions.</p>
+</section>
+<section id="i-cant-tell-whether-my-session-was-killed-or-just-detached" class="level3">
+<h3 class="anchored" data-anchor-id="i-cant-tell-whether-my-session-was-killed-or-just-detached">❌ I can’t tell whether my session was killed or just detached</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">tmux</span> ls</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If your session appears, it’s still alive (just detached). If not, it died — most likely because the Slurm allocation expired (look at the <code>--time</code> you requested in your <code>livenode</code> function) or you typed <code>exit</code> in the last window.</p>
+</section>
+<section id="my-livenode-works-but-the-slurm-allocation-goes-pending-forever" class="level3">
+<h3 class="anchored" data-anchor-id="my-livenode-works-but-the-slurm-allocation-goes-pending-forever">❌ My <code>livenode</code> works but the Slurm allocation goes pending forever</h3>
+<p>The partition or resources you asked for aren’t available right now. Either: - Wait (<code>squeue -u $USER</code> will show your pending allocation) - Cancel and adjust the <code>livenode</code> function to ask for less (smaller <code>--mem</code>, fewer <code>--cpus-per-task</code>) - Check if a different partition is faster to allocate</p>
+<hr>
+</section>
 </section>
 <section id="time-estimate" class="level2">
 <h2 class="anchored" data-anchor-id="time-estimate">Time estimate</h2>
-<p>~1 hour.</p>
+<ul>
+<li>Reading: ~25 min</li>
+<li>Tasks: ~60 min (including waiting for <code>sinteractive</code>)</li>
+<li>Deliverables: ~10 min</li>
+</ul>
+<p><strong>Total: ~1.5 hours</strong></p>
 <hr>
 </section>
-<section id="extensions" class="level2">
-<h2 class="anchored" data-anchor-id="extensions">Extensions</h2>
-<ul>
-<li>Add <code>livegpu()</code> and <code>livecpu()</code> variants — see Handbook Persistent Sessions §3.4.</li>
-<li>Configure <code>set -g mouse on</code> in <code>~/.tmux.conf</code> so scrolling works without entering copy mode.</li>
-</ul>
+<section id="extensions-optional" class="level2">
+<h2 class="anchored" data-anchor-id="extensions-optional">Extensions (optional)</h2>
+<section id="add-livegpu-and-livecpu-variants" class="level3">
+<h3 class="anchored" data-anchor-id="add-livegpu-and-livecpu-variants">Add <code>livegpu()</code> and <code>livecpu()</code> variants</h3>
+<p>Different work needs different resources. Add to <code>~/.bashrc</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">livegpu()</span> <span class="kw">{</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">local</span> <span class="va">session</span><span class="op">=</span><span class="st">"</span><span class="va">${1</span><span class="op">:-</span>jbm_gpu<span class="va">}</span><span class="st">"</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="ex">tmux</span> has-session <span class="at">-t</span> <span class="st">"</span><span class="va">$session</span><span class="st">"</span> <span class="dv">2</span><span class="op">&gt;</span>/dev/null<span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>        <span class="ex">tmux</span> attach <span class="at">-t</span> <span class="st">"</span><span class="va">$session</span><span class="st">"</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>        <span class="ex">tmux</span> new-session <span class="at">-s</span> <span class="st">"</span><span class="va">$session</span><span class="st">"</span> <span class="st">"sinteractive -p batch --gres=gpu:1 --cpus-per-task=4 --mem=16G --time=12:00:00; bash"</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">fi</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="kw">}</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="fu">livecpu()</span> <span class="kw">{</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">local</span> <span class="va">session</span><span class="op">=</span><span class="st">"</span><span class="va">${1</span><span class="op">:-</span>jbm_cpu<span class="va">}</span><span class="st">"</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="ex">tmux</span> has-session <span class="at">-t</span> <span class="st">"</span><span class="va">$session</span><span class="st">"</span> <span class="dv">2</span><span class="op">&gt;</span>/dev/null<span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>        <span class="ex">tmux</span> attach <span class="at">-t</span> <span class="st">"</span><span class="va">$session</span><span class="st">"</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>        <span class="ex">tmux</span> new-session <span class="at">-s</span> <span class="st">"</span><span class="va">$session</span><span class="st">"</span> <span class="st">"sinteractive -p batch --cpus-per-task=16 --mem=64G --time=12:00:00; bash"</span></span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">fi</span></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a><span class="kw">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="learn-tmux-windows-and-panes" class="level3">
+<h3 class="anchored" data-anchor-id="learn-tmux-windows-and-panes">Learn tmux windows and panes</h3>
+<p>Inside a tmux session: - <code>Ctrl+b c</code> — create a new window - <code>Ctrl+b n</code> / <code>Ctrl+b p</code> — next/previous window - <code>Ctrl+b %</code> — split current window vertically - <code>Ctrl+b "</code> — split current window horizontally</p>
+<p>These let you run htop in one pane and your code in another, all inside one persistent session.</p>
+</section>
+<section id="configure-tmux-scrollback-length" class="level3">
+<h3 class="anchored" data-anchor-id="configure-tmux-scrollback-length">Configure tmux scrollback length</h3>
+<p>Default tmux scrollback is 2000 lines. For long-running training runs you’ll want more. In <code>~/.tmux.conf</code>:</p>
+<pre><code>set -g history-limit 50000</code></pre>
+<hr>
+</section>
+</section>
+<section id="whats-next" class="level2">
+<h2 class="anchored" data-anchor-id="whats-next">What’s next?</h2>
+<p>With persistent sessions in hand, <strong><a href="../labs/lab05_mamba_envs.html">Lab 05 — Mamba and your first project env</a></strong> sets up the Python environment you’ll use for the rest of the course.</p>
 
 
 </section>

@@ -2,66 +2,304 @@
 title: "Lab 03 — Shell environment foundations"
 ---
 
-::: {.callout-note}
-**Status:** stub. The format below is the template for the lab; the prose still needs to be expanded.
-:::
-
 # Goal
 
-Configure your `~/.bashrc` for productive, collaborative HPC work — aliases that save typing, `umask 002` so files you create are readable by your group, and a clear understanding of which Unix groups and Slurm partitions you belong to.
+Configure your `~/.bashrc` on Unity for productive, collaborative HPC work — install aliases that save typing, add `umask 002` so files you create can be read by your group, and develop a clear understanding of which Unix groups and Slurm partitions you actually belong to.
+
+By the end of this lab, typing `getnode` should request an interactive compute node, `runs` should show your Slurm queue, and `proj` should drop you into your lab project directory.
 
 ---
 
 ## Reading
 
-- [Handbook: Shell Environment](http://buckai-observatory.org/buckai-hpc-handbook/hpc/shell_environment.html) — sections 1–4 (startup files, aliases, groups & partitions).
+- **[Handbook: Shell Environment](http://buckai-observatory.org/buckai-hpc-handbook/hpc/shell_environment.html)** — sections 1–4 in detail (startup files, aliases, groups/partitions). Skim section 6 (`umask`); you'll come back to it during the lab.
+
+Budget ~25 minutes for the reading.
 
 ---
 
 ## Learning objectives
 
-1. Explain the difference between `.bash_profile` and `.bashrc` and verify yours are correctly chained.
-2. Find your own Unix groups (`groups`, `id`) and Slurm partitions (`sacctmgr show association user=$USER`).
-3. Add `umask 002` to your `.bashrc` and understand why it matters for shared lab directories.
-4. Install 5+ useful aliases tailored to your workflow.
+1. Explain the difference between `.bash_profile` and `.bashrc`, and verify yours are chained correctly.
+2. Find your own **Unix groups** (`groups`, `id`, `getent group`) and **Slurm partitions** (`sacctmgr show association`).
+3. Install `umask 002` and explain when it matters (and when it's overkill).
+4. Add 5+ aliases tailored to your real workflow, plus at least one shell function.
+5. Reload `.bashrc` safely without breaking your shell.
 
 ---
 
-## Tasks (sketch)
+## Setup / prerequisites
 
-1. Inspect `~/.bash_profile` — does it source `.bashrc`? (On Unity it should by default.)
-2. Run `groups` and `id` — record what you see.
-3. Run `sacctmgr show association user=$USER format=Account,Partition` — note which partitions you can submit to.
-4. Add `umask 002` to your `.bashrc`.
-5. Add 5 useful aliases (suggestions: `getnode`, `runs`, `lst`, `proj`, `rpwd` — adapt to your real paths).
-6. `source ~/.bashrc` to apply.
-7. Test each alias.
+- **Lab 01 complete** — `ssh unity` works.
+- **Lab 02 complete** — VS Code Remote-SSH is connected; you have an integrated terminal on Unity.
+- An OSU/ASC account that has been added to at least one Unix group beyond just yourself (most students are, automatically — verify in Task 2).
+
+Work entirely in **VS Code's integrated terminal on Unity**, not a local terminal — that way you can edit `~/.bashrc` in VS Code and re-source it in the terminal next door.
+
+---
+
+## Tasks
+
+### 1. Inspect your existing startup files (5 min)
+
+```bash
+cat ~/.bash_profile
+cat ~/.bashrc
+```
+
+On Unity, your `~/.bash_profile` should contain something like:
+
+```bash
+# Get the aliases and functions
+if [ -f ~/.bashrc ]; then
+    . ~/.bashrc
+fi
+```
+
+✅ **Self-check:** that block exists. If it doesn't (rare on Unity, common on macOS), add it now — see [Handbook §2](http://buckai-observatory.org/buckai-hpc-handbook/hpc/shell_environment.html#startup-files-bash_profile-vs-bashrc).
+
+### 2. Discover your Unix groups (5 min)
+
+```bash
+groups
+# Example output: yourname.##  somelab
+id
+# Example output: uid=12345(yourname.##) gid=12345(yourname.##) groups=12345(yourname.##),5678(somelab)
+```
+
+If you have access to a shared lab directory, see who else is in your group:
+
+```bash
+getent group somelab
+# Example: somelab:x:5678:alice.1,bob.123,yourname.##
+```
+
+Save the output of `groups` and `id` — they're part of your deliverables.
+
+### 3. Discover your Slurm partitions (5 min)
+
+```bash
+sacctmgr show association user=$USER format=Account,Partition
+sinfo -o "%P %a %D"
+```
+
+The first command shows which partitions you're authorized to submit to. The second shows every partition that exists on the cluster.
+
+For most students, you'll have at least the **`batch`** partition (the free public one). If you also have a lab partition, you'll see that listed.
+
+✅ **Self-check:** you can name at least one partition you can submit to. (For Labs 8 onwards, you'll specify this as `#SBATCH --partition=...`.)
+
+### 4. Add `umask 002` to your `.bashrc` (10 min)
+
+If you're working in a shared lab directory under `/fs/project/<group>/`, `umask 002` ensures files you create are group-readable and group-writable by default. Without it, your labmates have to chase down chmod-permission errors on every file you create.
+
+In VS Code, open `~/.bashrc`:
+
+```bash
+# From the integrated terminal:
+code ~/.bashrc
+```
+
+Add this line near the top (anywhere works, but near the top is conventional):
+
+```bash
+# Default permissions: group can read+write files I create.
+# Critical for shared lab directories on Unity.
+umask 002
+```
+
+Save the file. Then in the terminal:
+
+```bash
+source ~/.bashrc
+umask          # confirm output is 0002
+```
+
+✅ **Self-check:** `umask` prints `0002`.
+
+### 5. Install useful aliases (15 min)
+
+Add at least **5 aliases** to your `.bashrc`. Pick ones that fit your real workflow. Here's a sensible starter set — adapt the paths and partition names to your actual values (e.g. replace `<group>` with `batch` or your lab partition name):
+
+```bash
+# ─── Slurm shortcuts ─────────────────────────────────────────
+# Quick interactive compute node
+alias getnode='sinteractive -p <group> --cpus-per-task=4 --mem=16G --time=04:00:00'
+
+# See your queue without typing your username every time
+alias runs='squeue -u $USER'
+
+# ─── Filesystem shortcuts ────────────────────────────────────
+# Long listing sorted by modification time
+alias lst='ls -lhtr'
+
+# Print the absolute, canonical path of the current directory.
+# Useful because plain `pwd` can return symlinked paths that look right
+# but cause trouble when fed to scripts.
+alias rpwd='realpath .'
+
+# ─── Project jumps ───────────────────────────────────────────
+# Jump to your lab's project directory (replace path with yours)
+alias proj='cd /fs/project/<group>/<username>/'
+```
+
+Save and source:
+
+```bash
+source ~/.bashrc
+```
+
+Test each alias:
+
+```bash
+runs              # should show your queue (likely empty)
+lst               # should show files sorted by date
+rpwd              # should print an absolute path
+```
+
+✅ **Self-check:** each alias runs cleanly in a fresh VS Code terminal tab (open one to verify `.bashrc` is sourced automatically).
+
+### 6. Add a shell function (10 min)
+
+Aliases can't take arguments — for that, use functions. Add this to `~/.bashrc`:
+
+```bash
+# Show the working directory of one of your Slurm jobs.
+# Find a job ID with `runs` first, then:
+#   slinfo 5067189
+slinfo() {
+    scontrol show jobid -dd "$1" | grep 'WorkDir' | sed 's/WorkDir=//' | sed 's/[[:blank:]]//'
+}
+```
+
+Source and test (once you have a real Slurm job ID — for now, just verify the function is defined):
+
+```bash
+source ~/.bashrc
+type slinfo                     # should print "slinfo is a function"
+declare -f slinfo               # should print the function body
+```
+
+You'll get to use `slinfo` for real in Lab 08.
+
+### 7. Verify everything survives a new shell (5 min)
+
+Open a **fresh VS Code integrated terminal** (the `+` button in the terminal panel). Run:
+
+```bash
+umask                         # should be 0002
+runs                          # should run (your alias works)
+type proj                     # should show the alias definition
+type slinfo                   # should show "slinfo is a function"
+```
+
+If anything is missing, your `.bashrc` wasn't sourced — most likely your `.bash_profile` isn't chaining to it (back to Task 1).
 
 ---
 
 ## Deliverables
 
-1. `lab03/bashrc_diff.patch` — the diff between your `.bashrc` before/after this lab.
-2. `lab03/groups_partitions.txt` — output of `groups`, `id`, and `sacctmgr show association user=$USER`.
-3. `lab03/reflection.md` — 3–5 sentences explaining what `umask 002` does and why it matters for shared lab directories.
+Save the following to `lab03/` in your personal course-deliverables repo:
+
+1. **`lab03/bashrc_additions.txt`** — paste just the lines you added to `~/.bashrc` (umask, aliases, slinfo). Redact `<group>`, `<username>`, and any real paths.
+
+2. **`lab03/groups_partitions.txt`** — the output of:
+   ```bash
+   echo "=== groups ===" ; groups
+   echo "=== id ===" ; id
+   echo "=== partitions ===" ; sacctmgr show association user=$USER format=Account,Partition
+   ```
+
+3. **`lab03/reflection.md`** — 5–7 sentences answering:
+   - What's the difference between an alias and a function, and why do you need both?
+   - What does `umask 002` actually do (in terms of file permission bits), and why is it good for shared lab directories?
+   - What partition will you use as the default `<group>` value in later labs?
 
 ---
 
 ## Self-check
 
-- [ ] Each new alias runs from a fresh shell (open a new VS Code terminal — they should be loaded automatically)
-- [ ] `umask` in a fresh shell prints `0002`
-- [ ] You can name at least one Slurm partition you're authorized to submit to
+- [ ] A fresh VS Code terminal on Unity shows `umask` of `0002`
+- [ ] Your 5 aliases all work in that fresh terminal
+- [ ] You can name at least one Slurm partition you can submit to
+- [ ] You can name at least one Unix group you belong to beyond just yourself
+- [ ] You understand the difference between `.bash_profile` and `.bashrc` enough to debug a "my alias doesn't show up" problem
+
+---
+
+## Common issues
+
+### ❌ I added an alias and it doesn't work
+
+You need to re-source `.bashrc` or open a fresh shell. Editing the file doesn't affect running shells. Run `source ~/.bashrc` or just open a new terminal.
+
+### ❌ Permission denied opening `~/.bashrc` for write
+
+Check permissions: `ls -l ~/.bashrc`. It should be `-rw-------` or `-rw-r--r--`. If it's something weird, `chmod 600 ~/.bashrc` and try again.
+
+### ❌ `getnode` says "Invalid partition specified"
+
+You used `<group>` literally. Replace it with `batch` (or your actual lab partition name from Task 3).
+
+### ❌ `umask 002` is set but files are still created as `644`
+
+Likely causes:
+- You're in a directory whose group ownership doesn't include `g+s` (the setgid bit), so new files inherit your *primary* group instead of the directory's group. This is more of an issue for **directories** than for the `umask` itself.
+- A later line in `.bashrc` is overriding it (`umask 022`). Check by running `grep umask ~/.bashrc`.
+
+### ❌ `slinfo` isn't recognized when called from a script
+
+Functions defined in `.bashrc` are only available in interactive shells, not in scripts started with `#!/bin/bash`. Use `export -f slinfo` after the function definition, or just call the underlying `scontrol` directly in scripts.
 
 ---
 
 ## Time estimate
 
-~1 hour.
+- Reading: ~25 min
+- Tasks: ~50 min
+- Deliverables: ~10 min
+
+**Total: ~1.5 hours**
 
 ---
 
-## Extensions
+## Extensions (optional)
 
-- Add a function (not just an alias) — e.g. `slinfo()` from the handbook — that takes a Slurm job ID and returns its working directory.
-- Set up a `~/.secrets` file (chmod 600) for any API keys, sourced from `.bashrc` but kept out of version control.
+### Set up a `~/.secrets` file for API keys
+
+If you have an Anthropic API key, OpenAI token, AWS credentials, etc. that you don't want sitting visible in `.bashrc`:
+
+```bash
+# In ~/.bashrc, at the end:
+[ -f ~/.secrets ] && source ~/.secrets
+
+# In ~/.secrets:
+chmod 600 ~/.secrets
+echo 'export ANTHROPIC_API_KEY="sk-ant-..."' >> ~/.secrets
+```
+
+Now `.bashrc` can be committed somewhere (it doesn't contain secrets), and `.secrets` stays out of git.
+
+### Customize your prompt
+
+Add a `PS1` line to `.bashrc` that includes your current conda env and the cluster name:
+
+```bash
+export PS1='\[\e[1;31m\]\h\[\e[0m\]:\w \$ '
+```
+
+(Many shell prompt customization frameworks like [Starship](https://starship.rs/) work on Unity too.)
+
+### Make a lab-shared `.bashrc` snippets file
+
+In `/fs/project/<group>/`, create a `bashrc_lab.sh` with aliases your whole lab finds useful. Each member sources it from their own `.bashrc`:
+
+```bash
+[ -f /fs/project/<group>/bashrc_lab.sh ] && source /fs/project/<group>/bashrc_lab.sh
+```
+
+---
+
+## What's next?
+
+With a solid shell setup, **[Lab 04 — Persistent sessions: tmux + livenode](lab04_persistent_sessions.qmd)** turns to making your sessions survive disconnects.
